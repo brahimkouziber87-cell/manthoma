@@ -5166,37 +5166,52 @@
             </div>
 
             <!-- Lesson Log Annual Curriculum Progress Card (مؤشرات تقدم إنجاز محاور الدروس وفق التوزيع السنوي) -->
-            <div id="lessonLogCurriculumProgressCard" class="card ll-progress-card hide-in-presentation" style="background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 12px; padding: 14px 18px; margin-bottom: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.02);">
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; flex-wrap: wrap; gap: 8px;">
-                    <div style="display: flex; align-items: center; gap: 9px;">
-                        <span style="display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 8px; background: #eff6ff; color: #2563eb; border: 1px solid #bfdbfe;">
-                            <span data-lucide="bar-chart-2" data-size="17"></span>
+            <div id="lessonLogCurriculumProgressCard" class="card ll-progress-card hide-in-presentation" style="background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%); border: 1.5px solid #cbd5e1; border-top: 3.5px solid #1d4ed8; border-radius: 14px; padding: 16px 18px; margin-bottom: 16px; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);">
+                <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid #e2e8f0; flex-wrap: wrap; gap: 10px;">
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <span style="display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 10px; background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%); color: #1d4ed8; border: 1px solid #93c5fd; box-shadow: 0 2px 5px rgba(37, 99, 235, 0.1);">
+                            <span data-lucide="bar-chart-2" data-size="19"></span>
                         </span>
                         <div>
-                            <h4 style="margin: 0; font-size: 0.95rem; font-weight: 800; color: #0f172a; display: flex; align-items: center; gap: 6px;">
-                                <span>مؤشرات تقدم إنجاز محاور الدروس وفق التوزيع السنوي للمقرر</span>
-                                <span id="curriculumProgressClassBadge" style="background: #eff6ff; color: #1d4ed8; font-size: 0.72rem; padding: 1px 8px; border-radius: 4px; font-weight: 800;">-</span>
-                            </h4>
-                            <p style="margin: 2px 0 0 0; font-size: 0.76rem; color: #64748b;">
-                                تتبع نسبة إنجاز المحاور المحددة في التوزيع الدوري والسنوي لكل درس مع شريط تقدم بصري مرئي
+                            <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+                                <h4 style="margin: 0; font-size: 0.98rem; font-weight: 900; color: #0f172a;">
+                                    مؤشرات تقدم إنجاز محاور الدروس وفق التوزيع السنوي للمقرر
+                                </h4>
+                                <span id="curriculumProgressClassBadge" style="background: #1e3a8a; color: #ffffff; font-size: 0.72rem; padding: 2px 9px; border-radius: 6px; font-weight: 800; letter-spacing: 0.2px;">-</span>
+                                <span style="background: #ecfdf5; color: #047857; border: 1px solid #6ee7b7; font-size: 0.7rem; padding: 2px 8px; border-radius: 6px; font-weight: 800; display: inline-flex; align-items: center; gap: 4px;">
+                                    <span>●</span>
+                                    <span>التوجيهات التربوية 2007 · المذكرة 142-08</span>
+                                </span>
+                            </div>
+                            <p style="margin: 3px 0 0 0; font-size: 0.77rem; color: #475569; font-weight: 600;">
+                                مزامنة تلقائية فورية لحالة إنجاز المحاور والفقرات مع التوزيع السنوي الرسمي (34 أسبوعاً) ومقارنة الإيقاع الفعلي بالزمن المدرسي
                             </p>
                         </div>
                     </div>
-                    <div style="display: flex; align-items: center; gap: 8px;">
-                        <button type="button" onclick="toggleCurriculumProgressCard()" style="background: #f8fafc; border: 1px solid #cbd5e1; color: #475569; padding: 4px 10px; border-radius: 6px; font-size: 0.75rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 4px;">
-                            <span id="curriculumProgressToggleIcon" data-lucide="chevron-down" data-size="14"></span>
+                    <div style="display: flex; align-items: center; gap: 7px; flex-wrap: wrap;">
+                        <button type="button" onclick="window.StructuredCahier && window.StructuredCahier.setMode('timeline')" style="background: #eff6ff; border: 1px solid #93c5fd; color: #1d4ed8; padding: 5px 11px; border-radius: 7px; font-size: 0.75rem; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; transition: all 0.2s;" title="فتح العرض الزمني التفاعلي الكامل للمقرر على مدار 34 أسبوعاً">
+                            <span data-lucide="calendar-range" data-size="13"></span>
+                            <span>الخريطة الزمنية (34 أسبوعاً)</span>
+                        </button>
+                        <button type="button" onclick="window.StructuredCahier && window.StructuredCahier.exportToAdminComprehensiveReport()" style="background: #f0fdf4; border: 1px solid #86efac; color: #15803d; padding: 5px 11px; border-radius: 7px; font-size: 0.75rem; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; transition: all 0.2s;" title="تصدير حصيلة المحاور والفقرات المنجزة إلى التقرير الإداري الشامل">
+                            <span data-lucide="file-check-2" data-size="13"></span>
+                            <span>تصدير للتقرير الإداري</span>
+                        </button>
+                        <button type="button" id="btnToggleCurriculumProgressCard" onclick="toggleCurriculumProgressCard()" style="background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%); border: 1.5px solid #1d4ed8; color: #ffffff; padding: 5px 12px; border-radius: 8px; font-size: 0.76rem; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 2px 6px rgba(37, 99, 235, 0.18); transition: all 0.2s ease;" title="عرض أو طي القائمة الكاملة لجميع دروس التوزيع السنوي الوزاري ومحاورها وفقراتها">
+                            <span id="curriculumProgressToggleIcon" data-lucide="layers" data-size="14"></span>
                             <span id="curriculumProgressToggleText">عرض كافة الدروس</span>
+                            <span id="curriculumProgressToggleCountBadge" style="background: rgba(255, 255, 255, 0.22); color: #ffffff; font-size: 0.69rem; font-weight: 900; padding: 1px 7px; border-radius: 999px; font-variant-numeric: tabular-nums;">14</span>
                         </button>
                     </div>
                 </div>
 
-                <!-- Overall Progress Metric Bar -->
-                <div id="curriculumOverallProgressContainer" style="margin-bottom: 8px;">
+                <!-- Overall Progress Metric Bar & Executive KPIs -->
+                <div id="curriculumOverallProgressContainer" style="margin-bottom: 10px;">
                     <!-- Rendered dynamically via renderLessonLogCurriculumProgress -->
                 </div>
 
                 <!-- Lessons Grid / Progress List -->
-                <div id="curriculumLessonsProgressList" style="display: flex; flex-direction: column; gap: 8px;">
+                <div id="curriculumLessonsProgressList" style="display: flex; flex-direction: column; gap: 9px;">
                     <!-- Rendered dynamically -->
                 </div>
             </div>

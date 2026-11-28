@@ -2307,6 +2307,11 @@
         includeGuidanceNotesInAdminReport: true,
         timelineSemester: 'all', // 'all' | 's1' | 's2'
         timelineFilter: 'all',   // 'all' | 'completed' | 'in_progress' | 'planned'
+        progressCardExpanded: false,
+        progressCardSemester: 'all', // 'all' | 's1' | 's2'
+        progressCardStatus: 'all',   // 'all' | 'completed' | 'in_progress' | 'planned'
+        progressCardSearch: '',
+        progressCardExpandedLessons: new Set(),
         dragContext: null,
         lastSyncedClass: ''
     };
@@ -3154,126 +3159,365 @@
         const cls = className || document.getElementById('lessonLogClassSelect')?.value || '';
         const syncState = getOfficialAnnualDistributionSyncState(cls);
         const isFr = syncState.lang === 'fr';
+        if (isExpanded !== undefined) {
+            state.progressCardExpanded = Boolean(isExpanded);
+            window._curriculumProgressExpanded = state.progressCardExpanded;
+        }
+        const expandedFlag = Boolean(state.progressCardExpanded);
 
         const badge = document.getElementById('curriculumProgressClassBadge');
         if (badge) {
-            badge.textContent = cls ? `${cls} (${syncState.trackName})` : syncState.trackName;
+            badge.textContent = cls ? `${cls} · ${syncState.trackName}` : syncState.trackName;
         }
 
         const overallContainer = document.getElementById('curriculumOverallProgressContainer');
         const listContainer = document.getElementById('curriculumLessonsProgressList');
+        const toggleBtn = document.getElementById('btnToggleCurriculumProgressCard');
         const toggleText = document.getElementById('curriculumProgressToggleText');
+        const toggleIcon = document.getElementById('curriculumProgressToggleIcon');
+        const toggleCountBadge = document.getElementById('curriculumProgressToggleCountBadge');
+
+        const allLessons = syncState.timelineLessons || [];
+        const nextActiveLesson = allLessons.find(l => l.pct > 0 && l.pct < 100) || allLessons.find(l => l.pct === 0) || allLessons[allLessons.length - 1];
+        const nextExamTarget = (nextActiveLesson && nextActiveLesson.examTarget) || 'الفرض المحروس 1 (د1)';
 
         if (toggleText) {
-            toggleText.textContent = isExpanded ? 'طي قائمة التوزيع السنوي' : `عرض كافة دروس التوزيع السنوي (${syncState.totalPlannedLessons})`;
+            toggleText.textContent = expandedFlag
+                ? 'طي قائمة الدروس'
+                : 'عرض كافة الدروس';
+        }
+        if (toggleCountBadge) {
+            toggleCountBadge.textContent = `${syncState.totalPlannedLessons} درس`;
+            toggleCountBadge.style.background = expandedFlag ? '#e2e8f0' : 'rgba(255, 255, 255, 0.22)';
+            toggleCountBadge.style.color = expandedFlag ? '#0f172a' : '#ffffff';
+        }
+        if (toggleBtn) {
+            toggleBtn.style.background = expandedFlag
+                ? '#f8fafc'
+                : 'linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%)';
+            toggleBtn.style.color = expandedFlag ? '#0f172a' : '#ffffff';
+            toggleBtn.style.borderColor = expandedFlag ? '#94a3b8' : '#1d4ed8';
+        }
+        if (toggleIcon) {
+            toggleIcon.setAttribute('data-lucide', expandedFlag ? 'chevron-up' : 'layers');
         }
 
         if (overallContainer) {
+            const semFilter = state.progressCardSemester || 'all';
+            const statusFilter = state.progressCardStatus || 'all';
+            const searchQ = state.progressCardSearch || '';
+
             overallContainer.innerHTML = `
-                <div class="sc-annual-dist-overall" style="background: linear-gradient(135deg, #f8fafc, #eff6ff); border: 1.5px solid #bfdbfe; border-radius: 10px; padding: 12px 14px;">
-                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; flex-wrap: wrap; gap: 8px;">
-                        <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-                            <span style="background: #dcfce7; color: #166534; border: 1px solid #86efac; font-size: 0.73rem; font-weight: 900; padding: 2px 9px; border-radius: 6px;">
-                                🔄 مزامنة تلقائية فورية مع التوزيع السنوي الوزاري ✓
+                <div class="sc-annual-dist-overall" style="background: #ffffff; border: 1.5px solid #dbeafe; border-radius: 12px; padding: 12px 14px; box-shadow: 0 2px 6px rgba(37, 99, 235, 0.04);">
+                    <!-- Top Status Banner & Dual Comparison Bar -->
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; flex-wrap: wrap; gap: 8px;">
+                        <div style="display: flex; align-items: center; gap: 7px; flex-wrap: wrap;">
+                            <span style="background: #dcfce7; color: #166534; border: 1px solid #86efac; font-size: 0.72rem; font-weight: 900; padding: 2px 9px; border-radius: 6px; display: inline-flex; align-items: center; gap: 4px;">
+                                <span>🔄</span>
+                                <span>مزامنة تلقائية فورية مع التوزيع السنوي الوزاري ✓</span>
                             </span>
-                            <span style="font-weight: 800; font-size: 0.84rem; color: #1e3a8a;">نسبة إنجاز المقرر الرسمي:</span>
-                            <span id="annualDistSyncOverallPctBadge" style="background: #1e3a8a; color: #ffffff; padding: 2px 10px; border-radius: 6px; font-weight: 900; font-size: 0.86rem; font-variant-numeric: tabular-nums;">${syncState.overallProgressPct}%</span>
-                            <span style="font-size: 0.74rem; font-weight: 800; color: ${syncState.globalPacingColor}; background: ${syncState.globalPacingBg}; padding: 2px 8px; border-radius: 5px;">
+                            <span style="font-size: 0.74rem; font-weight: 800; color: ${syncState.globalPacingColor}; background: ${syncState.globalPacingBg}; border: 1px solid ${syncState.globalPacingColor}33; padding: 2px 9px; border-radius: 6px;">
                                 ${esc(syncState.globalPacingLabel)}
                             </span>
                         </div>
-                        <div style="font-size: 0.76rem; font-weight: 800; color: #1e40af; display: flex; gap: 12px; flex-wrap: wrap; font-variant-numeric: tabular-nums;">
-                            <span>الدروس: <b>${syncState.completedLessonsCount} مكتمل · ${syncState.inProgressLessonsCount} جارٍ / ${syncState.totalPlannedLessons}</b></span>
-                            <span>المحاور المنجزة: <b id="annualDistSyncAxesCounter">${syncState.completedAxesCount} / ${syncState.totalPlannedAxes}</b> (${syncState.fullyCompletedAxesCount} مكتمل كلياً)</span>
-                            <span>الفقرات المنجزة: <b id="annualDistSyncParasCounter">${syncState.completedParagraphsCount} / ${syncState.totalPlannedParagraphs}</b></span>
+                        <div style="display: flex; align-items: center; gap: 10px; font-size: 0.75rem; font-weight: 800; color: #334155; font-variant-numeric: tabular-nums;">
+                            <span>الأسبوع الدراسي: <b style="color:#1d4ed8;">أ${syncState.currentSchoolWeek} / 34</b> (المتوقع وزارياً: <b>${syncState.expectedAnnualPct}%</b>)</span>
+                            <span>الإنجاز الفعلي: <span id="annualDistSyncOverallPctBadge" style="background: #1e3a8a; color: #ffffff; padding: 2px 9px; border-radius: 6px; font-weight: 900;">${syncState.overallProgressPct}%</span></span>
                         </div>
                     </div>
-                    <div style="width: 100%; height: 9px; background: #e2e8f0; border-radius: 9999px; overflow: hidden;">
-                        <div style="width: ${syncState.overallProgressPct}%; height: 100%; background: linear-gradient(90deg, #059669, #1d4ed8); border-radius: 9999px; transition: width 0.35s ease;"></div>
+
+                    <!-- Dual Progress Bar (Actual vs Official Expected Week Marker) -->
+                    <div style="position: relative; width: 100%; height: 10px; background: #e2e8f0; border-radius: 9999px; overflow: hidden; margin-bottom: 12px;" title="الإنجاز الفعلي: ${syncState.overallProgressPct}% مقابل المتوقع وزارياً: ${syncState.expectedAnnualPct}%">
+                        <div style="position: absolute; top: 0; right: 0; width: ${syncState.expectedAnnualPct}%; height: 100%; background: rgba(148, 163, 184, 0.35); border-left: 2px dashed #475569;"></div>
+                        <div style="position: relative; width: ${syncState.overallProgressPct}%; height: 100%; background: linear-gradient(90deg, #059669, #2563eb); border-radius: 9999px; transition: width 0.35s ease;"></div>
+                    </div>
+
+                    <!-- 4 Executive KPI Cards -->
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 9px; margin-bottom: 10px; font-variant-numeric: tabular-nums;">
+                        <!-- KPI 1: Lessons -->
+                        <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-right: 3.5px solid #2563eb; border-radius: 9px; padding: 8px 11px;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.72rem; color: #475569; font-weight: 800;">
+                                <span>حصيلة الدروس المقررة</span>
+                                <span style="background: #eff6ff; color: #1d4ed8; padding: 1px 6px; border-radius: 4px; font-weight: 900;">${syncState.totalPlannedLessons} درس</span>
+                            </div>
+                            <div style="font-size: 0.92rem; font-weight: 900; color: #0f172a; margin-top: 3px;">
+                                <span style="color: #059669;">${syncState.completedLessonsCount} مكتمل</span> · <span style="color: #2563eb;">${syncState.inProgressLessonsCount} جارٍ</span>
+                            </div>
+                            <div style="font-size: 0.7rem; color: #64748b; font-weight: 700; margin-top: 2px;">
+                                المتبقي: ${Math.max(0, syncState.totalPlannedLessons - syncState.completedLessonsCount - syncState.inProgressLessonsCount)} دروس · الغلاف: ${syncState.totalLoggedHours}/${syncState.totalPlannedHours} س
+                            </div>
+                        </div>
+
+                        <!-- KPI 2: Axes -->
+                        <div style="background: #f0fdf4; border: 1px solid #bbf7d0; border-right: 3.5px solid #059669; border-radius: 9px; padding: 8px 11px;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.72rem; color: #166534; font-weight: 800;">
+                                <span>إنجاز المحاور الرسمية</span>
+                                <span style="background: #dcfce7; color: #15803d; padding: 1px 6px; border-radius: 4px; font-weight: 900;">${syncState.axesCompletionPct}%</span>
+                            </div>
+                            <div style="font-size: 0.92rem; font-weight: 900; color: #064e3b; margin-top: 3px;">
+                                <b id="annualDistSyncAxesCounter">${syncState.completedAxesCount} / ${syncState.totalPlannedAxes}</b> محور
+                            </div>
+                            <div style="font-size: 0.7rem; color: #15803d; font-weight: 700; margin-top: 2px;">
+                                مكتمل كلياً: <b>${syncState.fullyCompletedAxesCount}</b> · قيد الإنجاز: <b>${syncState.inProgressAxesCount}</b>
+                            </div>
+                        </div>
+
+                        <!-- KPI 3: Paragraphs -->
+                        <div style="background: #eff6ff; border: 1px solid #bfdbfe; border-right: 3.5px solid #1d4ed8; border-radius: 9px; padding: 8px 11px;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.72rem; color: #1e40af; font-weight: 800;">
+                                <span>الفقرات البيداغوجية</span>
+                                <span style="background: #dbeafe; color: #1e3a8a; padding: 1px 6px; border-radius: 4px; font-weight: 900;">${syncState.paragraphsCompletionPct}%</span>
+                            </div>
+                            <div style="font-size: 0.92rem; font-weight: 900; color: #1e3a8a; margin-top: 3px;">
+                                <b id="annualDistSyncParasCounter">${syncState.completedParagraphsCount} / ${syncState.totalPlannedParagraphs}</b> فقرة
+                            </div>
+                            <div style="font-size: 0.7rem; color: #1d4ed8; font-weight: 700; margin-top: 2px;">
+                                العناصر المنجزة: <b>${syncState.doneItemsAll} / ${syncState.totalItemsAll}</b> عنصر
+                            </div>
+                        </div>
+
+                        <!-- KPI 4: Next Exam Milestone (Note 142-08) -->
+                        <div style="background: #fffbeb; border: 1px solid #fde68a; border-right: 3.5px solid #d97706; border-radius: 9px; padding: 8px 11px;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.72rem; color: #92400e; font-weight: 800;">
+                                <span>محطة المراقبة المستمرة</span>
+                                <span style="background: #fef3c7; color: #b45309; padding: 1px 6px; border-radius: 4px; font-weight: 900;">مذكرة 142-08</span>
+                            </div>
+                            <div style="font-size: 0.85rem; font-weight: 900; color: #78350f; margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" title="${esc(nextExamTarget)}">
+                                🎯 ${esc(nextExamTarget)}
+                            </div>
+                            <div style="font-size: 0.7rem; color: #b45309; font-weight: 700; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                                الدرس الحالي: ${esc(nextActiveLesson ? nextActiveLesson.title : '-')}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Filter & Quick Search Toolbar -->
+                    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; padding-top: 8px; border-top: 1px dashed #cbd5e1;">
+                        <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+                            <!-- Semester Pills -->
+                            <div style="display: inline-flex; background: #f1f5f9; padding: 2px; border-radius: 7px; border: 1px solid #cbd5e1; gap: 2px;">
+                                ${[
+                                    { id: 'all', label: 'السنة كاملة' },
+                                    { id: 's1', label: 'الأسدس 1 (د1)' },
+                                    { id: 's2', label: 'الأسدس 2 (د2)' }
+                                ].map(s => `
+                                    <button type="button" onclick="window.StructuredCahier.setProgressCardSemester('${s.id}')" style="padding: 3px 9px; border-radius: 5px; border: none; font-family: 'Cairo', sans-serif; font-size: 0.72rem; font-weight: 800; cursor: pointer; background: ${semFilter === s.id ? '#1e3a8a' : 'transparent'}; color: ${semFilter === s.id ? '#ffffff' : '#475569'};">
+                                        ${s.label}
+                                    </button>
+                                `).join('')}
+                            </div>
+
+                            <!-- Status Filter Pills -->
+                            <div style="display: inline-flex; background: #f1f5f9; padding: 2px; border-radius: 7px; border: 1px solid #cbd5e1; gap: 2px;">
+                                ${[
+                                    { id: 'all', label: 'الكل' },
+                                    { id: 'completed', label: 'مكتمل ✓' },
+                                    { id: 'in_progress', label: 'قيد الإنجاز ⏳' },
+                                    { id: 'planned', label: 'مبرمج ○' }
+                                ].map(f => `
+                                    <button type="button" onclick="window.StructuredCahier.setProgressCardStatus('${f.id}')" style="padding: 3px 8px; border-radius: 5px; border: none; font-family: 'Cairo', sans-serif; font-size: 0.72rem; font-weight: 800; cursor: pointer; background: ${statusFilter === f.id ? '#0f172a' : 'transparent'}; color: ${statusFilter === f.id ? '#ffffff' : '#475569'};">
+                                        ${f.label}
+                                    </button>
+                                `).join('')}
+                            </div>
+                        </div>
+
+                        <!-- Search Input & All Paragraphs Expand Control -->
+                        <div style="display: flex; align-items: center; gap: 6px; flex: 1; justify-content: flex-end; min-width: 240px;">
+                            <input type="text" value="${esc(searchQ)}" oninput="window.StructuredCahier.setProgressCardSearch(this.value)" placeholder="🔍 بحث سريع في دروس ومحاور التوزيع السنوي..." style="flex: 1; max-width: 270px; padding: 5px 10px; border-radius: 7px; border: 1px solid #cbd5e1; background: #f8fafc; font-family: 'Cairo', sans-serif; font-size: 0.75rem; font-weight: 700; color: #0f172a;" />
+                            <button type="button" onclick="window.StructuredCahier.toggleProgressCardAllParagraphs()" style="padding: 5px 10px; border-radius: 7px; border: 1px solid #cbd5e1; background: #ffffff; color: #1e3a8a; font-family: 'Cairo', sans-serif; font-size: 0.72rem; font-weight: 800; cursor: pointer; white-space: nowrap;">
+                                ${state.progressCardExpandedLessons && state.progressCardExpandedLessons.size >= allLessons.length && allLessons.length > 0 ? 'طي كافة الفقرات ▴' : `تفصيل كافة الفقرات (${syncState.totalPlannedParagraphs}) ▾`}
+                            </button>
+                        </div>
                     </div>
                 </div>
             `;
         }
 
         if (listContainer) {
-            const allLessons = syncState.timelineLessons || [];
-            // عند الطي: نعرض الدروس المنجزة أو الجارية + الدرس الحالي المختار + أول درس مبرمج قادم (بحد أدنى 3 دروس)
-            let displayLessons = allLessons;
-            if (!isExpanded && allLessons.length > 4) {
-                const activeOrDone = allLessons.filter(l => l.pct > 0 || l.lessonId === state.selectedLessonId);
-                const upcoming = allLessons.filter(l => l.pct === 0 && l.lessonId !== state.selectedLessonId);
+            const semFilter = state.progressCardSemester || 'all';
+            const statusFilter = state.progressCardStatus || 'all';
+            const searchQ = (state.progressCardSearch || '').trim().toLowerCase();
+
+            let filteredLessons = allLessons.filter(ls => {
+                if (semFilter !== 'all' && ls.semester !== semFilter) return false;
+                if (statusFilter === 'completed' && ls.pct < 100) return false;
+                if (statusFilter === 'in_progress' && (ls.pct <= 0 || ls.pct >= 100)) return false;
+                if (statusFilter === 'planned' && ls.pct > 0) return false;
+                if (searchQ) {
+                    const hay = `${ls.title} ${(ls.axes || []).map(a => `${a.title} ${(a.paragraphs || []).map(p => p.title).join(' ')}`).join(' ')}`.toLowerCase();
+                    if (!hay.includes(searchQ)) return false;
+                }
+                return true;
+            });
+
+            const hasActiveFilter = semFilter !== 'all' || statusFilter !== 'all' || Boolean(searchQ);
+            let displayLessons = filteredLessons;
+            if (!expandedFlag && !hasActiveFilter && filteredLessons.length > 4) {
+                const activeOrDone = filteredLessons.filter(l => l.pct > 0 || l.lessonId === state.selectedLessonId);
+                const upcoming = filteredLessons.filter(l => l.pct === 0 && l.lessonId !== state.selectedLessonId);
                 displayLessons = [...activeOrDone, ...upcoming.slice(0, Math.max(1, 4 - activeOrDone.length))].slice(0, 5);
             }
 
-            listContainer.innerHTML = displayLessons.map(ls => {
-                const isDone = ls.pct >= 100;
-                const isStarted = ls.pct > 0 && ls.pct < 100;
-                const borderColor = isDone ? '#86efac' : (isStarted ? '#93c5fd' : '#e2e8f0');
-                const headerColor = isDone ? '#047857' : (isStarted ? '#1d4ed8' : '#334155');
-                const statusBadgeBg = isDone ? '#ecfdf5' : (isStarted ? '#eff6ff' : '#f8fafc');
-                const doneAxesInLesson = (ls.axes || []).filter(a => a.doneItems > 0).length;
-                const fullyDoneAxesInLesson = (ls.axes || []).filter(a => a.isFullyDone).length;
-
-                const axesPillsHtml = (ls.axes || []).map(ax => {
-                    const axBg = ax.isFullyDone ? '#ecfdf5' : (ax.isInProgress ? '#eff6ff' : '#f8fafc');
-                    const axBorder = ax.isFullyDone ? '#059669' : (ax.isInProgress ? '#2563eb' : '#cbd5e1');
-                    const axColor = ax.isFullyDone ? '#065f46' : (ax.isInProgress ? '#1e40af' : '#475569');
-                    const axStateIcon = ax.isFullyDone ? '✓ مكتمل' : (ax.isInProgress ? `⏳ جارٍ (${ax.pct}%)` : `○ أ${ax.axisProposedStartWeek}`);
-                    return `
-                        <label data-annual-axis-key="${esc(ls.lessonId)}::${esc(ax.axisId)}"
-                               data-annual-axis-status="${esc(ax.status)}"
-                               style="display:inline-flex; align-items:center; gap:6px; padding:4px 9px; border-radius:7px; border:1.5px solid ${axBorder}; background:${axBg}; color:${axColor}; font-size:0.74rem; font-weight:800; cursor:pointer; user-select:none;"
-                               title="${esc(ax.statusLabel)} — الفقرات المنجزة: ${ax.doneParagraphs}/${ax.totalParagraphs}">
-                            <input type="checkbox" ${ax.isFullyDone ? 'checked' : ''} onchange="window.StructuredCahier.toggleMatrixAxisForClass('${escJsAttr(cls)}', '${escJsAttr(ls.lessonId)}', '${escJsAttr(ax.axisId)}', this.checked)" style="width:14px; height:14px; accent-color:#059669; margin:0; cursor:pointer;" />
-                            <span dir="${isFr ? 'ltr' : 'rtl'}">${ax.axisOrder}. ${esc(ax.title)}</span>
-                            <span style="font-size:0.69rem; font-weight:900; padding:1px 6px; border-radius:4px; background:rgba(255,255,255,0.85); border:1px solid ${axBorder}; font-variant-numeric:tabular-nums;">
-                                ${axStateIcon}
-                            </span>
-                        </label>
-                    `;
-                }).join('');
-
-                return `
-                    <div class="sc-annual-lesson-card" data-annual-lesson-id="${esc(ls.lessonId)}" style="background: #ffffff; border: 1.5px solid ${borderColor}; border-radius: 9px; padding: 9px 12px;">
-                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; flex-wrap: wrap; gap: 6px;">
-                            <div style="display: flex; align-items: center; gap: 7px; flex-wrap: wrap;">
-                                <span style="font-size: 0.7rem; font-weight: 800; color: #475569; background: #f1f5f9; padding: 1px 7px; border-radius: 4px; font-variant-numeric: tabular-nums;">
-                                    أ${ls.proposedStartWeek}–أ${ls.proposedEndWeek} (${ls.plannedHours}س)
-                                </span>
-                                <span dir="${isFr ? 'ltr' : 'rtl'}" style="color: ${headerColor}; font-weight: 900; font-size: 0.86rem;">
-                                    ${ls.order}. ${esc(ls.title)}
-                                </span>
-                                <span style="background: ${statusBadgeBg}; color: ${headerColor}; font-size: 0.71rem; font-weight: 800; padding: 1px 8px; border-radius: 5px; border: 1px solid ${borderColor};">
-                                    ${esc(ls.pacingLabel)}
-                                </span>
-                            </div>
-                            <div style="display: flex; align-items: center; gap: 8px; font-size: 0.75rem; font-variant-numeric: tabular-nums;">
-                                <span style="color: #475569; font-weight: 800;">المحاور: <b>${doneAxesInLesson}/${(ls.axes || []).length}</b> (${fullyDoneAxesInLesson} مكتمل)</span>
-                                <span style="font-weight: 900; color: ${headerColor}; font-size: 0.82rem;">${ls.pct}%</span>
-                                <button type="button" onclick="window.StructuredCahier.jumpToTimelineLesson('${escJsAttr(ls.lessonId)}', '${escJsAttr(ls.semester)}')" style="background: #eff6ff; border: 1px solid #bfdbfe; color: #1d4ed8; padding: 2px 8px; border-radius: 5px; font-family:'Cairo',sans-serif; font-size: 0.71rem; font-weight: 800; cursor: pointer;">
-                                    تدوين في الدفتر ←
-                                </button>
-                            </div>
-                        </div>
-                        <div style="width: 100%; height: 6px; background: #f1f5f9; border-radius: 9999px; overflow: hidden; margin-bottom: 7px;">
-                            <div style="width: ${ls.pct}%; height: 100%; background: ${isDone ? '#059669' : '#2563eb'}; border-radius: 9999px; transition: width 0.35s ease;"></div>
-                        </div>
-                        <div style="display: flex; flex-wrap: wrap; gap: 6px;">
-                            ${axesPillsHtml}
-                        </div>
+            if (displayLessons.length === 0) {
+                listContainer.innerHTML = `
+                    <div style="padding: 16px; text-align: center; background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 10px; color: #64748b; font-size: 0.8rem; font-weight: 800;">
+                        لا توجد دروس مطابقة لفلتر البحث المحدد في التوزيع السنوي.
                     </div>
                 `;
-            }).join('');
+            } else {
+                const renderLessonCardItem = (ls) => {
+                    const isDone = ls.pct >= 100;
+                    const isStarted = ls.pct > 0 && ls.pct < 100;
+                    const borderColor = isDone ? '#86efac' : (isStarted ? '#93c5fd' : '#e2e8f0');
+                    const headerColor = isDone ? '#047857' : (isStarted ? '#1d4ed8' : '#334155');
+                    const statusBadgeBg = isDone ? '#ecfdf5' : (isStarted ? '#eff6ff' : '#f8fafc');
+                    const doneAxesInLesson = (ls.axes || []).filter(a => a.doneItems > 0).length;
+                    const fullyDoneAxesInLesson = (ls.axes || []).filter(a => a.isFullyDone).length;
+                    const totalParasInLesson = (ls.axes || []).reduce((acc, a) => acc + ((a.paragraphs || []).length), 0);
+                    const doneParasInLesson = (ls.axes || []).reduce((acc, a) => acc + (a.doneParagraphs || 0), 0);
+                    const isDrawerOpen = state.progressCardExpandedLessons && state.progressCardExpandedLessons.has(ls.lessonId);
 
-            if (!isExpanded && allLessons.length > displayLessons.length) {
+                    const axesPillsHtml = (ls.axes || []).map(ax => {
+                        const axBg = ax.isFullyDone ? '#ecfdf5' : (ax.isInProgress ? '#eff6ff' : '#f8fafc');
+                        const axBorder = ax.isFullyDone ? '#059669' : (ax.isInProgress ? '#2563eb' : '#cbd5e1');
+                        const axColor = ax.isFullyDone ? '#065f46' : (ax.isInProgress ? '#1e40af' : '#475569');
+                        const axStateIcon = ax.isFullyDone
+                            ? '✓ مكتمل'
+                            : (ax.isInProgress ? `⏳ جارٍ (${ax.pct}%)` : `○ أ${ax.axisProposedStartWeek}`);
+                        return `
+                            <label data-annual-axis-key="${esc(ls.lessonId)}::${esc(ax.axisId)}"
+                                   data-annual-axis-status="${esc(ax.status)}"
+                                   style="display:inline-flex; align-items:center; gap:6px; padding:5px 10px; border-radius:8px; border:1.5px solid ${axBorder}; background:${axBg}; color:${axColor}; font-size:0.75rem; font-weight:800; cursor:pointer; user-select:none; transition:all 0.15s ease;"
+                                   title="${esc(ax.statusLabel)} — الفقرات المنجزة: ${ax.doneParagraphs}/${ax.totalParagraphs}">
+                                <input type="checkbox" ${ax.isFullyDone ? 'checked' : ''} onchange="window.StructuredCahier.toggleMatrixAxisForClass('${escJsAttr(cls)}', '${escJsAttr(ls.lessonId)}', '${escJsAttr(ax.axisId)}', this.checked)" style="width:14px; height:14px; accent-color:#059669; margin:0; cursor:pointer;" />
+                                <span dir="${isFr ? 'ltr' : 'rtl'}">${ax.axisOrder}. ${esc(ax.title)}</span>
+                                <span style="font-size:0.68rem; font-weight:900; padding:1px 6px; border-radius:4px; background:rgba(255,255,255,0.9); border:1px solid ${axBorder}; font-variant-numeric:tabular-nums;">
+                                    ${axStateIcon} · ${ax.doneParagraphs}/${ax.totalParagraphs} ف
+                                </span>
+                            </label>
+                        `;
+                    }).join('');
+
+                    const drawerParagraphsHtml = isDrawerOpen ? `
+                        <div style="margin-top: 9px; padding-top: 9px; border-top: 1px dashed #cbd5e1; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 7px;">
+                            ${(ls.axes || []).map(ax => `
+                                <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 7px 9px;">
+                                    <div style="font-size: 0.74rem; font-weight: 900; color: #1e293b; margin-bottom: 5px; display: flex; justify-content: space-between; align-items: center;">
+                                        <span dir="${isFr ? 'ltr' : 'rtl'}">محور ${ax.axisOrder}: ${esc(ax.title)}</span>
+                                        <span style="font-size: 0.68rem; color: #047857; font-variant-numeric: tabular-nums;">${ax.pct}%</span>
+                                    </div>
+                                    <div style="display: flex; flex-direction: column; gap: 4px;">
+                                        ${(ax.paragraphs || []).map(p => {
+                                            const pBg = p.isFullyDone ? '#ecfdf5' : (p.doneCount > 0 ? '#eff6ff' : '#ffffff');
+                                            const pBorder = p.isFullyDone ? '#6ee7b7' : (p.doneCount > 0 ? '#93c5fd' : '#e2e8f0');
+                                            const pColor = p.isFullyDone ? '#065f46' : (p.doneCount > 0 ? '#1e40af' : '#475569');
+                                            return `
+                                                <label style="display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 4px 7px; border-radius: 6px; border: 1px solid ${pBorder}; background: ${pBg}; color: ${pColor}; font-size: 0.72rem; font-weight: 700; cursor: pointer;">
+                                                    <span style="display: inline-flex; align-items: center; gap: 5px;">
+                                                        <input type="checkbox" ${p.isFullyDone ? 'checked' : ''} onchange="window.StructuredCahier.toggleMatrixParagraphForClass('${escJsAttr(cls)}', '${escJsAttr(ls.lessonId)}', '${escJsAttr(ax.axisId)}', '${escJsAttr(p.paraId)}', this.checked)" style="width: 13px; height: 13px; accent-color: #059669; margin: 0; cursor: pointer;" />
+                                                        <span dir="${isFr ? 'ltr' : 'rtl'}">${esc(p.title)}</span>
+                                                    </span>
+                                                    <span style="font-size: 0.67rem; font-weight: 800; white-space: nowrap; font-variant-numeric: tabular-nums;">
+                                                        ${p.lastDate ? formatShortDate(p.lastDate) : `${p.doneCount}/${p.totalCount}`}
+                                                    </span>
+                                                </label>
+                                            `;
+                                        }).join('')}
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    ` : '';
+
+                    return `
+                        <div class="sc-annual-lesson-card" data-annual-lesson-id="${esc(ls.lessonId)}" style="background: #ffffff; border: 1.5px solid ${borderColor}; border-right: 4px solid ${isDone ? '#059669' : (isStarted ? '#2563eb' : '#94a3b8')}; border-radius: 10px; padding: 10px 13px; box-shadow: 0 1px 4px rgba(15, 23, 42, 0.02);">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 7px; flex-wrap: wrap; gap: 6px;">
+                                <div style="display: flex; align-items: center; gap: 7px; flex-wrap: wrap;">
+                                    <span style="font-size: 0.69rem; font-weight: 900; color: #1e3a8a; background: #dbeafe; padding: 1px 7px; border-radius: 5px;">
+                                        ${ls.semester === 's2' ? 'د2' : 'د1'}
+                                    </span>
+                                    <span style="font-size: 0.7rem; font-weight: 800; color: #475569; background: #f1f5f9; border: 1px solid #e2e8f0; padding: 1px 7px; border-radius: 5px; font-variant-numeric: tabular-nums;">
+                                        أ${ls.proposedStartWeek}–أ${ls.proposedEndWeek} · ${ls.loggedHours}/${ls.plannedHours}س
+                                    </span>
+                                    <span dir="${isFr ? 'ltr' : 'rtl'}" style="color: ${headerColor}; font-weight: 900; font-size: 0.88rem;">
+                                        ${ls.order}. ${esc(ls.title)}
+                                    </span>
+                                    <span style="background: ${statusBadgeBg}; color: ${headerColor}; font-size: 0.71rem; font-weight: 800; padding: 1px 8px; border-radius: 5px; border: 1px solid ${borderColor};">
+                                        ${esc(ls.pacingLabel)}
+                                    </span>
+                                    ${ls.examTarget ? `
+                                        <span style="background: #fffbeb; color: #b45309; border: 1px solid #fde68a; font-size: 0.69rem; font-weight: 800; padding: 1px 7px; border-radius: 5px;">
+                                            🎯 ${esc(ls.examTarget)}
+                                        </span>
+                                    ` : ''}
+                                </div>
+                                <div style="display: flex; align-items: center; gap: 7px; font-size: 0.74rem; font-variant-numeric: tabular-nums; flex-wrap: wrap;">
+                                    <span style="color: #475569; font-weight: 800;">المحاور: <b>${doneAxesInLesson}/${(ls.axes || []).length}</b> (${fullyDoneAxesInLesson} مكتمل)</span>
+                                    <span style="color: #64748b; font-weight: 700;">الفقرات: <b>${doneParasInLesson}/${totalParasInLesson}</b></span>
+                                    <span style="font-weight: 900; color: ${headerColor}; background: ${statusBadgeBg}; border: 1px solid ${borderColor}; padding: 1px 7px; border-radius: 5px; font-size: 0.8rem;">${ls.pct}%</span>
+                                    <button type="button" onclick="window.StructuredCahier.toggleProgressCardLessonDrawer('${escJsAttr(ls.lessonId)}')" style="background: #f8fafc; border: 1px solid #cbd5e1; color: #334155; padding: 3px 8px; border-radius: 6px; font-family:'Cairo',sans-serif; font-size: 0.71rem; font-weight: 800; cursor: pointer;">
+                                        ${isDrawerOpen ? 'إخفاء الفقرات ▴' : `الفقرات (${totalParasInLesson}) ▾`}
+                                    </button>
+                                    <button type="button" onclick="window.StructuredCahier.jumpToTimelineLesson('${escJsAttr(ls.lessonId)}', '${escJsAttr(ls.semester)}')" style="background: #eff6ff; border: 1px solid #93c5fd; color: #1d4ed8; padding: 3px 9px; border-radius: 6px; font-family:'Cairo',sans-serif; font-size: 0.71rem; font-weight: 800; cursor: pointer;">
+                                        تدوين في الدفتر ←
+                                    </button>
+                                </div>
+                            </div>
+                            <div style="width: 100%; height: 6px; background: #f1f5f9; border-radius: 9999px; overflow: hidden; margin-bottom: 8px;">
+                                <div style="width: ${ls.pct}%; height: 100%; background: ${isDone ? 'linear-gradient(90deg, #10b981, #059669)' : 'linear-gradient(90deg, #3b82f6, #1d4ed8)'}; border-radius: 9999px; transition: width 0.35s ease;"></div>
+                            </div>
+                            <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+                                ${axesPillsHtml}
+                            </div>
+                            ${drawerParagraphsHtml}
+                        </div>
+                    `;
+                };
+
+                if (expandedFlag && semFilter === 'all' && !searchQ && statusFilter === 'all') {
+                    const s1List = displayLessons.filter(l => l.semester !== 's2');
+                    const s2List = displayLessons.filter(l => l.semester === 's2');
+                    const s1Pct = s1List.length > 0 ? Math.round(s1List.reduce((acc, l) => acc + l.pct, 0) / s1List.length) : 0;
+                    const s2Pct = s2List.length > 0 ? Math.round(s2List.reduce((acc, l) => acc + l.pct, 0) / s2List.length) : 0;
+                    let groupedHtml = '';
+                    if (s1List.length > 0) {
+                        groupedHtml += `
+                            <div style="display: flex; justify-content: space-between; align-items: center; background: linear-gradient(90deg, #1e3a8a, #1d4ed8); color: #ffffff; padding: 6px 12px; border-radius: 8px; font-size: 0.78rem; font-weight: 900; margin-top: 2px;">
+                                <span>📘 الأسدس الأول (الدورة الأولى — الأسابيع أ1 إلى أ17 · ${s1List.length} دروس)</span>
+                                <span style="background: rgba(255,255,255,0.2); padding: 1px 8px; border-radius: 999px; font-variant-numeric: tabular-nums;">نسبة إنجاز الأسدس 1: ${s1Pct}%</span>
+                            </div>
+                            ${s1List.map(renderLessonCardItem).join('')}
+                        `;
+                    }
+                    if (s2List.length > 0) {
+                        groupedHtml += `
+                            <div style="display: flex; justify-content: space-between; align-items: center; background: linear-gradient(90deg, #0f172a, #334155); color: #ffffff; padding: 6px 12px; border-radius: 8px; font-size: 0.78rem; font-weight: 900; margin-top: 6px;">
+                                <span>📗 الأسدس الثاني (الدورة الثانية — الأسابيع أ18 إلى أ34 · ${s2List.length} دروس)</span>
+                                <span style="background: rgba(255,255,255,0.2); padding: 1px 8px; border-radius: 999px; font-variant-numeric: tabular-nums;">نسبة إنجاز الأسدس 2: ${s2Pct}%</span>
+                            </div>
+                            ${s2List.map(renderLessonCardItem).join('')}
+                        `;
+                    }
+                    listContainer.innerHTML = groupedHtml;
+                } else {
+                    listContainer.innerHTML = displayLessons.map(renderLessonCardItem).join('');
+                }
+            }
+
+            if (!expandedFlag && !hasActiveFilter && filteredLessons.length > displayLessons.length) {
                 listContainer.innerHTML += `
                     <div style="text-align: center; margin-top: 4px;">
-                        <button type="button" onclick="if(typeof toggleCurriculumProgressCard==='function') toggleCurriculumProgressCard();" style="background: transparent; border: none; color: #1d4ed8; font-family:'Cairo',sans-serif; font-size: 0.77rem; font-weight: 800; cursor: pointer;">
-                            + عرض كافة دروس التوزيع السنوي المبرمجة (${allLessons.length - displayLessons.length} دروس إضافية)...
+                        <button type="button" onclick="if(typeof toggleCurriculumProgressCard==='function') toggleCurriculumProgressCard();" style="background: #eff6ff; border: 1px dashed #93c5fd; color: #1d4ed8; padding: 6px 16px; border-radius: 8px; font-family:'Cairo',sans-serif; font-size: 0.77rem; font-weight: 800; cursor: pointer;">
+                            + عرض كافة دروس التوزيع السنوي المبرمجة (${filteredLessons.length - displayLessons.length} دروس إضافية)...
                         </button>
                     </div>
                 `;
             }
+        }
+
+        if (typeof window.renderLucide === 'function') {
+            try { window.renderLucide(card); } catch (e) {}
         }
 
         return syncState;
@@ -5536,6 +5780,58 @@
         refresh(forceClass) {
             syncStateWithActiveClass(forceClass);
             renderAll();
+        },
+
+        toggleProgressCardExpanded(forceVal) {
+            state.progressCardExpanded = typeof forceVal === 'boolean' ? forceVal : !state.progressCardExpanded;
+            window._curriculumProgressExpanded = state.progressCardExpanded;
+            const cls = document.getElementById('lessonLogClassSelect')?.value || '';
+            renderOfficialAnnualDistributionProgressCard(cls, state.progressCardExpanded);
+            return state.progressCardExpanded;
+        },
+
+        toggleProgressCardAllParagraphs() {
+            const cls = document.getElementById('lessonLogClassSelect')?.value || '';
+            const syncState = getOfficialAnnualDistributionSyncState(cls);
+            const allLessons = syncState.timelineLessons || [];
+            if (!state.progressCardExpandedLessons) state.progressCardExpandedLessons = new Set();
+            if (state.progressCardExpandedLessons.size >= allLessons.length && allLessons.length > 0) {
+                state.progressCardExpandedLessons.clear();
+            } else {
+                state.progressCardExpanded = true;
+                window._curriculumProgressExpanded = true;
+                allLessons.forEach(l => state.progressCardExpandedLessons.add(l.lessonId));
+            }
+            renderOfficialAnnualDistributionProgressCard(cls, state.progressCardExpanded);
+        },
+
+        setProgressCardSemester(sem) {
+            state.progressCardSemester = (sem === 's1' || sem === 's2') ? sem : 'all';
+            const cls = document.getElementById('lessonLogClassSelect')?.value || '';
+            renderOfficialAnnualDistributionProgressCard(cls, state.progressCardExpanded);
+        },
+
+        setProgressCardStatus(status) {
+            state.progressCardStatus = ['all', 'completed', 'in_progress', 'planned'].includes(status) ? status : 'all';
+            const cls = document.getElementById('lessonLogClassSelect')?.value || '';
+            renderOfficialAnnualDistributionProgressCard(cls, state.progressCardExpanded);
+        },
+
+        setProgressCardSearch(q) {
+            state.progressCardSearch = q || '';
+            const cls = document.getElementById('lessonLogClassSelect')?.value || '';
+            renderOfficialAnnualDistributionProgressCard(cls, state.progressCardExpanded);
+        },
+
+        toggleProgressCardLessonDrawer(lessonId) {
+            if (!state.progressCardExpandedLessons) state.progressCardExpandedLessons = new Set();
+            if (state.progressCardExpandedLessons.has(lessonId)) {
+                state.progressCardExpandedLessons.delete(lessonId);
+            } else {
+                state.progressCardExpandedLessons.add(lessonId);
+            }
+            const cls = document.getElementById('lessonLogClassSelect')?.value || '';
+            renderOfficialAnnualDistributionProgressCard(cls, state.progressCardExpanded);
         },
 
         updateParagraphGuidanceNote(lessonId, axisId, paraId, noteText) {

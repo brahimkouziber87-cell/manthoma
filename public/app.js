@@ -36073,12 +36073,17 @@ window.isPresentationMode = isPresentationMode;
         }
 
         var _curriculumProgressExpanded = false;
+        window._curriculumProgressExpanded = false;
         function toggleCurriculumProgressCard() {
-            _curriculumProgressExpanded = !_curriculumProgressExpanded;
-            const className = document.getElementById('lessonLogClassSelect')?.value;
-            if (className) {
-                renderLessonLogCurriculumProgress(className);
+            if (window.StructuredCahier && typeof window.StructuredCahier.toggleProgressCardExpanded === 'function') {
+                _curriculumProgressExpanded = window.StructuredCahier.toggleProgressCardExpanded();
+                window._curriculumProgressExpanded = _curriculumProgressExpanded;
+                return;
             }
+            _curriculumProgressExpanded = !_curriculumProgressExpanded;
+            window._curriculumProgressExpanded = _curriculumProgressExpanded;
+            const className = document.getElementById('lessonLogClassSelect')?.value || '';
+            renderLessonLogCurriculumProgress(className);
         }
 
         function renderLessonLogCurriculumProgress(className) {
