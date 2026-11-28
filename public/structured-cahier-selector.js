@@ -1959,7 +1959,9 @@
 
     function getParallelClassesForLevel(levelKey, activeClass) {
         const classesObj = (window.db && window.db.classes) ? window.db.classes : {};
-        const allNames = Object.keys(classesObj);
+        const allNames = Array.isArray(classesObj)
+            ? classesObj.map(c => typeof c === 'string' ? c : ((c && (c.name || c.id)) || '')).filter(Boolean)
+            : Object.keys(classesObj);
         const getLvl = typeof window.getCurriculumLevelForClass === 'function'
             ? window.getCurriculumLevelForClass
             : () => 'TCS';
@@ -2374,6 +2376,7 @@
             const logAxes = Array.isArray(log.axes) ? log.axes : [];
             const fullLogText = normStr(`${log.title || ''} ${log.summary || ''} ${log.content || ''} ${logAxes.map(a => (typeof a === 'object' ? `${a.title || ''} ${(a.paragraphs || []).map(p => `${p.title || ''} ${p.content || ''}`).join(' ')}` : a)).join(' ')}`);
 
+            let anyAxisMatchedForLog = false;
             (matchedLesson.axes || []).forEach(ax => {
                 const axNorm = normStr(ax.title);
                 const axStripped = stripOrderPrefix(ax.title);
@@ -2401,6 +2404,7 @@
                     const shouldMarkEntireParagraph = paraMentioned || (axisMentioned && mentionedParas.size === 0);
 
                     if (axisMentioned || paraMentioned) {
+                        anyAxisMatchedForLog = true;
                         const pItems = p.items || [];
                         const explicitlyMentionedItemIndices = [];
                         pItems.forEach((itemLabel, idx) => {
@@ -2426,6 +2430,21 @@
                     }
                 });
             });
+
+            if (!anyAxisMatchedForLog && Array.isArray(matchedLesson.axes) && matchedLesson.axes.length > 0) {
+                const firstAx = matchedLesson.axes[0];
+                const firstPara = Array.isArray(firstAx.paragraphs) && firstAx.paragraphs[0];
+                if (firstAx && firstPara && Array.isArray(firstPara.items)) {
+                    firstPara.items.forEach((_, idx) => {
+                        const key = makeItemKey(matchedLesson.id, firstAx.id, firstPara.id, idx);
+                        if (!getClassCheckRecord(className, key)) {
+                            setClassCheckRecord(className, key, { date, week: weekNum, sessionType: sType, updatedAt: new Date().toISOString() });
+                            setItemWeekStamp(classLevelKey, key, weekNum);
+                            syncedCount++;
+                        }
+                    });
+                }
+            }
         });
 
         return syncedCount;
@@ -4264,6 +4283,16 @@
                 </div>
             `).join('');
 
+        const levelKeyForInsp = (cls && typeof window.getCurriculumLevelForClass === 'function')
+            ? (window.getCurriculumLevelForClass(cls) || state.levelKey)
+            : state.levelKey;
+        const curAll = window.MOROCCAN_SECONDARY_MATH_CURRICULUM || {};
+        const activeTrackSpec = curAll[levelKeyForInsp] || curAll.TCS || {};
+        const isLitTrack = ['TCLSH', '1BAC_LSH', '2BAC_LSH'].includes(levelKeyForInsp);
+        const skillBreakdownLabel = isLitTrack
+            ? '60% المستوى المهاري I (تطبيق مباشر) · 40% المستوى المهاري II (استحضار وتوليف)'
+            : '40% المستوى المهاري I · 45% المستوى المهاري II · 15% المستوى المهاري III (توليف واستدلال)';
+
         host.innerHTML = `
             <div class="sc-inspection-card">
                 <div class="sc-readiness-hero">
@@ -4275,9 +4304,45 @@
                             تقييم فوري لمدى استيفاء دفتر النصوص لمعايير المذكرة 155 والمذكرة 142-08 والتوجيهات التربوية 2007 (${esc(r.trackName)})
                         </p>
                     </div>
-                    <div class="sc-readiness-badge" style="background:${r.statusBg}; color:${r.statusColor}; border:1.5px solid ${r.statusColor};">
-                        <div style="font-size:1.35rem; line-height:1.1;">${r.score}%</div>
-                        <div style="font-size:0.7rem; margin-top:2px;">${esc(r.statusLabel)}</div>
+                    <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                        <button type="button" onclick="window.StructuredCahier.printStructuredMatrix(true)" style="padding:7px 12px; border-radius:8px; border:1px solid #1e3a8a; background:#eff6ff; color:#1e3a8a; font-family:'Cairo',sans-serif; font-size:0.76rem; font-weight:900; cursor:pointer; display:inline-flex; align-items:center; gap:5px;">
+                            🖨️ طباعة الدفتر الرسمي الشامل (3 أجزاء)
+                        </button>
+                        <button type="button" onclick="if(window.generateOfficialInspectionDossierPrint) window.generateOfficialInspectionDossierPrint();" style="padding:7px 12px; border-radius:8px; border:1px solid #047857; background:#ecfdf5; color:#065f46; font-family:'Cairo',sans-serif; font-size:0.76rem; font-weight:900; cursor:pointer; display:inline-flex; align-items:center; gap:5px;">
+                            📋 ملف التفتيش وحصيلة مجالس الأقسام PDF
+                        </button>
+                        <div class="sc-readiness-badge" style="background:${r.statusBg}; color:${r.statusColor}; border:1.5px solid ${r.statusColor};">
+                            <div style="font-size:1.35rem; line-height:1.1;">${r.score}%</div>
+                            <div style="font-size:0.7rem; margin-top:2px;">${esc(r.statusLabel)}</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="background:linear-gradient(135deg,#f8fafc 0%,#eff6ff 100%); border:1px solid #bfdbfe; border-radius:10px; padding:10px 14px; margin-bottom:12px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+                        <strong style="font-size:0.82rem; color:#1e3a8a;">📐 البطاقة المرجعية الرسمية للمسلك (${esc(activeTrackSpec.name || r.trackName)}) — التوجيهات التربوية (نونبر 2007) والمذكرة 142-08</strong>
+                        <span style="font-size:0.71rem; font-weight:800; color:#1d4ed8; background:#dbeafe; padding:2px 8px; border-radius:99px;">تغطية ≥ 75% من فقرات الفترة البينية في كل فرض</span>
+                    </div>
+                    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(155px, 1fr)); gap:8px; font-size:0.75rem;">
+                        <div style="background:#ffffff; border:1px solid #dbeafe; border-radius:7px; padding:6px 10px;">
+                            <div style="color:#64748b; font-weight:700;">الحصيص الأسبوعي والسنوي</div>
+                            <div style="color:#0f172a; font-weight:900; margin-top:2px;">${activeTrackSpec.weeklyHours || 5} س/أسبوع (${(activeTrackSpec.weeklyHours || 5) * 34} س/سنة)</div>
+                        </div>
+                        <div style="background:#ffffff; border:1px solid #dbeafe; border-radius:7px; padding:6px 10px;">
+                            <div style="color:#64748b; font-weight:700;">المعامل الرسمي للمادة</div>
+                            <div style="color:#1e3a8a; font-weight:900; margin-top:2px;">المعامل ${activeTrackSpec.coefficient || 4}</div>
+                        </div>
+                        <div style="background:#ffffff; border:1px solid #dbeafe; border-radius:7px; padding:6px 10px;">
+                            <div style="color:#64748b; font-weight:700;">الفروض المحروسة في الأسدس</div>
+                            <div style="color:#6d28d9; font-weight:900; margin-top:2px;">${activeTrackSpec.examsPerSemester || 3} فروض (${esc(activeTrackSpec.examDuration || 'ساعتان (2h)')})</div>
+                        </div>
+                        <div style="background:#ffffff; border:1px solid #dbeafe; border-radius:7px; padding:6px 10px;">
+                            <div style="color:#64748b; font-weight:700;">الفروض المنزلية في الأسدس</div>
+                            <div style="color:#047857; font-weight:900; margin-top:2px;">${activeTrackSpec.homeworksPerSemester || activeTrackSpec.examsPerSemester || 3} فروض منزلية + حصة تصحيح</div>
+                        </div>
+                    </div>
+                    <div style="margin-top:7px; font-size:0.73rem; color:#334155; font-weight:700;">
+                        🎯 <strong>توزيع المستويات المهارية في الفروض المحروسة (ص 9 من المذكرة 142-08):</strong> ${esc(skillBreakdownLabel)}
                     </div>
                 </div>
 

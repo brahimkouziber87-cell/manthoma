@@ -26,8 +26,10 @@
     function buildOfficialInspectionDossierModel(customDb) {
         const db = customDb || (window.db && typeof window.db === 'object' ? window.db : { classes: {} });
         const profile = db.teacherProfile || {};
-        const classesObj = db.classes && typeof db.classes === 'object' ? db.classes : {};
-        const classNames = Object.keys(classesObj);
+        const rawClasses = db.classes && typeof db.classes === 'object' ? db.classes : {};
+        const classNames = Array.isArray(rawClasses)
+            ? rawClasses.map(c => typeof c === 'string' ? c : ((c && (c.name || c.id)) || '')).filter(Boolean)
+            : Object.keys(rawClasses);
         const semester = db.currentSemester === 's2' ? 's2' : 's1';
 
         const ttSummary = (window.TimetableEngine && typeof window.TimetableEngine.calculateWeeklyTeachingHours === 'function')
@@ -39,8 +41,12 @@
         let totalStudentsAll = 0;
 
         classNames.forEach(clsName => {
-            const clsData = classesObj[clsName] || {};
-            const students = Array.isArray(clsData) ? clsData : (Array.isArray(clsData.students) ? clsData.students : []);
+            const clsData = (!Array.isArray(rawClasses) && rawClasses[clsName]) ? rawClasses[clsName] : {};
+            const students = Array.isArray(clsData)
+                ? clsData
+                : (Array.isArray(clsData.students)
+                    ? clsData.students
+                    : ((db.students && Array.isArray(db.students[clsName])) ? db.students[clsName] : []));
             totalStudentsAll += students.length;
 
             const streamCfg = (window.GradesCalculator && typeof window.GradesCalculator.getStreamOfficialConfig === 'function')
@@ -83,7 +89,13 @@
             const loggedHours = logs.reduce((acc, l) => acc + (Number(l && (l.duration || l.hours || 1)) || 1), 0);
             const officialWeekly = Number(streamCfg.weeklyHours) || 5;
             const plannedAnnualHours = officialWeekly * 34;
-            const curriculumCompletionPct = Math.min(100, Number(((loggedHours / Math.max(1, plannedAnnualHours)) * 100).toFixed(1)));
+            const syncState = (window.StructuredCahier && typeof window.StructuredCahier.getOfficialAnnualDistributionSyncState === 'function')
+                ? window.StructuredCahier.getOfficialAnnualDistributionSyncState(clsName)
+                : null;
+            const hoursCompletionPct = Math.min(100, Number(((loggedHours / Math.max(1, plannedAnnualHours)) * 100).toFixed(1)));
+            const curriculumCompletionPct = (syncState && syncState.overallProgressPct > 0)
+                ? syncState.overallProgressPct
+                : hoursCompletionPct;
 
             classSummaries.push({
                 className: clsName,
@@ -96,6 +108,10 @@
                 plannedAnnualHours,
                 loggedHours,
                 curriculumCompletionPct,
+                completedAxesCount: syncState ? syncState.completedAxesCount : 0,
+                totalPlannedAxes: syncState ? syncState.totalPlannedAxes : 0,
+                completedParagraphsCount: syncState ? syncState.completedParagraphsCount : 0,
+                totalPlannedParagraphs: syncState ? syncState.totalPlannedParagraphs : 0,
                 studentCount: students.length,
                 evaluatedCount: stats.count,
                 mean: stats.mean,
@@ -153,7 +169,10 @@
                     <td style="padding:5px 4px;border:1px solid #cbd5e1;text-align:center;">${c.stdDev.toFixed(2)}</td>
                     <td style="padding:5px 4px;border:1px solid #cbd5e1;text-align:center;color:#065f46;font-weight:800;">${c.excellentCount}</td>
                     <td style="padding:5px 4px;border:1px solid #cbd5e1;text-align:center;color:#991b1b;font-weight:800;">${c.strugglingCount}</td>
-                    <td style="padding:5px 4px;border:1px solid #cbd5e1;text-align:center;font-weight:700;">${c.loggedSessionsCount} حصة (${c.loggedHours || 0}س/${c.plannedAnnualHours || 170}س)</td>
+                    <td style="padding:5px 4px;border:1px solid #cbd5e1;text-align:center;font-weight:700;">
+                        <div>${c.loggedSessionsCount} حصة (${c.loggedHours || 0}س/${c.plannedAnnualHours || 170}س)</div>
+                        ${c.totalPlannedAxes > 0 ? `<div style="font-size:0.63rem;color:#1d4ed8;font-weight:800;margin-top:2px;">التوزيع السنوي: ${c.curriculumCompletionPct}% (${c.completedAxesCount}/${c.totalPlannedAxes} محور)</div>` : ''}
+                    </td>
                 </tr>
             `).join('')
             : `<tr><td colspan="12" style="padding:14px;text-align:center;border:1px solid #cbd5e1;color:#64748b;">لا توجد أقسام مسجلة حالياً</td></tr>`;
