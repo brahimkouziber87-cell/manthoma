@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+/* Smooth Tab Transition & View Entrance Animations */
+@keyframes tabViewFadeSlideIn {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.996);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.tab-view-enter {
+  animation: tabViewFadeSlideIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: opacity, transform;
+}
+
+.nav-tabs .nav-tab {
+  transition:
+    background-color 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+.nav-tabs .nav-tab:hover:not(.active) {
+  transform: translateY(-1.5px);
+}
+
+.nav-tabs .nav-tab.active {
+  transform: translateY(-1px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tab-view-enter {
+    animation: none !important;
+  }
+  .nav-tabs .nav-tab {
+    transition: none !important;
+  }
+}
+
+/* CNDP Law 09-08 Classroom Projection Privacy Mode */
+body.cndp-privacy-mode-active .student-name-cell,
+body.cndp-privacy-mode-active .massar-code-cell,
+body.cndp-privacy-mode-active .td-name,
+body.cndp-privacy-mode-active .student-name-link,
+body.cndp-privacy-mode-active .massar-cell,
+body.cndp-privacy-mode-active #studentCallName,
+body.cndp-privacy-mode-active [data-privacy-mask="true"] {
+  filter: blur(5px);
+  transition: filter 0.2s ease;
+  user-select: none;
+}
+
+body.cndp-privacy-mode-active .student-name-cell:hover,
+body.cndp-privacy-mode-active .massar-code-cell:hover,
+body.cndp-privacy-mode-active .td-name:hover,
+body.cndp-privacy-mode-active .student-name-link:hover,
+body.cndp-privacy-mode-active .massar-cell:hover,
+body.cndp-privacy-mode-active #studentCallName:hover,
+body.cndp-privacy-mode-active [data-privacy-mask="true"]:hover {
+  filter: blur(0);
+}
+
+@media (max-width: 768px) {
+  html, body {
+    max-width: 100vw;
+    overflow-x: hidden;
+  }
+  #dashboardView,
+  #reportsView,
+  #analysisView,
+  #annualView,
+  #examReportCard,
+  #gradesAbsenceImpactCard,
+  #dashMathOlympiadCard {
+    max-width: 100%;
+    overflow-x: hidden;
+    box-sizing: border-box;
+  }
+}
+
+

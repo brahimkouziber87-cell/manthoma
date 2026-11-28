@@ -1,0 +1,159 @@
+{
+  "entities": {
+    "UserBackup": {
+      "title": "UserBackup",
+      "description": "User pedagogical application state backup bound to a verified Google email and UID",
+      "type": "object",
+      "properties": {
+        "appData": {
+          "type": "string",
+          "maxLength": 900000,
+          "description": "Compressed or serialized JSON string of the application state"
+        },
+        "isCompressed": {
+          "type": "boolean",
+          "description": "Whether the payload is Gzip compressed"
+        },
+        "isChunked": {
+          "type": "boolean",
+          "description": "Whether the backup payload is split across subcollection chunks"
+        },
+        "chunksCount": {
+          "type": "number",
+          "description": "Total number of subcollection chunks"
+        },
+        "totalRawSize": {
+          "type": "number",
+          "description": "Original uncompressed string length"
+        },
+        "compressedSize": {
+          "type": "number",
+          "description": "Compressed string length"
+        },
+        "lastUpdated": {
+          "type": "string",
+          "maxLength": 64,
+          "format": "date-time",
+          "description": "ISO timestamp of the last update"
+        },
+        "lastSavedTimestamp": {
+          "type": "number",
+          "description": "Epoch milliseconds of the last update"
+        },
+        "userEmail": {
+          "type": "string",
+          "maxLength": 256,
+          "format": "email",
+          "description": "Verified email address of the authenticated teacher (must match request.auth.token.email)"
+        },
+        "syncMode": {
+          "type": "string",
+          "maxLength": 32,
+          "description": "Cloud sync mode identifier such as differential_v1 or full"
+        }
+      },
+      "required": ["userEmail"]
+    },
+    "BackupChunk": {
+      "title": "BackupChunk",
+      "description": "Subcollection chunk for large compressed application backups bound to a verified owner",
+      "type": "object",
+      "properties": {
+        "chunk": {
+          "type": "string",
+          "maxLength": 900000,
+          "description": "Slice of the serialized or compressed backup string"
+        },
+        "index": {
+          "type": "number",
+          "description": "Zero-based index of this chunk"
+        },
+        "totalChunks": {
+          "type": "number",
+          "description": "Total number of chunks in the backup"
+        },
+        "lastUpdated": {
+          "type": "string",
+          "maxLength": 64,
+          "format": "date-time",
+          "description": "ISO timestamp when this chunk was written"
+        }
+      },
+      "required": ["chunk", "index", "totalChunks", "lastUpdated"]
+    },
+    "DifferentialSlice": {
+      "title": "DifferentialSlice",
+      "description": "Hash-verified differential data slice or manifest stored under a verified teacher account to upload only modified domains",
+      "type": "object",
+      "properties": {
+        "sliceId": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Identifier of the pedagogical slice or manifest"
+        },
+        "hash": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "Deterministic digest hash of the slice content"
+        },
+        "payload": {
+          "type": "string",
+          "maxLength": 900000,
+          "description": "Gzip-compressed or JSON string payload of this slice"
+        },
+        "isCompressed": {
+          "type": "boolean",
+          "description": "Whether the slice payload is Gzip compressed"
+        },
+        "rawSize": {
+          "type": "number",
+          "description": "Uncompressed character size of the slice"
+        },
+        "compressedSize": {
+          "type": "number",
+          "description": "Compressed character size of the slice"
+        },
+        "lastUpdated": {
+          "type": "string",
+          "maxLength": 64,
+          "format": "date-time",
+          "description": "ISO timestamp when this slice was updated"
+        },
+        "lastSavedTimestamp": {
+          "type": "number",
+          "description": "Epoch milliseconds of the slice update"
+        },
+        "userEmail": {
+          "type": "string",
+          "maxLength": 256,
+          "format": "email",
+          "description": "Verified email address of the slice owner"
+        }
+      },
+      "required": [
+        "sliceId",
+        "hash",
+        "payload",
+        "isCompressed",
+        "lastUpdated",
+        "lastSavedTimestamp",
+        "userEmail"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserBackup",
+      "description": "Stores the primary backup metadata and payload strictly bound to the authenticated teacher's UID and verified email"
+    },
+    "/users/{userId}/chunks/{chunkId}": {
+      "schema": "BackupChunk",
+      "description": "Stores individual payload slices when a verified teacher's backup exceeds 600KB"
+    },
+    "/users/{userId}/slices/{sliceId}": {
+      "schema": "DifferentialSlice",
+      "description": "Stores hash-verified differential pedagogical slices and manifest for bandwidth-efficient incremental cloud sync"
+    }
+  }
+}

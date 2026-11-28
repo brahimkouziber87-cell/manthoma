@@ -1,0 +1,11 @@
+{
+  "name": "منظومة",
+  "description": "Generate, refine, and optimize high-quality AI prompts to improve your interactions with language models.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
