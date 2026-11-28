@@ -5223,7 +5223,12 @@
                     <!-- Date -->
                     <div>
                         <label style="display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; font-weight: 700; color: #334155; margin-bottom: 4px;">
-                            <span>تاريخ الحصة:</span>
+                            <span style="display: inline-flex; align-items: center; gap: 5px;">
+                                <span style="display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 5px; background: #eff6ff; color: #2563eb; border: 1px solid #bfdbfe;">
+                                    <span data-lucide="calendar-days" data-size="12"></span>
+                                </span>
+                                <span>تاريخ الحصة:</span>
+                            </span>
                             <span id="lessonLogDayTag" style="font-weight: 700; color: #2563eb; font-size: 0.76rem;">-</span>
                         </label>
                         <input type="date" id="lessonLogDate" onchange="onLessonLogDateChanged()" style="width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 0.85rem; font-weight: 600;">
@@ -5231,25 +5236,40 @@
                     </div>
                     <!-- Session Number -->
                     <div>
-                        <label style="display: block; font-size: 0.8rem; font-weight: 700; color: #334155; margin-bottom: 4px;">رقم الحصة (N°):</label>
+                        <label style="display: flex; align-items: center; gap: 5px; font-size: 0.8rem; font-weight: 700; color: #334155; margin-bottom: 4px;">
+                            <span style="display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 5px; background: #eef2ff; color: #4338ca; border: 1px solid #c7d2fe;">
+                                <span data-lucide="hash" data-size="12"></span>
+                            </span>
+                            <span>رقم الحصة (N°):</span>
+                        </label>
                         <input type="number" id="lessonLogSessionNum" min="1" placeholder="مثال: 1" style="width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 0.85rem; font-weight: 800; color: #1e40af;">
                     </div>
                     <!-- Session Type -->
                     <div>
-                        <label style="display: block; font-size: 0.8rem; font-weight: 700; color: #334155; margin-bottom: 4px;">طبيعة الحصة (مادة الرياضيات):</label>
+                        <label style="display: flex; align-items: center; justify-content: center; gap: 5px; text-align: center; font-size: 0.8rem; font-weight: 700; color: #334155; margin-bottom: 4px;">
+                            <span style="display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 5px; background: #ecfdf5; color: #059669; border: 1px solid #a7f3d0;">
+                                <span data-lucide="layers" data-size="12"></span>
+                            </span>
+                            <span>طبيعة الحصة:</span>
+                        </label>
                         <select id="lessonLogSessionType" onchange="onLessonLogSessionTypeChanged(this.value)" style="width: 100%; padding: 8px 10px; border-radius: 8px; border: 1.5px solid #cbd5e1; font-size: 0.85rem; font-weight: 700; background: #fff;">
-                            <option value="cours">📐 درس: بناء المفاهيم والخاصيات (Cours & Propriétés)</option>
-                            <option value="exercices">✏️ تمارين تطبيقية وتثبيت (Exercices d'application)</option>
-                            <option value="problemes">🎯 مسائل ووضعيات توليفية (Problèmes & Synthèse)</option>
-                            <option value="soutien">💡 حصة دعم واستدراك استثنائية (Soutien & Rattrapage)</option>
-                            <option value="homework">📝 تصحيح الواجب المنزلي (Correction des Devoirs)</option>
-                            <option value="controle">🚨 فرض محروس ومراقبة مستمرة (Contrôle Continu)</option>
-                            <option value="correction">✅ تصحيح الفرض وتحليل الأخطاء (Correction & Analyse)</option>
+                            <option value="cours">📘 درس: بناء المفاهيم والخاصيات (Cours & Propriétés)</option>
+                            <option value="exercices">✍️ تمارين تطبيقية وتثبيت (Exercices d'application)</option>
+                            <option value="problemes">🧩 مسائل ووضعيات توليفية (Problèmes & Synthèse)</option>
+                            <option value="soutien">🛟 حصة دعم واستدراك استثنائية (Soutien & Rattrapage)</option>
+                            <option value="homework">📋 تصحيح الواجب المنزلي (Correction des Devoirs)</option>
+                            <option value="controle">⏱️ فرض محروس ومراقبة مستمرة (Contrôle Continu)</option>
+                            <option value="correction">✔️ تصحيح الفرض وتحليل الأخطاء (Correction & Analyse)</option>
                         </select>
                     </div>
                     <!-- Time Slot -->
                     <div>
-                        <label style="display: block; font-size: 0.8rem; font-weight: 700; color: #334155; margin-bottom: 4px;">فترة / توقيت الحصة:</label>
+                        <label style="display: flex; align-items: center; gap: 5px; font-size: 0.8rem; font-weight: 700; color: #334155; margin-bottom: 4px;">
+                            <span style="display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 5px; background: #fffbeb; color: #d97706; border: 1px solid #fde68a;">
+                                <span data-lucide="clock" data-size="12"></span>
+                            </span>
+                            <span>فترة / توقيت الحصة:</span>
+                        </label>
                         <select id="lessonLogTimeSlot" style="width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 0.85rem; font-weight: 700; background: #fff;" onchange="onLessonLogTimeSlotChanged(this.value)">
                             <!-- Populated dynamically via updateLessonLogTimeSlotOptions -->
                         </select>
@@ -5257,7 +5277,12 @@
                     </div>
                     <!-- Duration -->
                     <div>
-                        <label style="display: block; font-size: 0.8rem; font-weight: 700; color: #334155; margin-bottom: 4px;">المدة الزمنية:</label>
+                        <label style="display: flex; align-items: center; gap: 5px; font-size: 0.8rem; font-weight: 700; color: #334155; margin-bottom: 4px;">
+                            <span style="display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 5px; background: #faf5ff; color: #7c3aed; border: 1px solid #ddd6fe;">
+                                <span data-lucide="timer" data-size="12"></span>
+                            </span>
+                            <span>المدة الزمنية:</span>
+                        </label>
                         <select id="lessonLogDuration" onchange="onLessonLogDurationChanged(this.value)" style="width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 0.85rem; font-weight: 700; background: #fff;">
                             <option value="2">ساعتان (2h)</option>
                             <option value="1">ساعة واحدة (1h)</option>
