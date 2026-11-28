@@ -4005,6 +4005,10 @@
         const modal = document.getElementById('curriculumQuickFillModal');
         if (modal) modal.style.display = 'none';
 
+        if (window.StructuredCahier && typeof window.StructuredCahier.setManualEditorOpen === 'function') {
+            window.StructuredCahier.setManualEditorOpen(true);
+        }
+
         const formCard = document.getElementById('lessonLogFormCard');
         if (formCard) formCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
@@ -4067,6 +4071,10 @@
         const modal = document.getElementById('curriculumQuickFillModal');
         if (modal) modal.style.display = 'none';
 
+        if (window.StructuredCahier && typeof window.StructuredCahier.setManualEditorOpen === 'function') {
+            window.StructuredCahier.setManualEditorOpen(true);
+        }
+
         const formCard = document.getElementById('lessonLogFormCard');
         if (formCard) formCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
@@ -4076,12 +4084,15 @@
         }
     }
 
-    function applyCurriculumLessonToForm(levelId, semesterId, lessonIndex) {
+    function applyCurriculumLessonToForm(levelId, semesterId, lessonIndexOrId, preferredAxisIndex) {
         const level = MOROCCAN_SECONDARY_MATH_CURRICULUM[levelId];
         if (!level) return;
         const sem = level.semesters[semesterId];
-        if (!sem || !sem.lessons || !sem.lessons[lessonIndex]) return;
-        const lesson = sem.lessons[lessonIndex];
+        if (!sem || !Array.isArray(sem.lessons)) return;
+        const lesson = (typeof lessonIndexOrId === 'number' && sem.lessons[lessonIndexOrId])
+            ? sem.lessons[lessonIndexOrId]
+            : (sem.lessons[lessonIndexOrId] || sem.lessons.find(l => l.id === lessonIndexOrId));
+        if (!lesson) return;
 
         // 1. Set lesson title
         const numInput = document.getElementById('lessonLogNumber');
@@ -4100,7 +4111,10 @@
         }
 
         // 2. Format axes for setLessonLogAxesFields
-        const preparedAxes = (lesson.axes || []).map(ax => ({
+        const sourceAxes = (typeof preferredAxisIndex === 'number' && lesson.axes && lesson.axes[preferredAxisIndex])
+            ? [lesson.axes[preferredAxisIndex]]
+            : (lesson.axes || []);
+        const preparedAxes = sourceAxes.map(ax => ({
             title: ax.title,
             color: '#ffffff',
             paragraphs: [
@@ -4116,9 +4130,13 @@
             window.setLessonLogAxesFields(preparedAxes);
         }
 
-        // 3. Close modal
+        // 3. Close modal & reveal manual editor
         const modal = document.getElementById('curriculumQuickFillModal');
         if (modal) modal.style.display = 'none';
+
+        if (window.StructuredCahier && typeof window.StructuredCahier.setManualEditorOpen === 'function') {
+            window.StructuredCahier.setManualEditorOpen(true);
+        }
 
         // 4. Scroll to form and toast
         const formCard = document.getElementById('lessonLogFormCard');

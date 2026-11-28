@@ -985,7 +985,7 @@
                     'gradesS1', 'gradesS2', 'notes', 'studentNotes', 'customEvaluations', 'remediationPlans', 'mathRemediationPlans',
                     'diagnostic', 'exams', 'upcomingExams', 'examReports', 'makeupExams', 'records',
                     'behaviors', 'behaviorLogs', 'positiveBehaviors', 'portfolioNotes', 'portfolioTasks', 'adminFollowUpSlips',
-                    'adminAuditTrail', 'lessonLog', 'lessonLogs', 'homework', 'homeworkAgenda', 'exercises',
+                    'adminAuditTrail', 'lessonLog', 'lessonLogs', 'cahierChecklist', 'homework', 'homeworkAgenda', 'exercises',
                     'curriculumEnhancements', 'agenda', 'academicMilestones', 'customMilestones', 'timetable',
                     'timetableCalendarSyncConfig', 'customHolidays', 'officialHolidays', 'teacherLeaves',
                     'holidayMigrationStats', 'tutoring', 'tutoringStudents', 'tutoringSessions', 'supportSessions',
@@ -1081,6 +1081,7 @@
                         payload: {
                             lessonLog: sourceDb.lessonLog || [],
                             lessonLogs: sourceDb.lessonLogs || [],
+                            cahierChecklist: sourceDb.cahierChecklist || {},
                             homework: sourceDb.homework || [],
                             homeworkAgenda: sourceDb.homeworkAgenda || [],
                             exercises: sourceDb.exercises || [],
@@ -35391,6 +35392,9 @@ window.isPresentationMode = isPresentationMode;
             if (typeof window.updateLessonLogSmartLegalCard === 'function') {
                 window.updateLessonLogSmartLegalCard();
             }
+            if (typeof window.refreshStructuredCahierSelector === 'function') {
+                window.refreshStructuredCahierSelector(className);
+            }
         }
 
         function onLessonLogDateChanged() {
@@ -35442,7 +35446,7 @@ window.isPresentationMode = isPresentationMode;
             const extraSupportEl = document.getElementById('statClassExtraSupportSessions');
             const lastDateEl = document.getElementById('statClassLastDate');
             const lastLessonEl = document.getElementById('statClassLastLesson');
-            const nextSessionBadge = document.getElementById('lessonLogNextSessionBadge');
+            const nextSessionBadge = document.getElementById('lessonLogSessionAutoBadge') || document.getElementById('lessonLogNextSessionBadge');
 
             if (totalSessionsEl) totalSessionsEl.textContent = logs.length;
 
@@ -35473,13 +35477,13 @@ window.isPresentationMode = isPresentationMode;
             }
 
             if (nextSessionBadge) {
-                nextSessionBadge.textContent = `الحصة القادمة المقترحة: #${logs.length + 1}`;
+                nextSessionBadge.textContent = `الحصة القادمة رقم: ${logs.length + 1}`;
             }
 
             // Auto suggest next session number in form if not editing
             if (!window._editingLessonLog) {
                 const sessionNumInput = document.getElementById('lessonLogSessionNum');
-                if (sessionNumInput && !sessionNumInput.value) {
+                if (sessionNumInput) {
                     sessionNumInput.value = logs.length + 1;
                 }
             }
@@ -35973,7 +35977,10 @@ window.isPresentationMode = isPresentationMode;
             // Search in predefined annual curriculum or enriched secondary qualifying curriculum
             let matchedPlannedAxes = null;
             if (typeof window.getCurriculumPlannedAxes === 'function') {
-                matchedPlannedAxes = window.getCurriculumPlannedAxes(className, lessonTitle);
+                const resolvedAxes = window.getCurriculumPlannedAxes(className, lessonTitle);
+                if (Array.isArray(resolvedAxes) && resolvedAxes.length > 0) {
+                    matchedPlannedAxes = resolvedAxes;
+                }
             }
             if (!matchedPlannedAxes) {
                 for (const [key, axes] of Object.entries(OFFICIAL_ANNUAL_CURRICULUM_AXES)) {
@@ -35987,14 +35994,23 @@ window.isPresentationMode = isPresentationMode;
 
             // Find all taught axes for this lesson in this class's lessonLogs
             const classLogs = (db.lessonLogs && className && db.lessonLogs[className]) ? db.lessonLogs[className] : [];
-            const matchingLogs = classLogs.filter(l => normalizeLessonTitle(l.number || l.title) === normKey);
+            const matchingLogs = classLogs.filter(l => {
+                const lNorm = normalizeLessonTitle(l.number || l.title);
+                return lNorm && (lNorm === normKey || lNorm.includes(normKey) || normKey.includes(lNorm));
+            });
 
+            const taughtAxesSet = new Set();
             const taughtAxes = [];
             matchingLogs.forEach(l => {
                 if (Array.isArray(l.axes)) {
                     l.axes.forEach(ax => {
                         const title = (typeof ax === 'object' && ax !== null) ? (ax.title || '') : String(ax);
-                        if (title && title.trim()) taughtAxes.push(title.trim());
+                        const trimmed = title ? title.trim() : '';
+                        const normAx = normalizeLessonTitle(trimmed);
+                        if (trimmed && !taughtAxesSet.has(normAx)) {
+                            taughtAxesSet.add(normAx);
+                            taughtAxes.push(trimmed);
+                        }
                     });
                 }
             });
@@ -36598,6 +36614,9 @@ window.isPresentationMode = isPresentationMode;
                 renderLessonLogs();
             }
 
+            if (window.StructuredCahier && typeof window.StructuredCahier.setManualEditorOpen === 'function') {
+                window.StructuredCahier.setManualEditorOpen(true);
+            }
             focusNewLessonLogForm();
 
             const lessonNumInput = document.getElementById('lessonLogNumber');
@@ -37672,6 +37691,9 @@ window.isPresentationMode = isPresentationMode;
         }
 
         function quickAddLessonAxisPreset(presetKey) {
+            if (window.StructuredCahier && typeof window.StructuredCahier.setManualEditorOpen === 'function') {
+                window.StructuredCahier.setManualEditorOpen(true);
+            }
             const presets = {
                 'theorem_complete': {
                     title: 'مبرهنة وخاصيات مميزة وتطبيقاتها',
@@ -39608,6 +39630,9 @@ window.isPresentationMode = isPresentationMode;
 
             updateLessonLogStats(className);
             updateLessonLogLessonsDatalist(className);
+            if (typeof window.refreshStructuredCahierSelector === 'function') {
+                window.refreshStructuredCahierSelector(className);
+            }
 
             const sequenceInfo = getLessonAxesSequenceInfo(className);
 
@@ -40156,6 +40181,9 @@ window.isPresentationMode = isPresentationMode;
             const btnCancel = document.getElementById('btnCancelEditLessonLog');
             if (btnCancel) btnCancel.style.display = 'inline-flex';
 
+            if (window.StructuredCahier && typeof window.StructuredCahier.setManualEditorOpen === 'function') {
+                window.StructuredCahier.setManualEditorOpen(true);
+            }
             const formCard = document.getElementById('lessonLogFormCard');
             if (formCard) {
                 formCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -40376,7 +40404,11 @@ window.isPresentationMode = isPresentationMode;
             if (isPresentationMode()) return window.notifySafeToast("وضع العرض مفعل. لا يمكن الحذف.");
             if (!(await window.showConfirmDialog('هل أنت متأكد من رغبتك في حذف هذه الحصة من دفتر النصوص؟'))) return;
             if (db.lessonLogs && db.lessonLogs[className]) {
-                db.lessonLogs[className] = db.lessonLogs[className].filter(l => l.id !== id);
+                const targetLog = db.lessonLogs[className].find(l => String(l.id) === String(id));
+                db.lessonLogs[className] = db.lessonLogs[className].filter(l => String(l.id) !== String(id));
+                if (targetLog && window.StructuredCahier && typeof window.StructuredCahier.uncheckItemsFromDeletedLog === 'function') {
+                    window.StructuredCahier.uncheckItemsFromDeletedLog(className, targetLog);
+                }
                 saveDB();
                 renderLessonLogs();
                 if (typeof renderDashboardWeeklyHomework === "function") renderDashboardWeeklyHomework();
