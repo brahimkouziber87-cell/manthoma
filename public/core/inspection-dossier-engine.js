@@ -88,7 +88,7 @@
 
             const loggedHours = logs.reduce((acc, l) => acc + (Number(l && (l.duration || l.hours || 1)) || 1), 0);
             const officialWeekly = Number(streamCfg.weeklyHours) || 5;
-            const plannedAnnualHours = officialWeekly * 34;
+            const plannedAnnualHours = Number(streamCfg.annualHours) || (officialWeekly * 34);
             const syncState = (window.StructuredCahier && typeof window.StructuredCahier.getOfficialAnnualDistributionSyncState === 'function')
                 ? window.StructuredCahier.getOfficialAnnualDistributionSyncState(clsName)
                 : null;
@@ -96,6 +96,9 @@
             const curriculumCompletionPct = (syncState && syncState.overallProgressPct > 0)
                 ? syncState.overallProgressPct
                 : hoursCompletionPct;
+            const cahierReadiness = (typeof window.StructuredCahier !== 'undefined' && typeof window.StructuredCahier.computeInspectionReadiness === 'function')
+                ? window.StructuredCahier.computeInspectionReadiness(clsName)
+                : null;
 
             classSummaries.push({
                 className: clsName,
@@ -112,6 +115,7 @@
                 totalPlannedAxes: syncState ? syncState.totalPlannedAxes : 0,
                 completedParagraphsCount: syncState ? syncState.completedParagraphsCount : 0,
                 totalPlannedParagraphs: syncState ? syncState.totalPlannedParagraphs : 0,
+                cahierReadinessScore: cahierReadiness ? cahierReadiness.score : null,
                 studentCount: students.length,
                 evaluatedCount: stats.count,
                 mean: stats.mean,
@@ -126,6 +130,16 @@
         });
 
         remediationTargets.sort((a, b) => a.average - b.average);
+
+        const recordedVisas = [];
+        const visasStore = (db.cahierVisas && typeof db.cahierVisas === 'object') ? db.cahierVisas : {};
+        Object.keys(visasStore).forEach(clsKey => {
+            if (!Array.isArray(visasStore[clsKey])) return;
+            visasStore[clsKey].forEach(v => {
+                if (v) recordedVisas.push({ ...v, className: clsKey });
+            });
+        });
+        recordedVisas.sort((a, b) => new Date(b.date || b.createdAt || 0) - new Date(a.date || a.createdAt || 0));
 
         return {
             generatedDate: new Date().toISOString().slice(0, 10),
@@ -146,7 +160,8 @@
             totalStudents: totalStudentsAll,
             totalWeeklyHours: ttSummary.totalWeeklyHours,
             classSummaries,
-            remediationTargets: remediationTargets.slice(0, 25)
+            remediationTargets: remediationTargets.slice(0, 25),
+            recordedVisas
         };
     }
 
@@ -257,6 +272,37 @@
                     <div>• <strong>بنية الفروض المحروسة:</strong> تغطية ≥ 75% من فقرات البرنامج المقررة في الفترة البينية، مع توزيع الأسئلة وفق المستويات المهارية المعتمدة: 60% م1 و40% م2 للتعليم الأصيل والآداب والفنون التطبيقية، و10% إلى 20% م3 مع التوازن بين م1 وم2 لباقي الجذوع والشعب العلمية والتقنية والاقتصادية.</div>
                     <div>• <strong>استثمار الفروض المنزلية وحصص التصحيح:</strong> تغطية المستويين المهاريين الثاني والثالث بنسبة 30% إلى 60% في الفروض المنزلية، مع تخصيص حصة رسمية لتصحيح كل فرض محروس ودعم التعثرات المرصودة وتوثيقها في دفتر النصوص.</div>
                 </div>
+
+                ${Array.isArray(model.recordedVisas) && model.recordedVisas.length > 0 ? `
+                <h4 style="margin:12px 0 8px 0;font-size:0.95rem;font-weight:900;color:#92400e;border-right:4px solid #d97706;padding-right:8px;">
+                    4. سجل تأشيرات المراقبة التربوية والإدارية المسجلة (المذكرة 155)
+                </h4>
+                <table style="width:100%;border-collapse:collapse;font-size:0.75rem;margin-bottom:16px;">
+                    <thead>
+                        <tr style="background:#fef3c7;color:#78350f;">
+                            <th style="padding:5px;border:1px solid #fcd34d;">القسم</th>
+                            <th style="padding:5px;border:1px solid #fcd34d;">الصفة</th>
+                            <th style="padding:5px;border:1px solid #fcd34d;">المؤشّر</th>
+                            <th style="padding:5px;border:1px solid #fcd34d;">التاريخ</th>
+                            <th style="padding:5px;border:1px solid #fcd34d;text-align:right;">الملاحظات والتوجيهات</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${model.recordedVisas.slice(0, 10).map(v => {
+                            const roleMap = { inspector: 'السيد المفتش التربوي', director: 'السيد مدير المؤسسة', censor: 'السيد الناظر / الحارس العام' };
+                            return `
+                                <tr>
+                                    <td style="padding:5px;border:1px solid #fcd34d;text-align:center;font-weight:800;">${escapeText(v.className || '-')}</td>
+                                    <td style="padding:5px;border:1px solid #fcd34d;text-align:center;font-weight:700;">${escapeText(roleMap[v.role] || roleMap.inspector)}</td>
+                                    <td style="padding:5px;border:1px solid #fcd34d;text-align:center;">${escapeText(v.officerName || '-')}</td>
+                                    <td style="padding:5px;border:1px solid #fcd34d;text-align:center;">${escapeText(v.date || '')}</td>
+                                    <td style="padding:5px;border:1px solid #fcd34d;text-align:right;">${escapeText(v.notes || '')}</td>
+                                </tr>
+                            `;
+                        }).join('')}
+                    </tbody>
+                </table>
+                ` : ''}
 
                 <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px;text-align:center;font-size:0.82rem;font-weight:800;">
                     <div style="border:1.5px dashed #94a3b8;border-radius:10px;padding:12px 10px 38px 10px;">توقيع الأستاذ(ة)</div>

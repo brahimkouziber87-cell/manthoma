@@ -2469,6 +2469,10 @@
             state.selectedLessonId = '';
             state.selectedAxisId = 'all';
             state.selectedParagraphId = 'all';
+            state.progressCardSearch = '';
+            state.progressCardSemester = 'all';
+            state.progressCardStatus = 'all';
+            if (state.progressCardExpandedLessons) state.progressCardExpandedLessons.clear();
             reconstructChecklistFromExistingLogs(cls);
         }
     }
@@ -3171,10 +3175,12 @@
     }
 
     // تصيير بطاقة التقدم والمزامنة التلقائية مع التوزيع السنوي الوزاري (#lessonLogCurriculumProgressCard)
-    function renderOfficialAnnualDistributionProgressCard(className, isExpanded) {
+    function renderOfficialAnnualDistributionProgressCard(className, isExpanded, options) {
         const card = document.getElementById('lessonLogCurriculumProgressCard');
         if (!card) return null;
 
+        const opts = options || {};
+        const listOnly = Boolean(opts.listOnly);
         const cls = className || document.getElementById('lessonLogClassSelect')?.value || '';
         const syncState = getOfficialAnnualDistributionSyncState(cls);
         const isFr = syncState.lang === 'fr';
@@ -3198,7 +3204,8 @@
 
         const allLessons = syncState.timelineLessons || [];
         const nextActiveLesson = allLessons.find(l => l.pct > 0 && l.pct < 100) || allLessons.find(l => l.pct === 0) || allLessons[allLessons.length - 1];
-        const nextExamTarget = (nextActiveLesson && nextActiveLesson.examTarget) || 'الفرض المحروس 1 (د1)';
+        const nextExamTarget = (nextActiveLesson && nextActiveLesson.examTarget)
+            || ((nextActiveLesson && nextActiveLesson.semester === 's2') ? 'الفرض المحروس 1 (د2)' : 'الفرض المحروس 1 (د1)');
 
         if (toggleText) {
             toggleText.textContent = expandedFlag
@@ -3211,6 +3218,7 @@
             toggleCountBadge.style.color = expandedFlag ? '#0f172a' : '#ffffff';
         }
         if (toggleBtn) {
+            toggleBtn.classList.toggle('is-expanded', expandedFlag);
             toggleBtn.style.background = expandedFlag
                 ? '#f8fafc'
                 : 'linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%)';
@@ -3221,7 +3229,7 @@
             toggleIcon.setAttribute('data-lucide', expandedFlag ? 'chevron-up' : 'layers');
         }
 
-        if (overallContainer) {
+        if (overallContainer && !listOnly) {
             const semFilter = state.progressCardSemester || 'all';
             const statusFilter = state.progressCardStatus || 'all';
             const searchQ = state.progressCardSearch || '';
@@ -3254,7 +3262,7 @@
                     <!-- 4 Executive KPI Cards -->
                     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 9px; margin-bottom: 10px; font-variant-numeric: tabular-nums;">
                         <!-- KPI 1: Lessons -->
-                        <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-right: 3.5px solid #2563eb; border-radius: 9px; padding: 8px 11px;">
+                        <div class="sc-prog-kpi-card" style="background: #f8fafc; border: 1px solid #e2e8f0; border-right: 3.5px solid #2563eb; border-radius: 9px; padding: 8px 11px;">
                             <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.72rem; color: #475569; font-weight: 800;">
                                 <span>حصيلة الدروس المقررة</span>
                                 <span style="background: #eff6ff; color: #1d4ed8; padding: 1px 6px; border-radius: 4px; font-weight: 900;">${syncState.totalPlannedLessons} درس</span>
@@ -3268,7 +3276,7 @@
                         </div>
 
                         <!-- KPI 2: Axes -->
-                        <div style="background: #f0fdf4; border: 1px solid #bbf7d0; border-right: 3.5px solid #059669; border-radius: 9px; padding: 8px 11px;">
+                        <div class="sc-prog-kpi-card" style="background: #f0fdf4; border: 1px solid #bbf7d0; border-right: 3.5px solid #059669; border-radius: 9px; padding: 8px 11px;">
                             <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.72rem; color: #166534; font-weight: 800;">
                                 <span>إنجاز المحاور الرسمية</span>
                                 <span style="background: #dcfce7; color: #15803d; padding: 1px 6px; border-radius: 4px; font-weight: 900;">${syncState.axesCompletionPct}%</span>
@@ -3282,7 +3290,7 @@
                         </div>
 
                         <!-- KPI 3: Paragraphs -->
-                        <div style="background: #eff6ff; border: 1px solid #bfdbfe; border-right: 3.5px solid #1d4ed8; border-radius: 9px; padding: 8px 11px;">
+                        <div class="sc-prog-kpi-card" style="background: #eff6ff; border: 1px solid #bfdbfe; border-right: 3.5px solid #1d4ed8; border-radius: 9px; padding: 8px 11px;">
                             <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.72rem; color: #1e40af; font-weight: 800;">
                                 <span>الفقرات البيداغوجية</span>
                                 <span style="background: #dbeafe; color: #1e3a8a; padding: 1px 6px; border-radius: 4px; font-weight: 900;">${syncState.paragraphsCompletionPct}%</span>
@@ -3296,7 +3304,7 @@
                         </div>
 
                         <!-- KPI 4: Next Exam Milestone (Note 142-08) -->
-                        <div style="background: #fffbeb; border: 1px solid #fde68a; border-right: 3.5px solid #d97706; border-radius: 9px; padding: 8px 11px;">
+                        <div class="sc-prog-kpi-card" style="background: #fffbeb; border: 1px solid #fde68a; border-right: 3.5px solid #d97706; border-radius: 9px; padding: 8px 11px;">
                             <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.72rem; color: #92400e; font-weight: 800;">
                                 <span>محطة المراقبة المستمرة</span>
                                 <span style="background: #fef3c7; color: #b45309; padding: 1px 6px; border-radius: 4px; font-weight: 900;">مذكرة 142-08</span>
@@ -3311,30 +3319,30 @@
                     </div>
 
                     <!-- Interactive Filter & Quick Search Toolbar -->
-                    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; padding-top: 8px; border-top: 1px dashed #cbd5e1;">
+                    <div class="sc-prog-toolbar" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; padding-top: 8px; border-top: 1px dashed #cbd5e1;">
                         <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
                             <!-- Semester Pills -->
-                            <div style="display: inline-flex; background: #f1f5f9; padding: 2px; border-radius: 7px; border: 1px solid #cbd5e1; gap: 2px;">
+                            <div class="sc-prog-seg-group" style="display: inline-flex; background: #f1f5f9; padding: 2px; border-radius: 7px; border: 1px solid #cbd5e1; gap: 2px;">
                                 ${[
                                     { id: 'all', label: 'السنة كاملة' },
                                     { id: 's1', label: 'الأسدس 1 (د1)' },
                                     { id: 's2', label: 'الأسدس 2 (د2)' }
                                 ].map(s => `
-                                    <button type="button" onclick="window.StructuredCahier.setProgressCardSemester('${s.id}')" style="padding: 3px 9px; border-radius: 5px; border: none; font-family: 'Cairo', sans-serif; font-size: 0.72rem; font-weight: 800; cursor: pointer; background: ${semFilter === s.id ? '#1e3a8a' : 'transparent'}; color: ${semFilter === s.id ? '#ffffff' : '#475569'};">
+                                    <button type="button" class="${semFilter === s.id ? 'is-active' : ''}" onclick="window.StructuredCahier.setProgressCardSemester('${s.id}')" style="padding: 3px 9px; border-radius: 5px; border: none; font-family: 'Cairo', sans-serif; font-size: 0.72rem; font-weight: 800; cursor: pointer; background: ${semFilter === s.id ? '#1e3a8a' : 'transparent'}; color: ${semFilter === s.id ? '#ffffff' : '#475569'};">
                                         ${s.label}
                                     </button>
                                 `).join('')}
                             </div>
 
                             <!-- Status Filter Pills -->
-                            <div style="display: inline-flex; background: #f1f5f9; padding: 2px; border-radius: 7px; border: 1px solid #cbd5e1; gap: 2px;">
+                            <div class="sc-prog-seg-group" style="display: inline-flex; background: #f1f5f9; padding: 2px; border-radius: 7px; border: 1px solid #cbd5e1; gap: 2px;">
                                 ${[
                                     { id: 'all', label: 'الكل' },
                                     { id: 'completed', label: 'مكتمل ✓' },
                                     { id: 'in_progress', label: 'قيد الإنجاز ⏳' },
                                     { id: 'planned', label: 'مبرمج ○' }
                                 ].map(f => `
-                                    <button type="button" onclick="window.StructuredCahier.setProgressCardStatus('${f.id}')" style="padding: 3px 8px; border-radius: 5px; border: none; font-family: 'Cairo', sans-serif; font-size: 0.72rem; font-weight: 800; cursor: pointer; background: ${statusFilter === f.id ? '#0f172a' : 'transparent'}; color: ${statusFilter === f.id ? '#ffffff' : '#475569'};">
+                                    <button type="button" class="${statusFilter === f.id ? 'is-active' : ''}" onclick="window.StructuredCahier.setProgressCardStatus('${f.id}')" style="padding: 3px 8px; border-radius: 5px; border: none; font-family: 'Cairo', sans-serif; font-size: 0.72rem; font-weight: 800; cursor: pointer; background: ${statusFilter === f.id ? '#0f172a' : 'transparent'}; color: ${statusFilter === f.id ? '#ffffff' : '#475569'};">
                                         ${f.label}
                                     </button>
                                 `).join('')}
@@ -3342,9 +3350,9 @@
                         </div>
 
                         <!-- Search Input & All Paragraphs Expand Control -->
-                        <div style="display: flex; align-items: center; gap: 6px; flex: 1; justify-content: flex-end; min-width: 240px;">
-                            <input type="text" value="${esc(searchQ)}" oninput="window.StructuredCahier.setProgressCardSearch(this.value)" placeholder="🔍 بحث سريع في دروس ومحاور التوزيع السنوي..." style="flex: 1; max-width: 270px; padding: 5px 10px; border-radius: 7px; border: 1px solid #cbd5e1; background: #f8fafc; font-family: 'Cairo', sans-serif; font-size: 0.75rem; font-weight: 700; color: #0f172a;" />
-                            <button type="button" onclick="window.StructuredCahier.toggleProgressCardAllParagraphs()" style="padding: 5px 10px; border-radius: 7px; border: 1px solid #cbd5e1; background: #ffffff; color: #1e3a8a; font-family: 'Cairo', sans-serif; font-size: 0.72rem; font-weight: 800; cursor: pointer; white-space: nowrap;">
+                        <div class="sc-prog-search-wrap" style="display: flex; align-items: center; gap: 6px; flex: 1; justify-content: flex-end; min-width: 240px;">
+                            <input type="text" id="scProgressCardSearchInput" class="sc-prog-search-input" value="${esc(searchQ)}" oninput="window.StructuredCahier.setProgressCardSearch(this.value)" placeholder="🔍 بحث سريع في دروس ومحاور التوزيع السنوي..." style="flex: 1; max-width: 270px; padding: 5px 10px; border-radius: 7px; border: 1px solid #cbd5e1; background: #f8fafc; font-family: 'Cairo', sans-serif; font-size: 0.75rem; font-weight: 700; color: #0f172a;" />
+                            <button type="button" class="sc-prog-all-paras-btn" onclick="window.StructuredCahier.toggleProgressCardAllParagraphs()" style="padding: 5px 10px; border-radius: 7px; border: 1px solid #cbd5e1; background: #ffffff; color: #1e3a8a; font-family: 'Cairo', sans-serif; font-size: 0.72rem; font-weight: 800; cursor: pointer; white-space: nowrap;">
                                 ${state.progressCardExpandedLessons && state.progressCardExpandedLessons.size >= allLessons.length && allLessons.length > 0 ? 'طي كافة الفقرات ▴' : `تفصيل كافة الفقرات (${syncState.totalPlannedParagraphs}) ▾`}
                             </button>
                         </div>
@@ -3405,7 +3413,8 @@
                             ? '✓ مكتمل'
                             : (ax.isInProgress ? `⏳ جارٍ (${ax.pct}%)` : `○ أ${ax.axisProposedStartWeek}`);
                         return `
-                            <label data-annual-axis-key="${esc(ls.lessonId)}::${esc(ax.axisId)}"
+                            <label class="sc-prog-axis-pill"
+                                   data-annual-axis-key="${esc(ls.lessonId)}::${esc(ax.axisId)}"
                                    data-annual-axis-status="${esc(ax.status)}"
                                    style="display:inline-flex; align-items:center; gap:6px; padding:5px 10px; border-radius:8px; border:1.5px solid ${axBorder}; background:${axBg}; color:${axColor}; font-size:0.75rem; font-weight:800; cursor:pointer; user-select:none; transition:all 0.15s ease;"
                                    title="${esc(ax.statusLabel)} — الفقرات المنجزة: ${ax.doneParagraphs}/${ax.totalParagraphs}">
@@ -3421,7 +3430,7 @@
                     const drawerParagraphsHtml = isDrawerOpen ? `
                         <div style="margin-top: 9px; padding-top: 9px; border-top: 1px dashed #cbd5e1; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 7px;">
                             ${(ls.axes || []).map(ax => `
-                                <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 7px 9px;">
+                                <div class="sc-prog-drawer-axis" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 7px 9px;">
                                     <div style="font-size: 0.74rem; font-weight: 900; color: #1e293b; margin-bottom: 5px; display: flex; justify-content: space-between; align-items: center;">
                                         <span dir="${isFr ? 'ltr' : 'rtl'}">محور ${ax.axisOrder}: ${esc(ax.title)}</span>
                                         <span style="font-size: 0.68rem; color: #047857; font-variant-numeric: tabular-nums;">${ax.pct}%</span>
@@ -3432,7 +3441,7 @@
                                             const pBorder = p.isFullyDone ? '#6ee7b7' : (p.doneCount > 0 ? '#93c5fd' : '#e2e8f0');
                                             const pColor = p.isFullyDone ? '#065f46' : (p.doneCount > 0 ? '#1e40af' : '#475569');
                                             return `
-                                                <label style="display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 4px 7px; border-radius: 6px; border: 1px solid ${pBorder}; background: ${pBg}; color: ${pColor}; font-size: 0.72rem; font-weight: 700; cursor: pointer;">
+                                                <label class="sc-prog-para-pill" style="display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 4px 7px; border-radius: 6px; border: 1px solid ${pBorder}; background: ${pBg}; color: ${pColor}; font-size: 0.72rem; font-weight: 700; cursor: pointer;">
                                                     <span style="display: inline-flex; align-items: center; gap: 5px;">
                                                         <input type="checkbox" ${p.isFullyDone ? 'checked' : ''} onchange="window.StructuredCahier.toggleMatrixParagraphForClass('${escJsAttr(cls)}', '${escJsAttr(ls.lessonId)}', '${escJsAttr(ax.axisId)}', '${escJsAttr(p.paraId)}', this.checked)" style="width: 13px; height: 13px; accent-color: #059669; margin: 0; cursor: pointer;" />
                                                         <span dir="${isFr ? 'ltr' : 'rtl'}">${esc(p.title)}</span>
@@ -3475,10 +3484,10 @@
                                     <span style="color: #475569; font-weight: 800;">المحاور: <b>${doneAxesInLesson}/${(ls.axes || []).length}</b> (${fullyDoneAxesInLesson} مكتمل)</span>
                                     <span style="color: #64748b; font-weight: 700;">الفقرات: <b>${doneParasInLesson}/${totalParasInLesson}</b></span>
                                     <span style="font-weight: 900; color: ${headerColor}; background: ${statusBadgeBg}; border: 1px solid ${borderColor}; padding: 1px 7px; border-radius: 5px; font-size: 0.8rem;">${ls.pct}%</span>
-                                    <button type="button" onclick="window.StructuredCahier.toggleProgressCardLessonDrawer('${escJsAttr(ls.lessonId)}')" style="background: #f8fafc; border: 1px solid #cbd5e1; color: #334155; padding: 3px 8px; border-radius: 6px; font-family:'Cairo',sans-serif; font-size: 0.71rem; font-weight: 800; cursor: pointer;">
+                                    <button type="button" class="sc-prog-drawer-btn" onclick="window.StructuredCahier.toggleProgressCardLessonDrawer('${escJsAttr(ls.lessonId)}')" style="background: #f8fafc; border: 1px solid #cbd5e1; color: #334155; padding: 3px 8px; border-radius: 6px; font-family:'Cairo',sans-serif; font-size: 0.71rem; font-weight: 800; cursor: pointer;">
                                         ${isDrawerOpen ? 'إخفاء الفقرات ▴' : `الفقرات (${totalParasInLesson}) ▾`}
                                     </button>
-                                    <button type="button" onclick="window.StructuredCahier.jumpToTimelineLesson('${escJsAttr(ls.lessonId)}', '${escJsAttr(ls.semester)}')" style="background: #eff6ff; border: 1px solid #93c5fd; color: #1d4ed8; padding: 3px 9px; border-radius: 6px; font-family:'Cairo',sans-serif; font-size: 0.71rem; font-weight: 800; cursor: pointer;">
+                                    <button type="button" class="sc-prog-jump-btn" onclick="window.StructuredCahier.jumpToTimelineLesson('${escJsAttr(ls.lessonId)}', '${escJsAttr(ls.semester)}')" style="background: #eff6ff; border: 1px solid #93c5fd; color: #1d4ed8; padding: 3px 9px; border-radius: 6px; font-family:'Cairo',sans-serif; font-size: 0.71rem; font-weight: 800; cursor: pointer;">
                                         تدوين في الدفتر ←
                                     </button>
                                 </div>
@@ -3497,8 +3506,14 @@
                 if (expandedFlag && semFilter === 'all' && !searchQ && statusFilter === 'all') {
                     const s1List = displayLessons.filter(l => l.semester !== 's2');
                     const s2List = displayLessons.filter(l => l.semester === 's2');
-                    const s1Pct = s1List.length > 0 ? Math.round(s1List.reduce((acc, l) => acc + l.pct, 0) / s1List.length) : 0;
-                    const s2Pct = s2List.length > 0 ? Math.round(s2List.reduce((acc, l) => acc + l.pct, 0) / s2List.length) : 0;
+                    const calcWeightedSemPct = (arr) => {
+                        const tot = arr.reduce((acc, l) => acc + (Number(l.totalItems) || 0), 0);
+                        const dn = arr.reduce((acc, l) => acc + (Number(l.doneItems) || 0), 0);
+                        if (tot > 0) return Math.round((dn / tot) * 100);
+                        return arr.length > 0 ? Math.round(arr.reduce((acc, l) => acc + (Number(l.pct) || 0), 0) / arr.length) : 0;
+                    };
+                    const s1Pct = calcWeightedSemPct(s1List);
+                    const s2Pct = calcWeightedSemPct(s2List);
                     let groupedHtml = '';
                     if (s1List.length > 0) {
                         groupedHtml += `
@@ -4288,7 +4303,7 @@
             : state.levelKey;
         const curAll = window.MOROCCAN_SECONDARY_MATH_CURRICULUM || {};
         const activeTrackSpec = curAll[levelKeyForInsp] || curAll.TCS || {};
-        const isLitTrack = ['TCLSH', '1BAC_LSH', '2BAC_LSH'].includes(levelKeyForInsp);
+        const isLitTrack = ['TCLSH', '1BAC_LSH', '2BAC_LSH', '1BAC_ARTS', '2BAC_ARTS'].includes(levelKeyForInsp);
         const skillBreakdownLabel = isLitTrack
             ? '60% المستوى المهاري I (تطبيق مباشر) · 40% المستوى المهاري II (استحضار وتوليف)'
             : '40% المستوى المهاري I · 45% المستوى المهاري II · 15% المستوى المهاري III (توليف واستدلال)';
@@ -4326,7 +4341,7 @@
                     <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(155px, 1fr)); gap:8px; font-size:0.75rem;">
                         <div style="background:#ffffff; border:1px solid #dbeafe; border-radius:7px; padding:6px 10px;">
                             <div style="color:#64748b; font-weight:700;">الحصيص الأسبوعي والسنوي</div>
-                            <div style="color:#0f172a; font-weight:900; margin-top:2px;">${activeTrackSpec.weeklyHours || 5} س/أسبوع (${(activeTrackSpec.weeklyHours || 5) * 34} س/سنة)</div>
+                            <div style="color:#0f172a; font-weight:900; margin-top:2px;">${activeTrackSpec.weeklyHours || 5} س/أسبوع (${activeTrackSpec.annualHours || ((activeTrackSpec.weeklyHours || 5) * 34)} س/سنة)</div>
                         </div>
                         <div style="background:#ffffff; border:1px solid #dbeafe; border-radius:7px; padding:6px 10px;">
                             <div style="color:#64748b; font-weight:700;">المعامل الرسمي للمادة</div>
@@ -5885,7 +5900,7 @@
         setProgressCardSearch(q) {
             state.progressCardSearch = q || '';
             const cls = document.getElementById('lessonLogClassSelect')?.value || '';
-            renderOfficialAnnualDistributionProgressCard(cls, state.progressCardExpanded);
+            renderOfficialAnnualDistributionProgressCard(cls, state.progressCardExpanded, { listOnly: true });
         },
 
         toggleProgressCardLessonDrawer(lessonId) {

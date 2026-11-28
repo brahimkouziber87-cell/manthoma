@@ -2527,22 +2527,24 @@
     };
 
     /**
-     * بناء المصفوفة المرجعية الشاملة لجميع الشعب والمسالك الـ 10 بالتعليم الثانوي التأهيلي
+     * بناء المصفوفة المرجعية الشاملة لجميع الشعب والمسالك الـ 12 بالتعليم الثانوي التأهيلي
      * وفق التوجيهات التربوية (نونبر 2007) والمذكرة الوزارية 142-08 (الجداول 1 إلى 12 والصفحة 9)
      */
     function buildAllTracksOfficialMatrixHTML(activeLevelId) {
-        const trackOrder = ['TCS', 'TCL', '1BAC_EXP', '1BAC_SM', '1BAC_ECO', '1BAC_LSH', '2BAC_EXP', '2BAC_SM', '2BAC_ECO', '2BAC_LSH'];
+        const trackOrder = ['TCS', 'TCL', '1BAC_EXP', '1BAC_SM', '1BAC_ECO', '1BAC_LSH', '1BAC_ARTS', '2BAC_EXP', '2BAC_SM', '2BAC_ECO', '2BAC_LSH', '2BAC_ARTS'];
         const tableMap = {
             TCS: 'جدول 1 (ص 2)',
             TCL: 'جدول 2 (ص 3)',
             '1BAC_LSH': 'جدول 3 (ص 3)',
-            '1BAC_EXP': 'جدول 4 (ص 3) و7 (AA)',
+            '1BAC_EXP': 'جدول 4 (ص 3)',
             '1BAC_SM': 'جدول 5 (ص 4)',
             '1BAC_ECO': 'جدول 6 (ص 5)',
-            '2BAC_EXP': 'جدول 8 (ص 6) و12 (AA)',
+            '1BAC_ARTS': 'جدول 7 (ص 5)',
+            '2BAC_EXP': 'جدول 8 (ص 6)',
             '2BAC_SM': 'جدول 9 (ص 7)',
             '2BAC_ECO': 'جدول 10 (ص 7)',
-            '2BAC_LSH': 'جدول 11 (ص 8)'
+            '2BAC_LSH': 'جدول 11 (ص 8)',
+            '2BAC_ARTS': 'جدول 12 (ص 8)'
         };
 
         const rowsHtml = trackOrder.map((id, idx) => {
@@ -2551,7 +2553,7 @@
             const isSel = id === activeLevelId;
             const s1Count = (t.semesters?.s1?.lessons || []).length;
             const s2Count = (t.semesters?.s2?.lessons || []).length;
-            const isLiterary = (id === 'TCL' || id === '1BAC_LSH' || id === '2BAC_LSH');
+            const isLiterary = (id === 'TCL' || id === '1BAC_LSH' || id === '2BAC_LSH' || id === '1BAC_ARTS' || id === '2BAC_ARTS');
             const note142SkillLevels = isLiterary
                 ? '60% م1 (12ن) · 40% م2 (8ن)'
                 : 'م1 وم2 متوازنان · م3 (10%–20%)';

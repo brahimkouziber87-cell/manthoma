@@ -14034,3 +14034,79 @@ body.dark-mode #lessonLogView .sc-readiness-hero > div:first-child div,
 body.dark-mode #lessonLogView .sc-readiness-hero > div:first-child p {
     color: #e2e8f0 !important;
 }
+
+/* =========================================================================
+   Curriculum Progress Card (01a66b4) Dark Mode & Mobile Polish
+   ========================================================================= */
+body.dark-mode #lessonLogView .sc-prog-kpi-card {
+    background: #0f172a !important;
+    border-color: #334155 !important;
+    color: #e2e8f0 !important;
+}
+body.dark-mode #lessonLogView .sc-prog-kpi-card div,
+body.dark-mode #lessonLogView .sc-prog-kpi-card span {
+    color: #e2e8f0 !important;
+}
+body.dark-mode #lessonLogView .sc-prog-kpi-card span[style*="background"] {
+    background: #1e293b !important;
+    color: #93c5fd !important;
+}
+body.dark-mode #lessonLogView .sc-prog-seg-group {
+    background: #1e293b !important;
+    border-color: #334155 !important;
+}
+body.dark-mode #lessonLogView .sc-prog-seg-group button:not(.is-active) {
+    color: #cbd5e1 !important;
+}
+body.dark-mode #lessonLogView .sc-prog-all-paras-btn,
+body.dark-mode #lessonLogView .sc-prog-drawer-btn,
+body.dark-mode #lessonLogView .sc-prog-jump-btn,
+body.dark-mode #lessonLogView .ll-progress-head-btn,
+body.dark-mode #lessonLogView #btnToggleCurriculumProgressCard.is-expanded {
+    background: #1e293b !important;
+    border-color: #475569 !important;
+    color: #e2e8f0 !important;
+}
+body.dark-mode #lessonLogView .sc-prog-drawer-axis {
+    background: #0f172a !important;
+    border-color: #334155 !important;
+}
+body.dark-mode #lessonLogView .sc-prog-drawer-axis > div:first-child {
+    color: #e2e8f0 !important;
+}
+body.dark-mode #lessonLogView .sc-prog-para-pill {
+    background: #1e293b !important;
+    border-color: #475569 !important;
+    color: #cbd5e1 !important;
+}
+body.dark-mode #lessonLogView .sc-prog-axis-pill {
+    background: #0f172a !important;
+    border-color: #475569 !important;
+    color: #e2e8f0 !important;
+}
+body.dark-mode #lessonLogView .sc-prog-axis-pill span[style*="rgba(255,255,255"] {
+    background: #1e293b !important;
+    color: #93c5fd !important;
+}
+body.dark-mode #lessonLogView .sc-annual-dist-overall > div:first-child > div:last-child,
+body.dark-mode #lessonLogView .sc-annual-dist-overall > div:first-child > div:last-child > span,
+body.dark-mode #lessonLogView .sc-annual-lesson-card > div:first-child span[style*="color: #475569"],
+body.dark-mode #lessonLogView .sc-annual-lesson-card > div:first-child span[style*="color: #64748b"] {
+    color: #cbd5e1 !important;
+}
+body.dark-mode #lessonLogView .sc-annual-lesson-card > div:first-child span[style*="background: #f1f5f9"] {
+    background: #1e293b !important;
+    border-color: #334155 !important;
+    color: #e2e8f0 !important;
+}
+@media (max-width: 640px) {
+    .sc-prog-search-wrap {
+        min-width: 0 !important;
+        width: 100% !important;
+        flex-wrap: wrap;
+    }
+    .sc-prog-search-input {
+        max-width: none !important;
+        width: 100% !important;
+    }
+}

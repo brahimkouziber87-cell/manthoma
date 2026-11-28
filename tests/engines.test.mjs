@@ -3785,7 +3785,98 @@ test('Lesson Log Evolution: Part 4 Annex, Inspection Readiness, Visas Ledger, Pa
     assert.ok(appSrc.includes('db.cahierVisas'), 'app.js PDF export must print recorded cahierVisas');
     assert.ok(htmlSrc.includes('id="structuredCahierInspectionHost"') && htmlSrc.includes('id="lessonLogPendingHomeworkBanner"') && htmlSrc.includes('id="lessonLogArchiveViewSwitcher"'), 'index.html must include Inspection host, Pending Homework banner, and Archive switcher');
     assert.ok(cssSrc.includes('.ll-archive-table') && cssSrc.includes('.sc-inspection-card'), 'style.css must style new table archive and inspection cards');
-    assert.ok(swSrc.includes('prof-digital-v4.9.4'), 'sw.js cache version must be bumped to v4.9.4');
+    assert.ok(/prof-digital-v4\.9\.[4-9]/.test(swSrc), 'sw.js cache version must be >= v4.9.4');
+});
+
+test('Deep Platform & Commit 01a66b4 Audit: Progress Card Focus-Safe Search, Weighted Semesters, 12-Track Parity (1BAC_ARTS/2BAC_ARTS), Bon de Tirage Profile & Inspection Dossier Visas', () => {
+    const { win, sandbox } = createDomSandbox(`<!DOCTYPE html><html dir="rtl" lang="ar"><body>
+        <select id="lessonLogClassSelect">
+            <option value="2BAC-PC-1" selected>2BAC-PC-1</option>
+            <option value="1BAC-ARTS-1">1BAC-ARTS-1</option>
+            <option value="2BAC-ARTS-1">2BAC-ARTS-1</option>
+        </select>
+        <input id="lessonLogDate" value="2026-11-28" />
+        <div id="lessonLogView"><div class="lesson-log-layout"></div></div>
+        <div id="lessonLogCurriculumProgressCard">
+            <span id="curriculumProgressClassBadge"></span>
+            <span id="curriculumProgressToggleIcon"></span>
+            <span id="curriculumProgressToggleText"></span>
+            <span id="curriculumProgressToggleCountBadge"></span>
+            <button id="btnToggleCurriculumProgressCard" type="button"></button>
+            <div id="curriculumOverallProgressContainer"></div>
+            <div id="curriculumLessonsProgressList"></div>
+        </div>
+        <div id="structuredCahierModeBarHost"></div>
+        <div id="structuredCahierSelectorHost"></div>
+        <div id="structuredCahierMatrixHost"></div>
+        <div id="structuredCahierTimelineHost"></div>
+        <div id="structuredCahierInspectionHost"></div>
+    </body></html>`);
+
+    runPublicScript(sandbox, 'public/core/massar-io.js');
+    runPublicScript(sandbox, 'public/core/grades-calculator.js');
+    runPublicScript(sandbox, 'public/core/timetable-engine.js');
+    runPublicScript(sandbox, 'public/core/inspection-dossier-engine.js');
+    runPublicScript(sandbox, 'public/secondary-math-curriculum.js');
+    runPublicScript(sandbox, 'public/structured-cahier-selector.js');
+
+    win.db = {
+        currentSemester: 's1',
+        currentClass: '2BAC-PC-1',
+        classes: { '2BAC-PC-1': [{ id: 's1', name: 'ياسين' }], '1BAC-ARTS-1': [], '2BAC-ARTS-1': [] },
+        grades: { '2BAC-PC-1': { s1: { s1: { f1: 14, f2: 15, f3: 16 } } } },
+        lessonLogs: { '2BAC-PC-1': [], '1BAC-ARTS-1': [], '2BAC-ARTS-1': [] },
+        cahierChecklist: {},
+        cahierVisas: {
+            '2BAC-PC-1': [
+                { id: 'v_1', role: 'inspector', officerName: "ذ. المفتش<script>alert(1)</script>", date: '2026-11-28', notes: 'مطابق للمذكرة 155 و142-08' }
+            ]
+        },
+        teacherProfile: { name: 'ذ. قزيبر', academy: 'الرباط سلا القنيطرة', directorate: 'الصخيرات تمارة', school: 'الثانوية التأهيلية', academicYear: '2026/2027' }
+    };
+    win.saveDB = () => {};
+    win.showAppToast = () => {};
+    win.notifySafeToast = () => {};
+
+    // 1. Focus-safe search on Progress Card (01a66b4 fix) + class-switch state reset
+    win.StructuredCahier.refresh('2BAC-PC-1');
+    win.StructuredCahier.toggleProgressCardExpanded(true);
+    const inputBefore = win.document.getElementById('scProgressCardSearchInput');
+    assert.ok(inputBefore, 'Progress card search input must have id scProgressCardSearchInput');
+    win.StructuredCahier.setProgressCardSearch('الاتصال');
+    const inputAfter = win.document.getElementById('scProgressCardSearchInput');
+    assert.equal(inputBefore, inputAfter, 'setProgressCardSearch must NOT destroy #scProgressCardSearchInput DOM node');
+
+    const clsSel = win.document.getElementById('lessonLogClassSelect');
+    clsSel.value = '1BAC-ARTS-1';
+    win.StructuredCahier.refresh('1BAC-ARTS-1');
+    assert.equal(win.document.getElementById('scProgressCardSearchInput').value, '', 'Switching class must reset stale progressCardSearch');
+
+    // 2. InspectionDossierEngine includes official annualHours & escaped cahierVisas
+    const dossierHtml = win.InspectionDossierEngine.renderOfficialInspectionDossierHtml(win.db);
+    assert.ok(dossierHtml.includes('سجل تأشيرات المراقبة التربوية والإدارية'), 'Inspection dossier HTML must render recorded visas table');
+    assert.equal(dossierHtml.includes('<script>alert(1)</script>'), false, 'Inspection dossier must escape visa officer names');
+    assert.ok(dossierHtml.includes('/102س') || dossierHtml.includes('/68س') || dossierHtml.includes('170س'), 'Inspection dossier must compute stream official annual hours');
+
+    // 3. Verify 12-track parity, Applied Arts in remediation/curriculum/exam-report/resources & Ministry title
+    const curSrc = fs.readFileSync(path.join(ROOT, 'public/secondary-math-curriculum.js'), 'utf8');
+    const remSrc = fs.readFileSync(path.join(ROOT, 'public/math-remediation-ai.js'), 'utf8');
+    const examSrc = fs.readFileSync(path.join(ROOT, 'public/exam-report.js'), 'utf8');
+    const resSrc = fs.readFileSync(path.join(ROOT, 'public/resources.js'), 'utf8');
+    const appSrc = fs.readFileSync(path.join(ROOT, 'public/app.js'), 'utf8');
+    const calSrc = fs.readFileSync(path.join(ROOT, 'public/annual-calendar.js'), 'utf8');
+    const latexSrc = fs.readFileSync(path.join(ROOT, 'public/latex-math-engine.js'), 'utf8');
+    const swSrc = fs.readFileSync(path.join(ROOT, 'public/sw.js'), 'utf8');
+
+    assert.ok(curSrc.includes("'1BAC_ARTS'") && curSrc.includes("'2BAC_ARTS'") && curSrc.includes("جدول 7 (ص 5)") && curSrc.includes("جدول 12 (ص 8)"), 'Curriculum comparison matrix must include all 12 official tracks and Note 142-08 Tables 7 & 12');
+    assert.ok(remSrc.includes("'1bac_arts'") && remSrc.includes("'2bac_arts'"), 'math-remediation-ai.js must define official 1bac_arts & 2bac_arts curricula');
+    assert.ok(examSrc.includes("curricKeyForCriteria === '1BAC_ARTS'") && examSrc.includes("curricKeyForCriteria === '2BAC_ARTS'"), 'exam-report.js must recognize 1BAC_ARTS & 2BAC_ARTS in Note 142-08 p.9 criteria');
+    assert.ok(resSrc.includes("'1BAC_ARTS': '1BAC-ARTS'") && resSrc.includes("'2BAC_ARTS': '2BAC-ARTS'"), 'resources.js must map 1BAC_ARTS & 2BAC_ARTS');
+    assert.ok(appSrc.includes("trackKey === '1BAC_ARTS' || trackKey === '2BAC_ARTS'"), 'app.js buildSpecificationPdfHTML must detect Applied Arts via trackKey');
+    assert.equal(calSrc.includes('التكوين المهني والتأهيل'), false, 'annual-calendar.js must use the official Ministry name without التكوين المهني والتأهيل');
+    assert.equal(latexSrc.includes("'2024/2025'"), false, 'latex-math-engine.js Bon de Tirage must not hardcode 2024/2025');
+    assert.ok(latexSrc.includes('db.teacherProfile') && latexSrc.includes('وزارة التربية الوطنية والتعليم الأولي والرياضة'), 'latex-math-engine.js Bon de Tirage must read db.teacherProfile and include official Ministry header');
+    assert.ok(swSrc.includes('prof-digital-v4.9.5'), 'sw.js cache version must be bumped to v4.9.5');
 });
 
 
