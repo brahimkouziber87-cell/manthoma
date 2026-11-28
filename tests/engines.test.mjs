@@ -3876,7 +3876,7 @@ test('Deep Platform & Commit 01a66b4 Audit: Progress Card Focus-Safe Search, Wei
     assert.equal(calSrc.includes('التكوين المهني والتأهيل'), false, 'annual-calendar.js must use the official Ministry name without التكوين المهني والتأهيل');
     assert.equal(latexSrc.includes("'2024/2025'"), false, 'latex-math-engine.js Bon de Tirage must not hardcode 2024/2025');
     assert.ok(latexSrc.includes('db.teacherProfile') && latexSrc.includes('وزارة التربية الوطنية والتعليم الأولي والرياضة'), 'latex-math-engine.js Bon de Tirage must read db.teacherProfile and include official Ministry header');
-    assert.ok(swSrc.includes('prof-digital-v4.9.5'), 'sw.js cache version must be bumped to v4.9.5');
+    assert.ok(/prof-digital-v4\.9\.[6-9]/.test(swSrc), 'sw.js cache version must be >= v4.9.6');
 });
 
 

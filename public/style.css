@@ -14115,7 +14115,6 @@ body.dark-mode #lessonLogView .sc-annual-lesson-card > div:first-child span[styl
 .app-owner-footer {
     margin: 22px auto 10px auto;
     padding: 10px 16px;
-    border-top: 1px solid #e2e8f0;
     background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
     border: 1px solid #cbd5e1;
     border-radius: 12px;
