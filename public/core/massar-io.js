@@ -234,6 +234,96 @@
         return '\uFEFF' + rows.join('\r\n');
     }
 
+    /**
+     * بناء ملف CSV قياسي لتصدير وتزامن الحصص والمحاور والأنشطة المنجزة في دفتر النصوص مع منظومة مسار (UTF-8 BOM)
+     */
+    function buildMassarCahierTextesCsvExport(logs, className, options) {
+        const opts = options || {};
+        const trackCode = opts.trackCode || '';
+        const trackName = opts.trackName || trackCode || 'الثانوي التأهيلي';
+        const teacherName = opts.teacherName || '';
+        const schoolYear = opts.schoolYear || '2025/2026';
+
+        const header = [
+            'رقم الحصة',
+            'تاريخ الإنجاز',
+            'الأسبوع التربوي',
+            'القسم',
+            'المسلك',
+            'الأسدس',
+            'التوقيت',
+            'المدة (س)',
+            'طبيعة النشاط التربوي',
+            'عنوان الدرس المقرر',
+            'المحاور المنجزة',
+            'الفقرات والأنشطة الديداكتيكية المنجزة',
+            'الواجب المنزلي / المراقبة المستمرة (142-08)',
+            'الأستاذ(ة)',
+            'الموسم الدراسي',
+            'معرف التزامن مسار'
+        ];
+
+        const sessionTypeLabels = {
+            cours: 'درس وبناء مفاهيم',
+            exercices: 'تمارين تطبيقية',
+            problemes: 'مسائل وتوليف',
+            soutien: 'دعم ومعالجة',
+            homework: 'تصحيح فرض منزلي',
+            controle: 'فرض محروس (مراقبة مستمرة)',
+            correction: 'تصحيح فرض محروس'
+        };
+
+        const cleanCsvCell = (val) => String(val === undefined || val === null ? '' : val)
+            .replace(/[\r\n\t]+/g, ' | ')
+            .replace(/;/g, '،')
+            .trim();
+
+        const rows = [header.join(';')];
+        const sortedLogs = Array.isArray(logs)
+            ? [...logs].sort((a, b) => String(a && a.date || '').localeCompare(String(b && b.date || '')))
+            : [];
+
+        sortedLogs.forEach((log, idx) => {
+            if (!log) return;
+            const parsedDate = parseMassarDate(log.date || '');
+            const massarDate = parsedDate.fullDate || log.date || '';
+            const axesArr = Array.isArray(log.axes) ? log.axes : [];
+            const axesTitles = axesArr.map(a => (typeof a === 'object' && a !== null ? a.title : String(a || ''))).filter(Boolean).join(' + ');
+            const paragraphsDetails = axesArr.map(a => {
+                if (typeof a !== 'object' || a === null || !Array.isArray(a.paragraphs)) return '';
+                return a.paragraphs.map(p => `${p.title || ''}${p.content ? ': ' + p.content : ''}`).filter(Boolean).join(' / ');
+            }).filter(Boolean).join(' || ') || log.summary || '';
+
+            const semLabel = (log.massarSemester === 's2' || String(log.structuredLessonId || '').includes('_s2_'))
+                ? 'الأسدس الثاني'
+                : 'الأسدس الأول';
+
+            const syncCode = log.massarSyncCode || `MSR-${cleanCsvCell(className)}-${log.weekNum || (idx + 1)}-${log.sessionNum || (idx + 1)}`;
+
+            const cells = [
+                cleanCsvCell(log.sessionNum || (idx + 1)),
+                cleanCsvCell(massarDate),
+                cleanCsvCell(log.weekNum ? `أسبوع ${log.weekNum}` : ''),
+                cleanCsvCell(className),
+                cleanCsvCell(trackName),
+                cleanCsvCell(semLabel),
+                cleanCsvCell(log.timeSlot || ''),
+                cleanCsvCell(log.duration || '2'),
+                cleanCsvCell(sessionTypeLabels[log.sessionType] || log.sessionType || 'درس'),
+                cleanCsvCell(log.number || log.lesson || log.title || ''),
+                cleanCsvCell(axesTitles || log.title || ''),
+                cleanCsvCell(paragraphsDetails),
+                cleanCsvCell(log.homework || log.notes || ''),
+                cleanCsvCell(teacherName),
+                cleanCsvCell(schoolYear),
+                cleanCsvCell(syncCode)
+            ];
+            rows.push(cells.join(';'));
+        });
+
+        return '\uFEFF' + rows.join('\r\n');
+    }
+
     const MassarIO = {
         parseMassarDate,
         isMassarCode,
@@ -242,7 +332,8 @@
         normalizeGroupValue,
         parseMassarGradeValue,
         validateMassarImportRow,
-        buildMassarCsvExport
+        buildMassarCsvExport,
+        buildMassarCahierTextesCsvExport
     };
 
     window.MassarIO = MassarIO;

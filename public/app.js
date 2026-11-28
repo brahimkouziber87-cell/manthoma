@@ -35971,6 +35971,10 @@ window.isPresentationMode = isPresentationMode;
             };
 
             if (!lessonTitle) return defaultRes;
+            if (window.StructuredCahier && typeof window.StructuredCahier.getLessonAnnualDistributionProgress === 'function') {
+                const syncedProgress = window.StructuredCahier.getLessonAnnualDistributionProgress(className, lessonTitle);
+                if (syncedProgress) return syncedProgress;
+            }
             const normKey = normalizeLessonTitle(lessonTitle);
             defaultRes.normKey = normKey;
 
@@ -36076,6 +36080,11 @@ window.isPresentationMode = isPresentationMode;
         function renderLessonLogCurriculumProgress(className) {
             const card = document.getElementById('lessonLogCurriculumProgressCard');
             if (!card) return;
+
+            if (window.StructuredCahier && typeof window.StructuredCahier.renderOfficialAnnualDistributionProgressCard === 'function') {
+                window.StructuredCahier.renderOfficialAnnualDistributionProgressCard(className, _curriculumProgressExpanded);
+                return;
+            }
 
             const badge = document.getElementById('curriculumProgressClassBadge');
             if (badge) badge.textContent = className || '-';
@@ -40390,6 +40399,14 @@ window.isPresentationMode = isPresentationMode;
             window._unlinkCalendarEvent = false;
             if (typeof renderCalendarExamSuggestions === 'function') {
                 renderCalendarExamSuggestions();
+            }
+
+            if (window.StructuredCahier && typeof window.StructuredCahier.syncWithOfficialAnnualDistribution === 'function') {
+                window.StructuredCahier.syncWithOfficialAnnualDistribution(className, {
+                    source: 'manual_form_save',
+                    logId: sessionRecord.id,
+                    lessonTitle: sessionRecord.number || sessionRecord.title || ''
+                });
             }
 
             saveDB();
@@ -51162,6 +51179,19 @@ ${log.notes || 'سير الحصة عادي'}
                 let totalPlannedLessons = 0;
 
                 classesList.forEach(cls => {
+                    if (window.StructuredCahier && typeof window.StructuredCahier.getOfficialAnnualDistributionSyncState === 'function') {
+                        const syncState = window.StructuredCahier.getOfficialAnnualDistributionSyncState(cls);
+                        const hasLogs = db.lessonLogs && Array.isArray(db.lessonLogs[cls]) && db.lessonLogs[cls].length > 0;
+                        const hasChecks = db.cahierChecklist && db.cahierChecklist[cls] && Object.keys(db.cahierChecklist[cls]).length > 0;
+                        if (syncState && (hasLogs || hasChecks || syncState.completedAxesCount > 0 || syncState.completedItemsCount > 0)) {
+                            sumPercent += (syncState.axesCompletionPct || syncState.overallCompletionPct || 0);
+                            totalCompletedLessons += (syncState.completedLessonsCount || 0);
+                            totalPlannedLessons += (syncState.totalLessonsCount || 0);
+                            validClasses++;
+                            return;
+                        }
+                    }
+
                     const logs = (db.lessonLogs && Array.isArray(db.lessonLogs[cls])) ? db.lessonLogs[cls] : [];
                     if (logs.length === 0) return;
 

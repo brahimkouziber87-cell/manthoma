@@ -5175,9 +5175,10 @@
                 </div>
             </div>
 
-            <!-- Structured Zero-Typing Cahier de Textes Mode Switcher & Interactive Matrix -->
+            <!-- Structured Zero-Typing Cahier de Textes Mode Switcher, Interactive Matrix & Timeline View -->
             <div id="structuredCahierModeBarHost" class="hide-in-presentation" style="margin-top: 14px;"></div>
             <div id="structuredCahierMatrixHost" style="display: none; margin-top: 12px;"></div>
+            <div id="structuredCahierTimelineHost" style="display: none; margin-top: 12px;"></div>
 
             <!-- Two-column Responsive Layout for Lesson Log with Dedicated Resources & Videos Sidebar -->
             <div class="lesson-log-layout" style="margin-top: 16px;">
@@ -5198,6 +5199,10 @@
                         </span>
                     </div>
                     <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                        <button type="button" id="btnAddNewOfficialLessonForm" onclick="window.StructuredCahier && window.StructuredCahier.toggleNewLessonDropdown(event, 'selector')" class="btn-secondary" style="background: #ecfdf5; border: 1.5px solid #6ee7b7; color: #047857; padding: 5px 12px; border-radius: 6px; font-size: 0.78rem; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;" title="إضافة درس جديد من قائمة جميع الدروس المقررة وفق التوجيهات التربوية لمادة الرياضيات سلك الثانوي التأهيلي">
+                            <span data-lucide="book-open" data-size="13"></span>
+                            <span>إضافة درس جديد ▾</span>
+                        </button>
                         <button type="button" id="btnScanHandwrittenLessonPlanForm" onclick="window.openHandwrittenCameraScannerModal && window.openHandwrittenCameraScannerModal('lesson_plan', document.getElementById('lessonLogClassSelect') ? document.getElementById('lessonLogClassSelect').value : '')" class="btn-secondary" style="background: #f0fdfa; border: 1.5px solid #5eead4; color: #0f766e; padding: 5px 12px; border-radius: 6px; font-size: 0.78rem; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; transition: all 0.2s;" title="التقاط صورة لجذاذة التحضير أو خطة الدرس اليدوية بالكاميرا وتعبئة الحقول تلقائياً بواسطة Gemini AI">
                             <span data-lucide="camera" data-size="13"></span>
                             <span>تصوير جذاذة خط اليد (Gemini AI) 📸</span>
