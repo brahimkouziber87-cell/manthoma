@@ -1647,7 +1647,7 @@
                 <div class="header-top">
                     <div style="text-align: right; width: 33%; line-height: 1.35;">
                         <strong style="color: #0f172a; font-size: 9pt;">المملكة المغربية</strong><br>
-                        <span style="color: #1e3a8a; font-weight: 800;">وزارة التربية الوطنية والتعليم الأولي والتكوين المهني والتأهيل</span><br>
+                        <span style="color: #1e3a8a; font-weight: 800;">وزارة التربية الوطنية والتعليم الأولي والرياضة</span><br>
                         <span>${escapeHtml(meta.academy)}</span><br>
                         <span>${escapeHtml(meta.direction)}</span><br>
                         <strong>المؤسسة:</strong> <span style="color: #1e3a8a;">${escapeHtml(meta.school)}</span>
@@ -1828,7 +1828,7 @@
                 <!-- ترويسة الصفحة الثانية المصغرة -->
                 <div style="border: 1.5px solid #1e3a8a; border-radius: 6px; padding: 5px 8px; background: #f8fafc; margin-bottom: 6px;">
                     <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #cbd5e1; padding-bottom: 3px; margin-bottom: 3px; font-size: 7.5pt;">
-                        <div style="font-weight: 700; color: #0f172a;">المملكة المغربية · وزارة التربية الوطنية والتعليم الأولي والتكوين المهني والتأهيل · ${escapeHtml(meta.school)}</div>
+                        <div style="font-weight: 700; color: #0f172a;">المملكة المغربية · وزارة التربية الوطنية والتعليم الأولي والرياضة · ${escapeHtml(meta.school)}</div>
                         <div style="font-weight: 800; color: #15803d;">مادة الرياضيات · السلك الثانوي التأهيلي (${escapeHtml(meta.year)})</div>
                         <div style="font-weight: 700; color: #1e3a8a;">الأستاذ(ة): ${escapeHtml(teacher)}</div>
                     </div>
@@ -2636,7 +2636,7 @@
                 <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #cbd5e1; padding-bottom: 5px; margin-bottom: 6px; font-size: 8.5pt;">
                     <div style="line-height: 1.4;">
                         <strong>المملكة المغربية</strong><br>
-                        <span style="color: #1e3a8a; font-weight: 800;">وزارة التربية الوطنية والتعليم الأولي والتكوين المهني والتأهيل</span><br>
+                        <span style="color: #1e3a8a; font-weight: 800;">وزارة التربية الوطنية والتعليم الأولي والرياضة</span><br>
                         <span>${escapeHtml(meta.academy)} — ${escapeHtml(meta.direction)}</span><br>
                         <strong>المؤسسة: ${escapeHtml(meta.school)}</strong>
                     </div>
@@ -2710,7 +2710,7 @@
                 </div>
             </div>
             <div style="border-top: 1px solid #cbd5e1; padding-top: 3px; margin-top: 4px; display: flex; justify-content: space-between; font-size: 7.2pt; color: #64748b;">
-                <span>المملكة المغربية · وزارة التربية الوطنية والتعليم الأولي والتكوين المهني والتأهيل · محضر الفرض المحروس التعويضي رقم ${examNum} (${escapeHtml(className)}) — المذكرة 142-08</span>
+                <span>المملكة المغربية · وزارة التربية الوطنية والتعليم الأولي والرياضة · محضر الفرض المحروس التعويضي رقم ${examNum} (${escapeHtml(className)}) — المذكرة 142-08</span>
                 <span>صفحة رسمية A4 (1/1)</span>
             </div>
         </div>

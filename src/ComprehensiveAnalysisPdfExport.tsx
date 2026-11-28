@@ -510,7 +510,7 @@ const ComprehensiveAnalysisPdfExport = forwardRef<ComprehensivePdfExportHandle, 
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                   <div style={{ textAlign: 'right', fontSize: '11px', lineHeight: '1.45', color: '#334155', fontWeight: 700, width: '33%' }}>
                     <div style={{ fontWeight: 900, color: '#0f172a', fontSize: '13px' }}>المملكة المغربية</div>
-                    <div style={{ color: '#1e3a8a', fontWeight: 800 }}>وزارة التربية الوطنية والتعليم الأولي والتكوين المهني والتأهيل</div>
+                    <div style={{ color: '#1e3a8a', fontWeight: 800 }}>وزارة التربية الوطنية والتعليم الأولي والرياضة</div>
                     <div>{academy}</div>
                     <div>{directorate} · المؤسسة: <strong style={{ color: '#1e3a8a' }}>{school}</strong></div>
                   </div>
@@ -735,7 +735,7 @@ const ComprehensiveAnalysisPdfExport = forwardRef<ComprehensivePdfExportHandle, 
               {/* Header Mini */}
               <div style={{ height: '3px', background: 'linear-gradient(90deg, #1e3a8a 0%, #d4af37 50%, #15803d 100%)', borderRadius: '2px', marginBottom: '6px' }}></div>
               <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '9.5px', fontWeight: 700, color: '#475569', marginBottom: '4px' }}>
-                <span>المملكة المغربية · وزارة التربية الوطنية والتعليم الأولي والتكوين المهني والتأهيل · {school}</span>
+                <span>المملكة المغربية · وزارة التربية الوطنية والتعليم الأولي والرياضة · {school}</span>
                 <span>مادة الرياضيات · السلك الثانوي التأهيلي · المذكرة 142-08</span>
               </div>
               <div style={{ borderBottom: '1.5px solid #0f172a', paddingBottom: '8px', marginBottom: '14px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
@@ -848,7 +848,7 @@ const ComprehensiveAnalysisPdfExport = forwardRef<ComprehensivePdfExportHandle, 
               {/* Header Mini */}
               <div style={{ height: '3px', background: 'linear-gradient(90deg, #1e3a8a 0%, #d4af37 50%, #15803d 100%)', borderRadius: '2px', marginBottom: '6px' }}></div>
               <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '9.5px', fontWeight: 700, color: '#475569', marginBottom: '4px' }}>
-                <span>المملكة المغربية · وزارة التربية الوطنية والتعليم الأولي والتكوين المهني والتأهيل · {school}</span>
+                <span>المملكة المغربية · وزارة التربية الوطنية والتعليم الأولي والرياضة · {school}</span>
                 <span>مادة الرياضيات · السلك الثانوي التأهيلي · المذكرة 142-08</span>
               </div>
               <div style={{ borderBottom: '1.5px solid #0f172a', paddingBottom: '8px', marginBottom: '14px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
@@ -992,7 +992,7 @@ const ComprehensiveAnalysisPdfExport = forwardRef<ComprehensivePdfExportHandle, 
                   {/* Header Mini */}
                   <div style={{ height: '3px', background: 'linear-gradient(90deg, #1e3a8a 0%, #d4af37 50%, #15803d 100%)', borderRadius: '2px', marginBottom: '6px' }}></div>
                   <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '9.5px', fontWeight: 700, color: '#475569', marginBottom: '4px' }}>
-                    <span>المملكة المغربية · وزارة التربية الوطنية والتعليم الأولي والتكوين المهني والتأهيل · {school}</span>
+                    <span>المملكة المغربية · وزارة التربية الوطنية والتعليم الأولي والرياضة · {school}</span>
                     <span>الأستاذ(ة): {teacherName} · الموسم: {academicYear}</span>
                   </div>
                   <div style={{ borderBottom: '1.5px solid #0f172a', paddingBottom: '8px', marginBottom: '14px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>

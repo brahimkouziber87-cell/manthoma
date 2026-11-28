@@ -78,7 +78,7 @@
             name: (tp.name || st.teacherName || 'الأستاذ(ة)').trim(),
             subject: (tp.subject || st.subject || 'المادة الدراسية').trim(),
             school: (tp.school || st.school || 'المؤسسة التعليمية').trim(),
-            academy: (tp.academy || 'وزارة التربية الوطنية والتعليم الأولي والتكوين المهني والتأهيل').trim()
+            academy: (tp.academy || 'وزارة التربية الوطنية والتعليم الأولي والرياضة').trim()
         };
     }
 
@@ -2836,7 +2836,7 @@
                 <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #0f172a; padding-bottom: 12px; margin-bottom: 16px;">
                     <div style="text-align: right; font-size: 0.82rem; line-height: 1.4;">
                         <div style="font-weight: 800;">المملكة المغربية</div>
-                        <div>وزارة التربية الوطنية والتعليم الأولي والتكوين المهني والتأهيل</div>
+                        <div>وزارة التربية الوطنية والتعليم الأولي والرياضة</div>
                         <div>برنامج الدعم التربوي والتقوية الخصوصية</div>
                     </div>
                     <div style="text-align: center;">
@@ -6071,7 +6071,7 @@
         const teacherName = tp.name || 'الأستاذ(ة)';
         const subjectName = tp.subject || 'المادة الدراسية';
         const schoolName = tp.school || 'المؤسسة التعليمية';
-        const academy = tp.academy || 'وزارة التربية الوطنية والتعليم الأولي والتكوين المهني والتأهيل';
+        const academy = tp.academy || 'وزارة التربية الوطنية والتعليم الأولي والرياضة';
 
         const students = (db && db.tutoring && Array.isArray(db.tutoring.students)) ? db.tutoring.students : [];
 
@@ -6279,7 +6279,7 @@
                 <div class="official-header">
                     <div style="font-size: 9pt; line-height: 1.4;">
                         <div style="font-weight: 900; color: #1e1b4b;">المملكة المغربية</div>
-                        <div>وزارة التربية الوطنية والتعليم الأولي والتكوين المهني والتأهيل</div>
+                        <div>وزارة التربية الوطنية والتعليم الأولي والرياضة</div>
                         <div>${escapeTutoringHtml(academy)}</div>
                         <div style="color: #475569;">${escapeTutoringHtml(schoolName)}</div>
                     </div>

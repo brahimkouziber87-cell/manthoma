@@ -1253,7 +1253,7 @@
                     <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #0f172a; padding-bottom: 12px; margin-bottom: 16px; text-align: center;">
                         <div style="text-align: right; font-size: 0.8rem; line-height: 1.4; font-weight: 700;">
                             المملكة المغربية<br>
-                            وزارة التربية الوطنية والتعليم الأولي والتكوين المهني والتأهيل<br>
+                            وزارة التربية الوطنية والتعليم الأولي والرياضة<br>
                             الأكاديمية الجهوية للتربية والتكوين<br>
                             المديرية الإقليمية<br>
                             مؤسسة: <strong>${escapeHtml(schoolName)}</strong>

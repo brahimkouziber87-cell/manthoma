@@ -2376,7 +2376,7 @@
         g.fillStyle = '#0f172a';
         g.font = 'bold 14px "Cairo", sans-serif';
         g.textAlign = 'right';
-        g.fillText('المملكة المغربية - وزارة التربية الوطنية والتعليم الأولي والتكوين المهني والتأهيل', pageW - 50, 60);
+        g.fillText('المملكة المغربية - وزارة التربية الوطنية والتعليم الأولي والرياضة', pageW - 50, 60);
         const tp = (window.WbSecurityMath && window.WbSecurityMath.getTeacherProfile()) || {};
         const acadYear = (window.WbSecurityMath && window.WbSecurityMath.getAcademicYearLabel()) || `${new Date().getFullYear()}/${new Date().getFullYear() + 1}`;
         g.fillStyle = '#1e3a8a';

@@ -125,14 +125,22 @@
 
         const streamCfg = (window.GradesCalculator && typeof window.GradesCalculator.getStreamOfficialConfig === 'function')
             ? window.GradesCalculator.getStreamOfficialConfig(className)
-            : { label: 'سلك التعليم الثانوي التأهيلي - مادة الرياضيات', coefficient: 4 };
+            : { label: 'سلك التعليم الثانوي التأهيلي - مادة الرياضيات', coefficient: 4, examsPerSemester: 3 };
+
+        const resolveGradesForStudent = (st) => {
+            const dbClsGrades = (db.grades && db.grades[className] && st && st.id != null) ? db.grades[className][st.id] : null;
+            if (dbClsGrades && dbClsGrades[sem]) return dbClsGrades[sem];
+            if (dbClsGrades) return dbClsGrades;
+            if (st && st.grades && st.grades[sem]) return st.grades[sem];
+            return (st && st.grades) || {};
+        };
 
         const averages = [];
         students.forEach(st => {
             if (!st) return;
-            const g = (st.grades && st.grades[sem]) ? st.grades[sem] : (st.grades || {});
+            const g = resolveGradesForStudent(st);
             if (window.GradesCalculator && typeof window.GradesCalculator.calculateStudentSemesterAverage === 'function') {
-                const a = window.GradesCalculator.calculateStudentSemesterAverage(g);
+                const a = window.GradesCalculator.calculateStudentSemesterAverage(g, { examCount: streamCfg.examsPerSemester });
                 if (a !== null) averages.push(a);
             }
         });
@@ -172,9 +180,9 @@
         let studentAbsentHours = 0;
         let studentBehavior = 'منضبط';
         if (selectedStudent) {
-            const g = (selectedStudent.grades && selectedStudent.grades[sem]) ? selectedStudent.grades[sem] : (selectedStudent.grades || {});
+            const g = resolveGradesForStudent(selectedStudent);
             if (window.GradesCalculator && typeof window.GradesCalculator.calculateStudentSemesterAverage === 'function') {
-                studentAvg = window.GradesCalculator.calculateStudentSemesterAverage(g);
+                studentAvg = window.GradesCalculator.calculateStudentSemesterAverage(g, { examCount: streamCfg.examsPerSemester });
             }
             studentAbsentHours = Number(selectedStudent.absentHours || selectedStudent.unjustifiedHours || 0) || 0;
             studentBehavior = String(selectedStudent.behaviorStatus || selectedStudent.behavior || 'منضبط');
@@ -534,7 +542,7 @@
 </head>
 <body>
   <div class="header">
-    <h2 style="margin:0;">المملكة المغربية — وزارة التربية الوطنية والتعليم الأولي والتكوين المهني والتأهيل</h2>
+    <h2 style="margin:0;">المملكة المغربية — وزارة التربية الوطنية والتعليم الأولي والرياضة</h2>
     <h3 style="margin:6px 0;">التقرير التركيبي النوعي للملاحظات والتوجيهات التربوية (مادة الرياضيات — الثانوي التأهيلي)</h3>
     <div>القسم: <b>${escapeText(r.className || '')}</b> | المسلك: <b>${escapeText(r.streamLabel || '')}</b> | تاريخ الاستخراج: ${new Date().toLocaleDateString('ar-MA')}</div>
   </div>

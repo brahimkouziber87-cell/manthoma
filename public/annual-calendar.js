@@ -3224,7 +3224,7 @@
                 <tr>
                     <td style="width: 34%; text-align: right; font-size: 11px; font-weight: 800; line-height: 1.5; color: #0f172a; border: none; padding: 4px;">
                         المملكة المغربية<br>
-                        وزارة التربية الوطنية والتعليم الأولي والتكوين المهني والتأهيل<br>
+                        وزارة التربية الوطنية والتعليم الأولي والرياضة<br>
                         ${escapeHtml(meta.academyName)}<br>
                         ${escapeHtml(meta.directorateName)} — ${escapeHtml(meta.schoolName)}
                     </td>
@@ -7145,7 +7145,7 @@
     function loadSampleDecreeText() {
         const ta = document.getElementById('decreeTextInput');
         if (!ta) return;
-        ta.value = `المملكة المغربية - وزارة التربية الوطنية والتعليم الأولي والتكوين المهني والتأهيل
+        ta.value = `المملكة المغربية - وزارة التربية الوطنية والتعليم الأولي والرياضة
 مقرر وزير التربية الوطنية والتعليم الأولي والتكوين المهني والتأهيل بشأن تنظيم السنة الدراسية 2026-2027.
 
 [المحور 1: انطلاق الموسم الدراسي والالتحاق بالعمل]
@@ -8610,7 +8610,7 @@
         <tr>
             <td style="width: 35%; text-align: right; font-size: 0.85rem; font-weight: 800; line-height: 1.5;">
                 المملكة المغربية<br>
-                وزارة التربية الوطنية والتعليم الأولي والتكوين المهني والتأهيل<br>
+                وزارة التربية الوطنية والتعليم الأولي والرياضة<br>
                 ${escapeHtml(meta.academyName)}<br>
                 ${escapeHtml(meta.directorateName)}
             </td>
@@ -8824,7 +8824,7 @@
         <tr>
             <td style="width: 40%; text-align: right; font-size: 8.5pt; font-weight: 800; line-height: 1.5;">
                 المملكة المغربية<br>
-                وزارة التربية الوطنية والتعليم الأولي والتكوين المهني والتأهيل<br>
+                وزارة التربية الوطنية والتعليم الأولي والرياضة<br>
                 ${escapeHtml(meta.academyName)}<br>
                 ${escapeHtml(meta.directorateName)}<br>
                 المؤسسة: <strong>${escapeHtml(meta.schoolName)}</strong>

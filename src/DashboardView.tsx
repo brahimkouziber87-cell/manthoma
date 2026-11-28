@@ -264,7 +264,7 @@ function detectStreamMeta(className: string, db: any): {
       ? '2 باك علوم وتكنولوجيات (STE/STM)'
       : '2 باك علوم تجريبية (PC/SVT)';
     defaultCoef = isLit ? 1 : (isEco || isArt) ? 4 : isTech ? 7 : isSm ? 9 : 7;
-    defaultExams = isLit ? 2 : isSm ? 4 : 3;
+    defaultExams = (isLit || isArt) ? 2 : isSm ? 4 : 3;
     defaultWeeklyHours = isSm ? 7 : isEco ? 4 : isArt ? 3 : isLit ? 2 : 5;
   } else if (
     upper.includes('1BAC') ||
@@ -292,7 +292,7 @@ function detectStreamMeta(className: string, db: any): {
       : '1 باك علوم تجريبية';
     // المعامل الرسمي لمادة الرياضيات في 1 باك علوم رياضية هو 9، وعلوم تجريبية وتكنولوجيات (STE/STM) هو 7، واقتصاد وفنون تطبيقية 4، وآداب 1 (المذكرة 142-08)
     defaultCoef = isLit ? 1 : (isEco || isArt) ? 4 : isTech ? 7 : isSm ? 9 : 7;
-    defaultExams = isLit ? 2 : isSm ? 4 : 3;
+    defaultExams = (isLit || isArt) ? 2 : isSm ? 4 : 3;
     defaultWeeklyHours = isSm ? 7 : isEco ? 4 : isArt ? 3 : isLit ? 2 : 5;
   } else if (
     upper.includes('TC') ||
@@ -2213,7 +2213,7 @@ export default function DashboardView() {
 <body>
   <div style="border-bottom: 3px double #1e3a8a; padding-bottom: 10px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center;">
     <div style="font-size: 12px; font-weight: 700; line-height: 1.5;">
-      <div>المملكة المغربية — وزارة التربية الوطنية والتعليم الأولي والتكوين المهني والتأهيل</div>
+      <div>المملكة المغربية — وزارة التربية الوطنية والتعليم الأولي والرياضة</div>
       <div>${esc(academyName)} — ${esc(schoolName)}</div>
       <div>الأستاذ: ${esc(teacherName)} — مادة الرياضيات (المذكرة 142-08)</div>
     </div>
@@ -2377,7 +2377,7 @@ export default function DashboardView() {
 <body>
   <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:2.5px solid #1e3a8a; padding-bottom:8px; margin-bottom:12px;">
     <div>
-      <div style="font-weight:900; font-size:10.5pt;">المملكة المغربية • وزارة التربية الوطنية والتعليم الأولي والتكوين المهني والتأهيل</div>
+      <div style="font-weight:900; font-size:10.5pt;">المملكة المغربية • وزارة التربية الوطنية والتعليم الأولي والرياضة</div>
       <div style="font-size:8.5pt; color:#475569;">${esc(academyName)} • ${esc(schoolName)}</div>
     </div>
     <div style="text-align:center;">

@@ -1613,7 +1613,7 @@ export default function ReportsEvolutionChart() {
         <div style="border-bottom:2px solid #1e3a8a;padding-bottom:10px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;font-size:11px;">
           <div style="line-height:1.5;font-weight:700;">
             <div>المملكة المغربية</div>
-            <div>وزارة التربية الوطنية والتعليم الأولي والتكوين المهني والتأهيل</div>
+            <div>وزارة التربية الوطنية والتعليم الأولي والرياضة</div>
             <div>السلك الثانوي التأهيلي • مادة الرياضيات</div>
           </div>
           <div style="text-align:center;">

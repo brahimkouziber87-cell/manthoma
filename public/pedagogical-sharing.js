@@ -785,7 +785,7 @@
                     <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #1e3a8a; padding-bottom: 14px; margin-bottom: 18px; flex-wrap: wrap; gap: 12px;">
                         <div>
                             <div style="font-weight: 900; color: #1e3a8a; font-size: 1.1rem;">المملكة المغربية</div>
-                            <div style="font-weight: 700; color: #334155; font-size: 0.84rem;">وزارة التربية الوطنية والتعليم الأولي والتكوين المهني والتأهيل</div>
+                            <div style="font-weight: 700; color: #334155; font-size: 0.84rem;">وزارة التربية الوطنية والتعليم الأولي والرياضة</div>
                             <div style="font-weight: 600; color: #64748b; font-size: 0.78rem;">${escapeHtml(schoolName)}</div>
                         </div>
                         <div style="text-align: center;">

@@ -37,7 +37,7 @@
     function isValidMassarCode(code) {
         if (!code || typeof code !== 'string') return false;
         const clean = code.trim().toUpperCase();
-        return /^[A-Z][0-9]{8,9}$/.test(clean);
+        return /^[A-Z][0-9]{8,10}$/.test(clean);
     }
 
     /**
@@ -55,7 +55,7 @@
         };
 
         students.forEach((std, idx) => {
-            const rawCode = (std.massar || std.code || std.cne || '').trim();
+            const rawCode = (std.massar || std.massarCode || std.code || std.cne || '').trim();
             const orderNum = std.orderNum || (idx + 1);
             const name = std.name || `تلميذ #${orderNum}`;
 
@@ -236,7 +236,7 @@
             evaluatedStudents.push({
                 id: std.id,
                 orderNum: std.orderNum || (idx + 1),
-                massar: (std.massar || std.code || '').trim(),
+                massar: (std.massar || std.massarCode || std.code || std.cne || '').trim(),
                 name: std.name || `تلميذ #${idx + 1}`,
                 avg: avg !== null ? parseFloat(avg.toFixed(2)) : null,
                 totalAbsHours,
@@ -327,7 +327,7 @@
             <div style="border-bottom: 2.5px solid #1e3a8a; padding-bottom: 12px; margin-bottom: 15px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
                 <div style="text-align: right; font-size: 0.8rem; line-height: 1.5; font-weight: 700; color: #1e3a8a;">
                     <div>المملكة المغربية</div>
-                    <div>وزارة التربية الوطنية والتعليم الأولي والتكوين المهني والتأهيل</div>
+                    <div>وزارة التربية الوطنية والتعليم الأولي والرياضة</div>
                     <div>${escapeHtml(pAcademy)}</div>
                     <div>${escapeHtml(pDirectorate)}</div>
                     <div style="color: #0f172a; font-weight: 800;">${escapeHtml(pSchool)}</div>
@@ -669,7 +669,7 @@
 
         const stats = getCouncilClassStatistics(cls, sem);
         const data = [
-            ['المملكة المغربية', 'وزارة التربية الوطنية والتعليم الأولي والتكوين المهني والتأهيل', 'منظومة مسار للتدبير المدرسي'],
+            ['المملكة المغربية', 'وزارة التربية الوطنية والتعليم الأولي والرياضة', 'منظومة مسار للتدبير المدرسي'],
             ['ورقة تنقيط مادة الرياضيات لمجلس القسم الرسمي', `القسم: ${cls}`, `الدورة: ${sem === 's2' ? 'الثانية' : 'الأولى'}`],
             [''],
             ['الرتبة', 'رقم مسار', 'النسب والاسم الكامل', 'معدل الرياضيات', 'التقدير التربوي الوزاري', 'مجموع ساعات الغياب', 'الغياب غير المبرر', 'مقترح التوجيه']

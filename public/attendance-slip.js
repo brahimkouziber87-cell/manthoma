@@ -355,7 +355,7 @@
                 <div style="text-align: center; border-bottom: 2px solid #0f172a; padding-bottom: 10px; margin-bottom: 12px;">
                     ${typeof window.getDualLogosHTML === 'function' ? `<div style="margin-bottom: 6px;">${window.getDualLogosHTML('print')}</div>` : ''}
                     <div style="font-size: 0.75rem; color: #475569; font-weight: 700;">المملكة المغربية</div>
-                    <div style="font-size: 0.85rem; font-weight: 800; color: #0f172a;">وزارة التربية الوطنية والتعليم الأولي والتكوين المهني والتأهيل</div>
+                    <div style="font-size: 0.85rem; font-weight: 800; color: #0f172a;">وزارة التربية الوطنية والتعليم الأولي والرياضة</div>
                     <div style="font-size: 0.75rem; color: #64748b; margin-top: 1px;">الأكاديمية الجهوية للتربية والتكوين • المديرية الإقليمية</div>
                     <div style="display: inline-block; margin-top: 6px; background: #0f172a; color: #ffffff; padding: 4px 16px; border-radius: 4px; font-size: 0.95rem; font-weight: 800; letter-spacing: 0.5px;">
                         ورقة غياب الحصة الرسمية (الحراسة العامة)

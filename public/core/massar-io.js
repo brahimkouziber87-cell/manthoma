@@ -205,7 +205,14 @@
         const list = Array.isArray(students) ? students : (students && Array.isArray(students.students) ? students.students : []);
 
         list.forEach((st, idx) => {
-            const grades = (st && st.grades && st.grades[sem]) ? st.grades[sem] : (st && st.grades ? st.grades : {});
+            const dbClsGrades = (window.db && window.db.grades && className && window.db.grades[className] && st && st.id != null)
+                ? window.db.grades[className][st.id]
+                : null;
+            const grades = (st && st.grades && st.grades[sem])
+                ? st.grades[sem]
+                : ((dbClsGrades && dbClsGrades[sem])
+                    ? dbClsGrades[sem]
+                    : (dbClsGrades || (st && st.grades ? st.grades : {})));
             const f1 = grades.f1 !== undefined && grades.f1 !== null ? String(grades.f1).replace('.', ',') : '';
             const f2 = grades.f2 !== undefined && grades.f2 !== null ? String(grades.f2).replace('.', ',') : '';
             const f3 = grades.f3 !== undefined && grades.f3 !== null ? String(grades.f3).replace('.', ',') : '';
@@ -218,7 +225,7 @@
             }
             const cells = [
                 idx + 1,
-                normalizeMassarStudentId(st.massarCode || st.massar || st.cne || ''),
+                normalizeMassarStudentId(st.massarCode || st.massar || st.code || st.cne || ''),
                 String(st.name || '').replace(/;/g, ' ').trim(),
                 normalizeGroupValue(st.group || ''),
                 f1,
@@ -242,7 +249,11 @@
         const trackCode = opts.trackCode || '';
         const trackName = opts.trackName || trackCode || 'الثانوي التأهيلي';
         const teacherName = opts.teacherName || '';
-        const schoolYear = opts.schoolYear || '2025/2026';
+        const _now = new Date();
+        const _defaultSchoolYear = _now.getMonth() >= 8
+            ? `${_now.getFullYear()}/${_now.getFullYear() + 1}`
+            : `${_now.getFullYear() - 1}/${_now.getFullYear()}`;
+        const schoolYear = opts.schoolYear || _defaultSchoolYear;
 
         const header = [
             'رقم الحصة',
@@ -268,15 +279,20 @@
             exercices: 'تمارين تطبيقية',
             problemes: 'مسائل وتوليف',
             soutien: 'دعم ومعالجة',
+            rattrapage: 'حصة استدراكية',
             homework: 'تصحيح فرض منزلي',
             controle: 'فرض محروس (مراقبة مستمرة)',
             correction: 'تصحيح فرض محروس'
         };
 
-        const cleanCsvCell = (val) => String(val === undefined || val === null ? '' : val)
-            .replace(/[\r\n\t]+/g, ' | ')
-            .replace(/;/g, '،')
-            .trim();
+        const cleanCsvCell = (val) => {
+            let s = String(val === undefined || val === null ? '' : val)
+                .replace(/[\r\n\t]+/g, ' | ')
+                .replace(/;/g, '،')
+                .trim();
+            if (/^[=+\-@]/.test(s)) s = `'${s}`;
+            return s;
+        };
 
         const rows = [header.join(';')];
         const sortedLogs = Array.isArray(logs)
@@ -294,7 +310,9 @@
                 return a.paragraphs.map(p => `${p.title || ''}${p.content ? ': ' + p.content : ''}`).filter(Boolean).join(' / ');
             }).filter(Boolean).join(' || ') || log.summary || '';
 
-            const semLabel = (log.massarSemester === 's2' || String(log.structuredLessonId || '').includes('_s2_'))
+            const _logMonth = log.date ? parseInt(String(log.date).split('-')[1], 10) : NaN;
+            const isS2ByDate = Number.isFinite(_logMonth) && _logMonth >= 2 && _logMonth <= 7;
+            const semLabel = (log.massarSemester === 's2' || log.semester === 's2' || String(log.structuredLessonId || '').includes('_s2_') || (!log.massarSemester && !log.semester && isS2ByDate))
                 ? 'الأسدس الثاني'
                 : 'الأسدس الأول';
 

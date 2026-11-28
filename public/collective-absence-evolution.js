@@ -938,7 +938,7 @@
                             <h3 style="margin: 0; font-size: 1.05rem; font-weight: 900; color: #9a3412;">
                                 مسطرة معالجة ظاهرة الغياب الجماعي (المذكرة الوزارية 142-08)
                             </h3>
-                            <div style="font-size: 0.72rem; color: #c2410c;">السلك الثانوي التأهيلي - وزارة التربية الوطنية والتكوين المهني</div>
+                            <div style="font-size: 0.72rem; color: #c2410c;">السلك الثانوي التأهيلي - وزارة التربية الوطنية والتعليم الأولي والرياضة</div>
                         </div>
                     </div>
                     <button type="button" onclick="document.getElementById('ministerialProtocol14208Modal').style.display='none'" style="background: none; border: none; font-size: 1.3rem; color: #94a3b8; cursor: pointer;">✕</button>
@@ -1037,7 +1037,7 @@
                 <div style="border-bottom: 2px solid #1e3a8a; padding-bottom: 8px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center;">
                     <div style="text-align: right; line-height: 1.4; font-size: 8pt;">
                         <div style="font-weight: 900;">المملكة المغربية</div>
-                        <div style="color: #1e3a8a; font-weight: 800;">وزارة التربية الوطنية والتعليم الأولي والتكوين المهني والتأهيل</div>
+                        <div style="color: #1e3a8a; font-weight: 800;">وزارة التربية الوطنية والتعليم الأولي والرياضة</div>
                         <div>المؤسسة: <strong>${esc(pSchool)}</strong></div>
                     </div>
                     <div style="text-align: center;">

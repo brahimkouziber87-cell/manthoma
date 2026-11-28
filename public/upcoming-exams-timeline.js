@@ -2238,7 +2238,7 @@
                 <div style="border: 2px solid #1e1b4b; border-radius: 10px; padding: 12px 16px; margin-bottom: 14px; background: #f8fafc; display: grid; grid-template-columns: 1fr 1.3fr 1fr; align-items: center; gap: 10px;">
                     <div style="font-size: 11.5px; line-height: 1.5; font-weight: 700; color: #1e293b;">
                         <div>المملكة المغربية</div>
-                        <div>وزارة التربية الوطنية والتعليم الأولي والتكوين المهني والتأهيل</div>
+                        <div>وزارة التربية الوطنية والتعليم الأولي والرياضة</div>
                         <div>${academyName}</div>
                         <div>${directorateName}</div>
                     </div>

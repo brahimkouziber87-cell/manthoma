@@ -26,6 +26,54 @@
             .replace(/'/g, '&#39;');
     }
 
+    function escJsAttr(str) {
+        return esc(String(str == null ? '' : str)
+            .replace(/\\/g, '\\\\')
+            .replace(/'/g, "\\'")
+            .replace(/"/g, '\\"')
+            .replace(/</g, '\\u003c')
+            .replace(/>/g, '\\u003e')
+            .replace(/\r?\n/g, ' '));
+    }
+
+    function getCurrentMoroccanSchoolYear() {
+        const now = new Date();
+        const y = now.getFullYear();
+        return now.getMonth() >= 8 ? `${y} / ${y + 1}` : `${y - 1} / ${y}`;
+    }
+
+    function formatWeekBadge(rawWeek, isFr) {
+        if (rawWeek === null || rawWeek === undefined || rawWeek === '') return '';
+        const str = String(rawWeek).trim();
+        const numMatch = str.match(/\d+/);
+        if (isFr) {
+            return numMatch ? `S${numMatch[0]}` : str;
+        }
+        if (/^الأسبوع\b/.test(str)) return str;
+        return numMatch ? `الأسبوع ${numMatch[0]}` : str;
+    }
+
+    function normTitle(s) {
+        return String(s || '')
+            .trim()
+            .toLowerCase()
+            .replace(/[\s\-_،,.:;()[\]«»]+/g, ' ')
+            .replace(/(^|\s)ال/g, '$1')
+            .trim();
+    }
+
+    function isTitleMatchNormalized(a, b) {
+        const na = normTitle(a);
+        const nb = normTitle(b);
+        if (!na || !nb) return false;
+        if (na === nb || na.includes(nb) || nb.includes(na)) return true;
+        const aTokens = na.split(' ').filter(w => w.length >= 3);
+        const bTokens = nb.split(' ').filter(w => w.length >= 3);
+        if (aTokens.length === 0 || bTokens.length === 0) return false;
+        const overlap = aTokens.filter(w => bTokens.includes(w)).length;
+        return overlap >= Math.min(2, aTokens.length, bTokens.length);
+    }
+
     function slug(str) {
         return String(str || '')
             .trim()
@@ -308,6 +356,7 @@
             title: 'الأعداد العقدية',
             frenchTitle: 'Nombres complexes',
             hours: 20,
+            examTarget: 'الفرض المحروس 3 (د1 - الجزء 1: 40%) + الفرض المحروس 1 (د2 - الجزء 2: 50%) — المذكرة 142-08 (جدول 8)',
             axes: [
                 {
                     id: 'ax_1',
@@ -739,6 +788,7 @@
             title: 'Nombres complexes',
             arabicTitle: 'الأعداد العقدية',
             hours: 20,
+            examTarget: 'DS 3 (S1 - Partie 1 : 40%) + DS 1 (S2 - Partie 2 : 50%) — Note 142-08 (Tableau 8)',
             axes: [
                 {
                     id: 'ax_1',
@@ -1500,7 +1550,125 @@
                     axes: [
                         { id: 'ax_1', title: 'Devoir Surveillé n° 1 (S2)', paragraphs: [{ id: 'p_1', title: 'Étapes du DS 1', items: ['Correction du Devoir Libre n° 1', 'Passation du Devoir Surveillé n° 1 (2h)', 'Correction du DS n° 1 et éléments de réponse', 'Analyse statistique et rapport du DS n° 1'] }] },
                         { id: 'ax_2', title: 'Devoir Surveillé n° 2 (S2)', paragraphs: [{ id: 'p_1', title: 'Étapes du DS 2', items: ['Correction du Devoir Libre n° 2', 'Passation du Devoir Surveillé n° 2 (2h)', 'Correction du DS n° 2 et éléments de réponse', 'Analyse statistique et rapport du DS n° 2'] }] },
-                        { id: 'ax_3', title: 'Devoir Surveillé n° 3 (S2)', paragraphs: [{ id: 'p_1', title: 'Étapes du DS 3', items: ['Correction du Devoir Libre n° 3', 'Passation du Devoir Surveillé n° 3 (2h)', 'Correction du DS n° 3 et éléments de réponse', 'Analyse statistique et rapport du DS n° 3'] }] }
+                        {
+                            id: 'ax_3',
+                            title: 'Devoir Surveillé n° 3 (S2)',
+                            paragraphs: [{ id: 'p_1', title: 'Étapes du DS 3', items: ['Correction du Devoir Libre n° 3', 'Passation du Devoir Surveillé n° 3 (2h)', 'Correction du DS n° 3 et éléments de réponse', 'Analyse statistique et rapport du DS n° 3'] }]
+                        }
+                    ]
+                }
+            ]
+        },
+        annex: {
+            ar: [
+                {
+                    id: 'part4_annex_ar',
+                    semester: 's1',
+                    order: 99,
+                    title: 'الجزء الرابع: الملحق التربوي، الدعم، والأنشطة المندمجة',
+                    axes: [
+                        {
+                            id: 'ax_1',
+                            title: 'الدعم التربوي والمعالجة المركزة',
+                            paragraphs: [
+                                {
+                                    id: 'p_1',
+                                    title: '1) الدعم المندمج والاستدراكي',
+                                    items: [
+                                        'حصة دعم ومعالجة التعثرات بعد الفرض المحروس',
+                                        'حصة دعم استدراكية خارج استعمال الزمن الرسمي',
+                                        'دعم وتثبيت الكفايات الأساسية للفئة المتعثرة',
+                                        'مراجعة مركزة وتحضير للامتحان الجهوي / الوطني'
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            id: 'ax_2',
+                            title: 'الأنشطة المندمجة والمباريات العلمية',
+                            paragraphs: [
+                                {
+                                    id: 'p_1',
+                                    title: '1) أولمبياد الرياضيات والنادي العلمي',
+                                    items: [
+                                        'تأطير التلاميذ المتفوقين لأولمبياد الرياضيات',
+                                        'أنشطة النادي العلمي والرياضيات التطبيقية',
+                                        'توظيف البرمجيات الرياضية (GeoGebra / LaTeX)'
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            id: 'ax_3',
+                            title: 'المجالس والتتبع الإداري والتربوي (المذكرة 155)',
+                            paragraphs: [
+                                {
+                                    id: 'p_1',
+                                    title: '1) المجالس والزيارات الصفية',
+                                    items: [
+                                        'اجتماع الفريق التربوي لمادة الرياضيات',
+                                        'مجلس القسم وتحليل النتائج الدورية',
+                                        'تتبع المراقبة الإدارية والزيارات التفتيشية'
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ],
+            fr: [
+                {
+                    id: 'part4_annex_fr',
+                    semester: 's1',
+                    order: 99,
+                    title: 'Partie 4 : Annexe pédagogique, Soutien et Activités intégrées',
+                    axes: [
+                        {
+                            id: 'ax_1',
+                            title: 'Soutien pédagogique et remédiation ciblée',
+                            paragraphs: [
+                                {
+                                    id: 'p_1',
+                                    title: '1) Soutien intégré et rattrapage',
+                                    items: [
+                                        'Séance de soutien et remédiation post-DS',
+                                        'Séance de rattrapage hors emploi du temps officiel',
+                                        'Consolidation des compétences de base',
+                                        'Révision ciblée et préparation à l\'examen régional / national'
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            id: 'ax_2',
+                            title: 'Activités intégrées et olympiades',
+                            paragraphs: [
+                                {
+                                    id: 'p_1',
+                                    title: '1) Olympiades de mathématiques et club scientifique',
+                                    items: [
+                                        'Encadrement des élèves aux olympiades de mathématiques',
+                                        'Activités du club scientifique',
+                                        'Utilisation des outils numériques (GeoGebra / LaTeX)'
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            id: 'ax_3',
+                            title: 'Conseils et suivi administratif (Note 155)',
+                            paragraphs: [
+                                {
+                                    id: 'p_1',
+                                    title: '1) Conseils et visites pédagogiques',
+                                    items: [
+                                        'Réunion de coordination de l\'équipe pédagogique',
+                                        'Conseil de classe et analyse des résultats',
+                                        'Suivi administratif et visites d\'inspection'
+                                    ]
+                                }
+                            ]
+                        }
                     ]
                 }
             ]
@@ -1525,33 +1693,39 @@
             if (sched.length === 0) return baseList[sIdx] || baseList[0];
 
             const axes = sched.map((ex, eIdx) => {
-                const exNum = ex.examNumber || (eIdx + 1);
+                const exNum = ex.examNumber || ex.num || (eIdx + 1);
+                const rawExamWeek = ex.examWeek || ex.week || '';
+                const examWkLabel = formatWeekBadge(rawExamWeek, isFr);
+                const hwWkLabel = formatWeekBadge(ex.homeworkWeek, isFr);
+                const hwCorrWkLabel = formatWeekBadge(ex.homeworkCorrectionWeek, isFr);
+                const corrWkLabel = formatWeekBadge(ex.correctionWeek, isFr);
+                const durH = Number(ex.durationHours) || Number(trackObj.examDurationHours) || 2;
                 const topicsInfo = ex.topics ? (isFr ? `Contenus : ${ex.topics}` : `المضامين: ${ex.topics}`) : '';
                 const weightsInfo = ex.officialWeights ? (isFr ? `Barème (Note 142-08) : ${ex.officialWeights}` : `الأوزان (المذكرة 142-08): ${ex.officialWeights}`) : '';
                 const subHeader = [topicsInfo, weightsInfo].filter(Boolean).join(' — ');
                 return {
                     id: `ax_${eIdx + 1}`,
                     title: isFr
-                        ? `Devoir Surveillé n° ${exNum} (${semKey.toUpperCase()})${ex.examWeek ? ' — Semaine ' + ex.examWeek : ''}`
-                        : `${ex.title || ('الفرض المحروس رقم ' + exNum)}${ex.examWeek ? ' — الأسبوع ' + ex.examWeek : ''}`,
+                        ? `Devoir Surveillé n° ${exNum} (${semKey.toUpperCase()})${examWkLabel ? ' — ' + examWkLabel : ''}`
+                        : `الفرض المحروس رقم ${exNum} (${sIdx === 0 ? 'الدورة 1' : 'الدورة 2'})${examWkLabel ? ' — ' + examWkLabel : ''}`,
                     paragraphs: [
                         {
                             id: 'p_1',
                             title: subHeader || (isFr ? `Étapes du DS n° ${exNum}` : `محطات الفرض المحروس رقم ${exNum}`),
                             items: isFr
                                 ? [
-                                    `Distribution et discussion du Devoir Libre n° ${exNum}${ex.homeworkWeek ? ' (S' + ex.homeworkWeek + ')' : ''}`,
-                                    `Correction du Devoir Libre n° ${exNum} au tableau${ex.homeworkCorrectionWeek ? ' (S' + ex.homeworkCorrectionWeek + ')' : ''}`,
-                                    `Passation du Devoir Surveillé n° ${exNum} en classe (${ex.durationHours || 2}h)`,
-                                    `Correction du DS n° ${exNum} et barème détaillé${ex.correctionWeek ? ' (S' + ex.correctionWeek + ')' : ''}`,
+                                    `Distribution et consignation du sujet du Devoir Libre n° ${exNum}${hwWkLabel ? ' (' + hwWkLabel + ')' : ''}`,
+                                    `Correction collective du Devoir Libre n° ${exNum}${hwCorrWkLabel ? ' (' + hwCorrWkLabel + ')' : ''}`,
+                                    `Passation et consignation du sujet et barème du DS n° ${exNum} (${durH}h)`,
+                                    `Correction du DS n° ${exNum}, barème de notation et éléments de réponse${corrWkLabel ? ' (' + corrWkLabel + ')' : ''}`,
                                     `Statistiques des notes, rapport du DS n° ${exNum} et remédiation`
                                 ]
                                 : [
-                                    `توزيع ومناقشة الفرض المنزلي رقم ${exNum}${ex.homeworkWeek ? ' (الأسبوع ' + ex.homeworkWeek + ')' : ''}`,
-                                    `تصحيح الفرض المنزلي رقم ${exNum} على السبورة${ex.homeworkCorrectionWeek ? ' (الأسبوع ' + ex.homeworkCorrectionWeek + ')' : ''}`,
-                                    `إنجاز وتمرير الفرض المحروس رقم ${exNum} في القسم (${ex.durationHours || 2} س)`,
-                                    `تصحيح الفرض المحروس رقم ${exNum} وسلم التنقيط وعناصر الإجابة${ex.correctionWeek ? ' (الأسبوع ' + ex.correctionWeek + ')' : ''}`,
-                                    `تقييم وإحصاء نقط الفرض رقم ${exNum} وتقرير الفرض والدعم المندمج`
+                                    `توزيع وتدوين موضوع الفرض المنزلي رقم ${exNum}${hwWkLabel ? ' (' + hwWkLabel + ')' : ''}`,
+                                    `تصحيح الفرض المنزلي رقم ${exNum} على السبورة${hwCorrWkLabel ? ' (' + hwCorrWkLabel + ')' : ''}`,
+                                    `تمرير وتدوين موضوع الفرض المحروس رقم ${exNum} وسلم التنقيط (${durH} س)`,
+                                    `تصحيح الفرض المحروس رقم ${exNum} وعناصر الإجابة${corrWkLabel ? ' (' + corrWkLabel + ')' : ''}`,
+                                    `تقييم وإحصاء نقط الفرض رقم ${exNum} وتقديم تقرير عنه والدعم المندمج`
                                 ]
                         }
                     ]
@@ -1889,6 +2063,51 @@
         }
     }
 
+    function inferSessionTypeFromCheckedItems(part, structuredAxes, fallbackType) {
+        const pickedTexts = [];
+        (structuredAxes || []).forEach(ax => {
+            if (ax.title) pickedTexts.push(ax.title);
+            (ax.paragraphs || []).forEach(p => {
+                if (p.content) pickedTexts.push(p.content);
+            });
+        });
+        const combined = pickedTexts.join(' ');
+        if (part === 'exams') {
+            const hasPassation = /تمرير\s+وتدوين\s+موضوع\s+الفرض\s+المحروس|إنجاز\s+وتمرير\s+الفرض\s+المحروس|passation\s+et\s+consignation|passation\s+du\s+devoir\s+surveillé|passation.*ds\b/i.test(combined);
+            const hasHomework = /فرض\s*منزلي|الفرض\s+المنزلي|devoir\s+libre/i.test(combined);
+            const hasCorrection = /تصحيح|تقرير|عناصر\s+الإجابة|correction|statistiques|rapport/i.test(combined);
+            if (hasPassation) return 'controle';
+            if (hasHomework && !hasCorrection) return 'homework';
+            if (hasCorrection && !hasHomework) return 'correction';
+            if (hasHomework && /توزيع|distribution/i.test(combined)) return 'homework';
+            if (hasCorrection) return 'correction';
+            return 'controle';
+        }
+        if (part === 'startup') {
+            return /دعم|استدراك|تذكير|remédiation|soutien|rappel/i.test(combined) ? 'soutien' : 'cours';
+        }
+        if (part === 'annex') {
+            return /دعم|استدراك|معالجة|مراجعة|soutien|remédiation|rattrapage/i.test(combined) ? 'soutien' : 'exercices';
+        }
+        if (!fallbackType || fallbackType === 'cours') {
+            const itemOnly = (structuredAxes || []).flatMap(ax => (ax.paragraphs || []).map(p => p.content || '')).join(' ');
+            const hasConcept = /تعريف|نشاط|خاصية|مبرهنة|نتيجة|برهان|définition|activité|propriété|théorème|corollaire/i.test(itemOnly);
+            const hasApp = /تمارين|تمرين|تطبيق|سلسلة|exercices?|application|série/i.test(itemOnly);
+            if (hasApp && !hasConcept) return 'exercices';
+        }
+        return fallbackType || 'cours';
+    }
+
+    function computeNextSessionNum(logs) {
+        if (!Array.isArray(logs) || logs.length === 0) return '1';
+        let maxNum = logs.length;
+        logs.forEach(l => {
+            const parsed = parseInt(l && l.sessionNum, 10);
+            if (Number.isFinite(parsed) && parsed > maxNum) maxNum = parsed;
+        });
+        return String(maxNum + 1);
+    }
+
     function syncCheckedItemsToLessonLog(className, lesson, itemKeysArray, options) {
         if (!className || !lesson || !Array.isArray(itemKeysArray) || itemKeysArray.length === 0) return null;
         if (!window.db) return null;
@@ -1900,20 +2119,10 @@
         const timeSlotSel = document.getElementById('lessonLogTimeSlot')?.value || '08:00 - 10:00';
         const timeSlot = opts.timeSlot || (timeSlotSel === 'custom' ? (document.getElementById('lessonLogCustomTime')?.value || 'توقيت مخصص') : timeSlotSel);
         const duration = opts.duration || document.getElementById('lessonLogDuration')?.value || '2';
-        const sessionType = opts.sessionType || (opts.part === 'exams' ? 'controle' : (document.getElementById('lessonLogSessionType')?.value || 'cours'));
+        const formSessionType = document.getElementById('lessonLogSessionType')?.value || 'cours';
         const homework = opts.homework !== undefined ? opts.homework : (document.getElementById('lessonLogHomework')?.value?.trim() || '');
         const notes = opts.notes !== undefined ? opts.notes : (document.getElementById('lessonLogNotes')?.value?.trim() || '');
         const weekNum = opts.weekNum || computeSchoolWeekNumber(date);
-
-        // Mark all itemKeys in db.cahierChecklist for this class
-        itemKeysArray.forEach(k => {
-            setClassCheckRecord(className, k, {
-                date,
-                week: weekNum,
-                sessionType,
-                updatedAt: new Date().toISOString()
-            });
-        });
 
         // If matrix quick-sync on same date & lesson, merge with existing auto-synced log for that date & lesson
         const logs = window.db.lessonLogs[className];
@@ -1934,8 +2143,19 @@
         const structuredAxes = buildStructuredAxesFromSelection(lesson, mergedKeys);
         const axesTitles = structuredAxes.map(a => a.title);
         const summary = buildSummaryFromStructuredAxes(lesson, structuredAxes, opts.lang || 'ar');
+        const sessionType = opts.sessionType || inferSessionTypeFromCheckedItems(opts.part || 'lessons', structuredAxes, formSessionType);
 
-        const sessionNumberStr = existingIdx >= 0 ? logs[existingIdx].sessionNum : String(logs.length + 1);
+        // Mark all itemKeys in db.cahierChecklist for this class
+        itemKeysArray.forEach(k => {
+            setClassCheckRecord(className, k, {
+                date,
+                week: weekNum,
+                sessionType,
+                updatedAt: new Date().toISOString()
+            });
+        });
+
+        const sessionNumberStr = existingIdx >= 0 ? logs[existingIdx].sessionNum : computeNextSessionNum(logs);
         const isMassarAuto = state.massarAutoSync !== false;
         const massarSyncCode = `MSR-${state.levelKey}-${weekNum}-${sessionNumberStr}`;
 
@@ -1953,7 +2173,7 @@
             summary,
             homework,
             homeworkDueDate: opts.homeworkDueDate || document.getElementById('lessonLogHomeworkDueDate')?.value || '',
-            homeworkCompleted: false,
+            homeworkCompleted: existingIdx >= 0 ? Boolean(logs[existingIdx].homeworkCompleted) : false,
             notes,
             structuredLessonId: lesson.id,
             cahierPart: opts.part || 'lessons',
@@ -2258,37 +2478,36 @@
     function getLessonOfficialMeta(levelKey, lesson, className) {
         const cur = window.MOROCCAN_SECONDARY_MATH_CURRICULUM || {};
         const track = cur[levelKey] || cur.TCS || {};
-        const s1Lessons = (track.semesters && track.semesters.s1 && track.semesters.s1.lessons) || [];
-        const s2Lessons = (track.semesters && track.semesters.s2 && track.semesters.s2.lessons) || [];
+        const s1Lessons = ((track.semesters && track.semesters.s1 && track.semesters.s1.lessons) || []).map(ol => ({ ...ol, _sem: 's1' }));
+        const s2Lessons = ((track.semesters && track.semesters.s2 && track.semesters.s2.lessons) || []).map(ol => ({ ...ol, _sem: 's2' }));
         const allOfficial = [...s1Lessons, ...s2Lessons];
 
         let matched = null;
         if (lesson) {
-            const norm = (s) => String(s || '').trim().toLowerCase();
-            const t1 = norm(lesson.title);
-            const t2 = norm(lesson.arabicTitle);
+            const candidateTitles = [lesson.title, lesson.arabicTitle, lesson.frenchTitle].filter(Boolean);
             matched = allOfficial.find(ol => {
-                const ot = norm(ol.title);
-                return (lesson.order && ol.order === lesson.order) ||
-                       (ot && (ot === t1 || ot === t2 || ot.includes(t1) || t1.includes(ot)));
+                const offTitles = [ol.title, ol.frenchTitle].filter(Boolean);
+                return candidateTitles.some(ct => offTitles.some(ot => isTitleMatchNormalized(ct, ot)));
             });
+            if (!matched && lesson.order) {
+                const sameSemPool = lesson.semester === 's2' ? s2Lessons : (lesson.semester === 's1' ? s1Lessons : allOfficial);
+                matched = sameSemPool.find(ol => ol.order === lesson.order) || null;
+            }
         }
 
-        const plannedHours = (matched && Number(matched.hours)) || (lesson && Number(lesson.hours)) || 8;
-        const examTarget = (matched && matched.examTarget) || (lesson && lesson.examTarget) || 'الفرض المحروس المبرمج وفق المذكرة 142-08';
+        const plannedHours = (lesson && Number(lesson.hours)) || (matched && Number(matched.hours)) || 8;
+        const examTarget = (lesson && lesson.examTarget) || (matched && matched.examTarget) || 'الفرض المحروس المبرمج وفق المذكرة 142-08';
         const competency = (matched && matched.competency) || (lesson && lesson.competency) || 'تملك المفاهيم الرياضية وتوظيفها في حل مسائل وتطبيقات وفق التوجيهات التربوية 2007.';
 
         let loggedHours = 0;
         if (className && lesson && window.db && window.db.lessonLogs && Array.isArray(window.db.lessonLogs[className])) {
-            const norm = (s) => String(s || '').trim().toLowerCase();
-            const lt = norm(lesson.title);
-            const la = norm(lesson.arabicTitle);
             window.db.lessonLogs[className].forEach(l => {
                 if (!l) return;
-                const lNum = norm(l.number || l.lesson || '');
-                if (l.structuredLessonId === lesson.id ||
-                    (lt && (lNum === lt || lNum.includes(lt) || lt.includes(lNum))) ||
-                    (la && (lNum === la || lNum.includes(la) || la.includes(lNum)))) {
+                const lNum = String(l.number || l.lesson || '').trim();
+                const matchesTitle = [lesson.title, lesson.arabicTitle, lesson.frenchTitle]
+                    .filter(Boolean)
+                    .some(t => isTitleMatchNormalized(lNum, t));
+                if (l.structuredLessonId === lesson.id || matchesTitle) {
                     const dur = parseFloat(String(l.duration || '1').replace(/[^\d.]/g, ''));
                     loggedHours += (Number.isFinite(dur) && dur > 0) ? dur : 1;
                 }
@@ -2297,8 +2516,11 @@
 
         return {
             trackName: track.shortName || track.name || levelKey,
-            coefficient: track.coefficient || 5,
-            weeklyHours: track.weeklyHours || 5,
+            coefficient: track.coefficient ?? 5,
+            weeklyHours: track.weeklyHours ?? 5,
+            examsPerSemester: track.examsPerSemester ?? 3,
+            examDurationHours: track.examDurationHours ?? 2,
+            continuousWeight: track.continuousWeight ?? 25,
             note142Summary: track.note142Summary || 'تطبيق مباشر (40%) · استحضار وتطبيق (45%) · توليف وتعمق (15%)',
             plannedHours,
             loggedHours,
@@ -2948,7 +3170,7 @@
 
         if (overallContainer) {
             overallContainer.innerHTML = `
-                <div style="background: linear-gradient(135deg, #f8fafc, #eff6ff); border: 1.5px solid #bfdbfe; border-radius: 10px; padding: 12px 14px;">
+                <div class="sc-annual-dist-overall" style="background: linear-gradient(135deg, #f8fafc, #eff6ff); border: 1.5px solid #bfdbfe; border-radius: 10px; padding: 12px 14px;">
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; flex-wrap: wrap; gap: 8px;">
                         <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
                             <span style="background: #dcfce7; color: #166534; border: 1px solid #86efac; font-size: 0.73rem; font-weight: 900; padding: 2px 9px; border-radius: 6px;">
@@ -3002,7 +3224,7 @@
                                data-annual-axis-status="${esc(ax.status)}"
                                style="display:inline-flex; align-items:center; gap:6px; padding:4px 9px; border-radius:7px; border:1.5px solid ${axBorder}; background:${axBg}; color:${axColor}; font-size:0.74rem; font-weight:800; cursor:pointer; user-select:none;"
                                title="${esc(ax.statusLabel)} — الفقرات المنجزة: ${ax.doneParagraphs}/${ax.totalParagraphs}">
-                            <input type="checkbox" ${ax.isFullyDone ? 'checked' : ''} onchange="window.StructuredCahier.toggleMatrixAxisForClass('${esc(cls)}', '${esc(ls.lessonId)}', '${esc(ax.axisId)}', this.checked)" style="width:14px; height:14px; accent-color:#059669; margin:0; cursor:pointer;" />
+                            <input type="checkbox" ${ax.isFullyDone ? 'checked' : ''} onchange="window.StructuredCahier.toggleMatrixAxisForClass('${escJsAttr(cls)}', '${escJsAttr(ls.lessonId)}', '${escJsAttr(ax.axisId)}', this.checked)" style="width:14px; height:14px; accent-color:#059669; margin:0; cursor:pointer;" />
                             <span dir="${isFr ? 'ltr' : 'rtl'}">${ax.axisOrder}. ${esc(ax.title)}</span>
                             <span style="font-size:0.69rem; font-weight:900; padding:1px 6px; border-radius:4px; background:rgba(255,255,255,0.85); border:1px solid ${axBorder}; font-variant-numeric:tabular-nums;">
                                 ${axStateIcon}
@@ -3012,7 +3234,7 @@
                 }).join('');
 
                 return `
-                    <div data-annual-lesson-id="${esc(ls.lessonId)}" style="background: #ffffff; border: 1.5px solid ${borderColor}; border-radius: 9px; padding: 9px 12px;">
+                    <div class="sc-annual-lesson-card" data-annual-lesson-id="${esc(ls.lessonId)}" style="background: #ffffff; border: 1.5px solid ${borderColor}; border-radius: 9px; padding: 9px 12px;">
                         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; flex-wrap: wrap; gap: 6px;">
                             <div style="display: flex; align-items: center; gap: 7px; flex-wrap: wrap;">
                                 <span style="font-size: 0.7rem; font-weight: 800; color: #475569; background: #f1f5f9; padding: 1px 7px; border-radius: 4px; font-variant-numeric: tabular-nums;">
@@ -3028,7 +3250,7 @@
                             <div style="display: flex; align-items: center; gap: 8px; font-size: 0.75rem; font-variant-numeric: tabular-nums;">
                                 <span style="color: #475569; font-weight: 800;">المحاور: <b>${doneAxesInLesson}/${(ls.axes || []).length}</b> (${fullyDoneAxesInLesson} مكتمل)</span>
                                 <span style="font-weight: 900; color: ${headerColor}; font-size: 0.82rem;">${ls.pct}%</span>
-                                <button type="button" onclick="window.StructuredCahier.jumpToTimelineLesson('${esc(ls.lessonId)}', '${esc(ls.semester)}')" style="background: #eff6ff; border: 1px solid #bfdbfe; color: #1d4ed8; padding: 2px 8px; border-radius: 5px; font-family:'Cairo',sans-serif; font-size: 0.71rem; font-weight: 800; cursor: pointer;">
+                                <button type="button" onclick="window.StructuredCahier.jumpToTimelineLesson('${escJsAttr(ls.lessonId)}', '${escJsAttr(ls.semester)}')" style="background: #eff6ff; border: 1px solid #bfdbfe; color: #1d4ed8; padding: 2px 8px; border-radius: 5px; font-family:'Cairo',sans-serif; font-size: 0.71rem; font-weight: 800; cursor: pointer;">
                                     تدوين في الدفتر ←
                                 </button>
                             </div>
@@ -3209,7 +3431,7 @@
                                 const secondaryTitle = isFr ? (ls.arabicTitle || '') : (ls.frenchTitle || '');
 
                                 return `
-                                    <button type="button" onclick="window.StructuredCahier.selectAndStartNewOfficialLesson('${esc(tKey)}', '${esc(ls.id)}', '${esc(semKey)}')" style="display:flex; align-items:center; justify-content:space-between; gap:10px; width:100%; text-align:right; padding:8px 11px; border-radius:8px; border:1px solid ${isCurrent ? '#059669' : '#e2e8f0'}; background:${isCurrent ? '#ecfdf5' : '#ffffff'}; cursor:pointer; font-family:'Cairo',sans-serif; transition:background 0.15s, border-color 0.15s;">
+                                    <button type="button" onclick="window.StructuredCahier.selectAndStartNewOfficialLesson('${escJsAttr(tKey)}', '${escJsAttr(ls.id)}', '${escJsAttr(semKey)}')" style="display:flex; align-items:center; justify-content:space-between; gap:10px; width:100%; text-align:right; padding:8px 11px; border-radius:8px; border:1px solid ${isCurrent ? '#059669' : '#e2e8f0'}; background:${isCurrent ? '#ecfdf5' : '#ffffff'}; cursor:pointer; font-family:'Cairo',sans-serif; transition:background 0.15s, border-color 0.15s;">
                                         <div style="min-width:0; flex:1;">
                                             <div style="font-size:0.82rem; font-weight:800; color:#0f172a; display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
                                                 <span style="color:#991b1b;">${ls.order ? ls.order + '.' : '•'}</span>
@@ -3281,7 +3503,7 @@
                             مسلك القسم الحالي
                         </button>
                         <button type="button" onclick="window.StructuredCahier.setNewLessonDropdownScope('all_tracks')" style="padding:4px 10px; border-radius:6px; border:none; font-family:'Cairo',sans-serif; font-size:0.73rem; font-weight:800; cursor:pointer; background:${state.newLessonDropdownScope === 'all_tracks' ? '#0f172a' : 'transparent'}; color:${state.newLessonDropdownScope === 'all_tracks' ? '#ffffff' : '#475569'};">
-                            جميع المسالك (10 مسالك)
+                            جميع المسالك (12 مسلكاً رسمياً)
                         </button>
                     </div>
                     <input type="text" value="${esc(state.newLessonSearchQuery)}" oninput="window.StructuredCahier.setNewLessonSearchQuery(this.value)" placeholder="بحث سريع في عناوين الدروس والمحاور..." style="flex:1; min-width:170px; padding:6px 10px; border-radius:8px; border:1px solid #cbd5e1; font-family:'Cairo',sans-serif; font-size:0.77rem; color:#0f172a;" />
@@ -3302,7 +3524,7 @@
                                 <div style="font-size:0.78rem; font-weight:900; color:#0f172a;">
                                     ⠿ تخصيص ترتيب محاور وفقرات «${esc(activeLs.title)}» بالسحب والإفلات (Drag & Drop)
                                 </div>
-                                <button type="button" onclick="window.StructuredCahier.resetLessonCustomOrder('${esc(activeLs.id)}')" style="padding:3px 9px; border-radius:6px; border:1px solid #cbd5e1; background:#f8fafc; color:#475569; font-family:'Cairo',sans-serif; font-size:0.71rem; font-weight:800; cursor:pointer;">
+                                <button type="button" onclick="window.StructuredCahier.resetLessonCustomOrder('${escJsAttr(activeLs.id)}')" style="padding:3px 9px; border-radius:6px; border:1px solid #cbd5e1; background:#f8fafc; color:#475569; font-family:'Cairo',sans-serif; font-size:0.71rem; font-weight:800; cursor:pointer;">
                                     استعادة الترتيب الافتراضي ↺
                                 </button>
                             </div>
@@ -3312,9 +3534,9 @@
                                          data-drag-type="axis"
                                          data-lesson-id="${esc(activeLs.id)}"
                                          data-axis-id="${esc(ax.id)}"
-                                         ondragstart="window.StructuredCahier.onAxisDragStart(event, '${esc(activeLs.id)}', '${esc(ax.id)}')"
+                                         ondragstart="window.StructuredCahier.onAxisDragStart(event, '${escJsAttr(activeLs.id)}', '${escJsAttr(ax.id)}')"
                                          ondragover="window.StructuredCahier.onAxisDragOver(event)"
-                                         ondrop="window.StructuredCahier.onAxisDrop(event, '${esc(activeLs.id)}', '${esc(ax.id)}')"
+                                         ondrop="window.StructuredCahier.onAxisDrop(event, '${escJsAttr(activeLs.id)}', '${escJsAttr(ax.id)}')"
                                          style="background:#fef2f2; border:1px solid #fecaca; border-radius:8px; padding:7px 10px; cursor:grab;">
                                         <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:5px;">
                                             <div style="display:inline-flex; align-items:center; gap:6px; font-size:0.79rem; font-weight:900; color:#991b1b;">
@@ -3322,8 +3544,8 @@
                                                 <span dir="${isFr ? 'ltr' : 'rtl'}">${aIdx + 1}. ${esc(ax.title)}</span>
                                             </div>
                                             <div style="display:inline-flex; gap:3px;">
-                                                <button type="button" onclick="window.StructuredCahier.moveAxisStep('${esc(activeLs.id)}', '${esc(ax.id)}', -1)" title="تحريك المحور لأعلى" style="padding:1px 6px; border-radius:4px; border:1px solid #fca5a5; background:#ffffff; color:#991b1b; font-size:0.7rem; font-weight:800; cursor:pointer;">↑</button>
-                                                <button type="button" onclick="window.StructuredCahier.moveAxisStep('${esc(activeLs.id)}', '${esc(ax.id)}', 1)" title="تحريك المحور لأسفل" style="padding:1px 6px; border-radius:4px; border:1px solid #fca5a5; background:#ffffff; color:#991b1b; font-size:0.7rem; font-weight:800; cursor:pointer;">↓</button>
+                                                <button type="button" onclick="window.StructuredCahier.moveAxisStep('${escJsAttr(activeLs.id)}', '${escJsAttr(ax.id)}', -1)" title="تحريك المحور لأعلى" style="padding:1px 6px; border-radius:4px; border:1px solid #fca5a5; background:#ffffff; color:#991b1b; font-size:0.7rem; font-weight:800; cursor:pointer;">↑</button>
+                                                <button type="button" onclick="window.StructuredCahier.moveAxisStep('${escJsAttr(activeLs.id)}', '${escJsAttr(ax.id)}', 1)" title="تحريك المحور لأسفل" style="padding:1px 6px; border-radius:4px; border:1px solid #fca5a5; background:#ffffff; color:#991b1b; font-size:0.7rem; font-weight:800; cursor:pointer;">↓</button>
                                             </div>
                                         </div>
                                         <div style="display:flex; flex-direction:column; gap:4px; padding-right:16px;">
@@ -3333,17 +3555,17 @@
                                                      data-lesson-id="${esc(activeLs.id)}"
                                                      data-axis-id="${esc(ax.id)}"
                                                      data-para-id="${esc(p.id)}"
-                                                     ondragstart="window.StructuredCahier.onParagraphDragStart(event, '${esc(activeLs.id)}', '${esc(ax.id)}', '${esc(p.id)}')"
+                                                     ondragstart="window.StructuredCahier.onParagraphDragStart(event, '${escJsAttr(activeLs.id)}', '${escJsAttr(ax.id)}', '${escJsAttr(p.id)}')"
                                                      ondragover="window.StructuredCahier.onParagraphDragOver(event)"
-                                                     ondrop="window.StructuredCahier.onParagraphDrop(event, '${esc(activeLs.id)}', '${esc(ax.id)}', '${esc(p.id)}')"
+                                                     ondrop="window.StructuredCahier.onParagraphDrop(event, '${escJsAttr(activeLs.id)}', '${escJsAttr(ax.id)}', '${escJsAttr(p.id)}')"
                                                      style="display:flex; align-items:center; justify-content:space-between; gap:8px; background:#ffffff; border:1px solid #bbf7d0; border-radius:6px; padding:4px 8px; cursor:grab;">
                                                     <div style="display:inline-flex; align-items:center; gap:6px; font-size:0.75rem; font-weight:800; color:#047857;">
                                                         <span style="cursor:grab; color:#059669;" title="اسحب الفقرة لإعادة الترتيب">⠿</span>
                                                         <span dir="${isFr ? 'ltr' : 'rtl'}">${esc(p.title)}</span>
                                                     </div>
                                                     <div style="display:inline-flex; gap:3px;">
-                                                        <button type="button" onclick="window.StructuredCahier.moveParagraphStep('${esc(activeLs.id)}', '${esc(ax.id)}', '${esc(p.id)}', -1)" title="تحريك الفقرة لأعلى" style="padding:0 5px; border-radius:4px; border:1px solid #a7f3d0; background:#f0fdf4; color:#047857; font-size:0.68rem; font-weight:800; cursor:pointer;">↑</button>
-                                                        <button type="button" onclick="window.StructuredCahier.moveParagraphStep('${esc(activeLs.id)}', '${esc(ax.id)}', '${esc(p.id)}', 1)" title="تحريك الفقرة لأسفل" style="padding:0 5px; border-radius:4px; border:1px solid #a7f3d0; background:#f0fdf4; color:#047857; font-size:0.68rem; font-weight:800; cursor:pointer;">↓</button>
+                                                        <button type="button" onclick="window.StructuredCahier.moveParagraphStep('${escJsAttr(activeLs.id)}', '${escJsAttr(ax.id)}', '${escJsAttr(p.id)}', -1)" title="تحريك الفقرة لأعلى" style="padding:0 5px; border-radius:4px; border:1px solid #a7f3d0; background:#f0fdf4; color:#047857; font-size:0.68rem; font-weight:800; cursor:pointer;">↑</button>
+                                                        <button type="button" onclick="window.StructuredCahier.moveParagraphStep('${escJsAttr(activeLs.id)}', '${escJsAttr(ax.id)}', '${escJsAttr(p.id)}', 1)" title="تحريك الفقرة لأسفل" style="padding:0 5px; border-radius:4px; border:1px solid #a7f3d0; background:#f0fdf4; color:#047857; font-size:0.68rem; font-weight:800; cursor:pointer;">↓</button>
                                                     </div>
                                                 </div>
                                             `).join('')}
@@ -3368,6 +3590,494 @@
         }
     }
 
+    // =========================================================================
+    // 5-B. سجل التأشيرات الرقمية (المذكرة 155) + الجاهزية للتفتيش + مقارنة الأقسام المتوازية
+    // =========================================================================
+    function ensureVisasStore() {
+        if (!window.db || typeof window.db !== 'object') return {};
+        if (!window.db.cahierVisas || typeof window.db.cahierVisas !== 'object') {
+            window.db.cahierVisas = {};
+        }
+        return window.db.cahierVisas;
+    }
+
+    function getVisas(className) {
+        const cls = className || document.getElementById('lessonLogClassSelect')?.value || '';
+        if (!cls) return [];
+        const store = ensureVisasStore();
+        const list = Array.isArray(store[cls]) ? store[cls] : [];
+        return [...list].sort((a, b) => new Date(b.date || b.createdAt || 0) - new Date(a.date || a.createdAt || 0));
+    }
+
+    function addVisa(className, payload) {
+        const cls = className || document.getElementById('lessonLogClassSelect')?.value || '';
+        if (!cls) return null;
+        const data = payload || {};
+        const date = String(data.date || new Date().toISOString().slice(0, 10)).trim();
+        const role = (data.role === 'director' || data.role === 'censor' || data.role === 'inspector') ? data.role : 'inspector';
+        const officerName = String(data.officerName || '').trim();
+        const notes = String(data.notes || '').trim();
+        if (!notes) {
+            if (typeof window.showAppToast === 'function') {
+                window.showAppToast('يرجى إدخال نص الملاحظة أو التوجيه الإداري/التربوي قبل حفظ التأشيرة', 'warning');
+            }
+            return null;
+        }
+        const store = ensureVisasStore();
+        if (!Array.isArray(store[cls])) store[cls] = [];
+        const visa = {
+            id: `visa_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+            role,
+            officerName,
+            date,
+            notes,
+            createdAt: new Date().toISOString()
+        };
+        store[cls].push(visa);
+        persistDbSafely();
+        if (state.mode === 'inspection') renderInspectionView();
+        return visa;
+    }
+
+    function deleteVisa(className, visaId) {
+        const cls = className || document.getElementById('lessonLogClassSelect')?.value || '';
+        if (!cls || !visaId) return false;
+        const store = ensureVisasStore();
+        if (!Array.isArray(store[cls])) return false;
+        const before = store[cls].length;
+        store[cls] = store[cls].filter(v => v && String(v.id) !== String(visaId));
+        if (store[cls].length === before) return false;
+        persistDbSafely();
+        if (state.mode === 'inspection') renderInspectionView();
+        return true;
+    }
+
+    function getParallelClassComparison(levelKey, activeClass) {
+        const targetLvl = levelKey || state.levelKey;
+        const cls = activeClass || document.getElementById('lessonLogClassSelect')?.value || '';
+        const parallelClasses = getParallelClassesForLevel(targetLvl, cls);
+        const lang = cls ? (detectClassIsBiof(cls) ? 'fr' : 'ar') : state.lang;
+        const lessons = getStructuredLessonsForTrack(targetLvl, lang, 'lessons');
+
+        const allKeys = [];
+        lessons.forEach(ls => {
+            (ls.axes || []).forEach(ax => {
+                (ax.paragraphs || []).forEach(p => {
+                    (p.items || []).forEach((_, idx) => {
+                        allKeys.push({ key: makeItemKey(ls.id, ax.id, p.id, idx), lessonId: ls.id, lessonTitle: ls.title });
+                    });
+                });
+            });
+        });
+        const totalItems = allKeys.length;
+
+        const summaries = parallelClasses.map(cName => {
+            reconstructChecklistFromExistingLogs(cName);
+            const doneKeySet = new Set();
+            allKeys.forEach(item => {
+                if (getClassCheckRecord(cName, item.key)) doneKeySet.add(item.key);
+            });
+            const logs = (window.db && window.db.lessonLogs && Array.isArray(window.db.lessonLogs[cName]))
+                ? window.db.lessonLogs[cName]
+                : [];
+            let totalHours = 0;
+            let lastDate = '';
+            logs.forEach(l => {
+                if (!l) return;
+                const d = parseFloat(String(l.duration || '2').replace(/[^\d.]/g, ''));
+                totalHours += Number.isFinite(d) && d > 0 ? d : 2;
+                if (l.date && (!lastDate || String(l.date) > lastDate)) lastDate = String(l.date);
+            });
+            return {
+                className: cName,
+                doneItems: doneKeySet.size,
+                totalItems,
+                pct: totalItems > 0 ? Math.round((doneKeySet.size / totalItems) * 100) : 0,
+                sessionsCount: logs.length,
+                totalHours: Math.round(totalHours * 10) / 10,
+                lastDate,
+                doneKeySet
+            };
+        });
+
+        let leader = summaries[0] || null;
+        summaries.forEach(s => {
+            if (!leader || s.doneItems > leader.doneItems) leader = s;
+        });
+
+        const enriched = summaries.map(s => {
+            const missingKeys = [];
+            if (leader && leader.className !== s.className) {
+                leader.doneKeySet.forEach(k => {
+                    if (!s.doneKeySet.has(k)) missingKeys.push(k);
+                });
+            }
+            return {
+                ...s,
+                missingKeys,
+                gapCount: missingKeys.length
+            };
+        });
+
+        return {
+            leaderClass: leader ? leader.className : '',
+            totalItems,
+            classes: enriched
+        };
+    }
+
+    function syncMissingFromLeader(targetClass, sourceClass) {
+        const target = targetClass || document.getElementById('lessonLogClassSelect')?.value || '';
+        if (!target) return 0;
+        const lvl = (typeof window.getCurriculumLevelForClass === 'function')
+            ? (window.getCurriculumLevelForClass(target) || state.levelKey)
+            : state.levelKey;
+        const cmp = getParallelClassComparison(lvl, target);
+        const source = sourceClass || cmp.leaderClass;
+        const sourceObj = cmp.classes.find(c => c.className === source);
+        const targetObj = cmp.classes.find(c => c.className === target);
+        if (!sourceObj || !targetObj || sourceObj.className === targetObj.className) {
+            if (typeof window.showAppToast === 'function') {
+                window.showAppToast('القسم المحدد يتصدر التقدم بالفعل أو لا يوجد قسم موازٍ للمزامنة', 'info');
+            }
+            return 0;
+        }
+        const missingKeys = [];
+        sourceObj.doneKeySet.forEach(k => {
+            if (!targetObj.doneKeySet.has(k)) missingKeys.push(k);
+        });
+        if (missingKeys.length === 0) {
+            if (typeof window.showAppToast === 'function') {
+                window.showAppToast('القسمان متطابقان تماماً في التقدم', 'info');
+            }
+            return 0;
+        }
+        const firstLessonId = String(missingKeys[0]).split('::')[0];
+        const lessonKeys = missingKeys.filter(k => k.startsWith(`${firstLessonId}::`)).slice(0, 8);
+        const lessons = getStructuredLessonsForTrack(lvl, detectClassIsBiof(target) ? 'fr' : 'ar', 'lessons');
+        const matchedLesson = lessons.find(l => l.id === firstLessonId);
+
+        const clsSel = document.getElementById('lessonLogClassSelect');
+        if (clsSel && clsSel.value !== target) {
+            clsSel.value = target;
+            if (typeof window.onLessonLogClassSelectChanged === 'function') {
+                window.onLessonLogClassSelectChanged(target);
+            }
+        }
+        state.mode = 'selector';
+        state.part = 'lessons';
+        if (matchedLesson && matchedLesson.semester) state.semester = matchedLesson.semester;
+        state.selectedLessonId = firstLessonId;
+        state.selectedAxisId = 'all';
+        state.selectedParagraphId = 'all';
+        state.parallelTargets = new Set([target]);
+        state.pendingChecks.clear();
+        lessonKeys.forEach(k => state.pendingChecks.add(k));
+        renderAll();
+
+        if (typeof window.showAppToast === 'function') {
+            window.showAppToast(`⚡ تم تجهيز ${lessonKeys.length} عنصراً متأخراً للقسم «${target}» مقارنة بـ «${source}» — راجع ثم اعتمد الحفظ`, 'success');
+        }
+        return lessonKeys.length;
+    }
+
+    function computeInspectionReadiness(className) {
+        const cls = className || document.getElementById('lessonLogClassSelect')?.value || '';
+        const levelKey = (cls && typeof window.getCurriculumLevelForClass === 'function')
+            ? (window.getCurriculumLevelForClass(cls) || state.levelKey)
+            : state.levelKey;
+        const lang = cls ? (detectClassIsBiof(cls) ? 'fr' : 'ar') : state.lang;
+        const cur = window.MOROCCAN_SECONDARY_MATH_CURRICULUM || {};
+        const trackObj = cur[levelKey] || cur.TCS || {};
+
+        if (cls) reconstructChecklistFromExistingLogs(cls);
+
+        const logs = (cls && window.db && window.db.lessonLogs && Array.isArray(window.db.lessonLogs[cls]))
+            ? window.db.lessonLogs[cls]
+            : [];
+        let totalHours = 0;
+        let lastDateStr = '';
+        let homeworkCount = 0;
+        let homeworkDoneCount = 0;
+        let examLogsCount = 0;
+        let hasStartupLog = false;
+        let hasCorrectionLog = false;
+
+        logs.forEach(l => {
+            if (!l) return;
+            const d = parseFloat(String(l.duration || '2').replace(/[^\d.]/g, ''));
+            totalHours += Number.isFinite(d) && d > 0 ? d : 2;
+            if (l.date && (!lastDateStr || String(l.date) > lastDateStr)) lastDateStr = String(l.date);
+            if (String(l.homework || '').trim()) homeworkCount++;
+            if (l.homeworkCompleted || l.sessionType === 'homework') homeworkDoneCount++;
+            if (l.sessionType === 'controle') examLogsCount++;
+            if (l.sessionType === 'correction') hasCorrectionLog = true;
+            const txt = `${l.number || ''} ${l.summary || ''} ${l.cahierPart || ''}`;
+            if (/تشخيصي|انطلاق|diagnostique|startup/i.test(txt)) hasStartupLog = true;
+        });
+
+        const startupLessons = getStructuredLessonsForTrack(levelKey, lang, 'startup');
+        let startupDone = 0;
+        startupLessons.forEach(ls => { startupDone += countLessonCompletedItems(cls, ls).done; });
+
+        const examLessons = getStructuredLessonsForTrack(levelKey, lang, 'exams');
+        let examsPart3Done = 0;
+        examLessons.forEach(ls => { examsPart3Done += countLessonCompletedItems(cls, ls).done; });
+
+        const syncState = getOfficialAnnualDistributionSyncState(cls);
+        const visas = getVisas(cls);
+
+        const nowMs = Date.now();
+        const lastLogMs = lastDateStr ? new Date(lastDateStr).getTime() : NaN;
+        const daysSinceLastLog = Number.isFinite(lastLogMs) ? Math.floor((nowMs - lastLogMs) / 86400000) : 999;
+
+        const ptsStartup = (startupDone > 0 || hasStartupLog) ? 15 : 0;
+        const ptsRegularity = logs.length === 0 ? 0 : (daysSinceLastLog <= 14 ? 20 : 15);
+        const ptsExams = ((examLogsCount >= 1 && hasCorrectionLog) || examsPart3Done >= 4)
+            ? 25
+            : ((examLogsCount >= 1 || hasCorrectionLog || examsPart3Done > 0) ? 15 : 0);
+        const ptsHomework = homeworkCount === 0
+            ? (logs.some(l => l.sessionType === 'homework') ? 10 : 0)
+            : (homeworkDoneCount > 0 ? 15 : 10);
+        const pacingDiff = (syncState.overallProgressPct || 0) - (syncState.expectedAnnualPct || 0);
+        const ptsCurriculum = syncState.doneItemsAll > 0
+            ? (pacingDiff >= -25 ? 15 : 11)
+            : (logs.length > 0 ? 6 : 0);
+        const ptsVisas = visas.length > 0 ? 10 : 0;
+
+        const score = Math.min(100, Math.max(0, ptsStartup + ptsRegularity + ptsExams + ptsHomework + ptsCurriculum + ptsVisas));
+        const checks = [
+            {
+                id: 'startup',
+                title: 'الجزء 1: انطلاق السنة والتقويم التشخيصي',
+                maxPoints: 15,
+                points: ptsStartup,
+                passed: ptsStartup === 15,
+                detail: ptsStartup === 15 ? 'موثق وفق الضوابط التربوية' : 'لم يُسجل التقويم التشخيصي أو التعاقد الديداكتيكي بعد',
+                actionLabel: 'توثيق الجزء 1',
+                actionJs: "window.StructuredCahier.setMode('selector'); window.StructuredCahier.setPart('startup');"
+            },
+            {
+                id: 'regularity',
+                title: 'انتظام تدوين الحصص (المذكرة 155)',
+                maxPoints: 20,
+                points: ptsRegularity,
+                passed: ptsRegularity === 20,
+                detail: logs.length === 0 ? 'لا توجد حصص مدونة للقسم بعد' : `آخر تدوين: ${lastDateStr || '-'} (${logs.length} حصة · ${Math.round(totalHours * 10) / 10} س)`,
+                actionLabel: 'إضافة حصة جديدة',
+                actionJs: 'if(window.prepareSmartNextSession) window.prepareSmartNextSession();'
+            },
+            {
+                id: 'exams142',
+                title: 'توثيق المراقبة المستمرة (المذكرة 142-08)',
+                maxPoints: 25,
+                points: ptsExams,
+                passed: ptsExams === 25,
+                detail: `حصص الفروض: ${examLogsCount} · محطات الجزء 3: ${examsPart3Done} · المقرر: ${trackObj.examsPerSemester || 3} فروض/دورة`,
+                actionLabel: 'توثيق المراقبة المستمرة',
+                actionJs: "window.StructuredCahier.setMode('selector'); window.StructuredCahier.setPart('exams');"
+            },
+            {
+                id: 'homework',
+                title: 'تتبع وتصحيح الواجبات المنزلية',
+                maxPoints: 15,
+                points: ptsHomework,
+                passed: ptsHomework === 15,
+                detail: homeworkCount > 0 ? `واجبات مسندة: ${homeworkCount} · مصححة/مؤشرة: ${homeworkDoneCount}` : 'لم تسجل واجبات منزلية في الأرشيف بعد',
+                actionLabel: 'تدوين / تصحيح واجب',
+                actionJs: "window.StructuredCahier.setMode('selector'); window.StructuredCahier.setManualEditorOpen(true);"
+            },
+            {
+                id: 'curriculumPacing',
+                title: 'مواكبة المنهاج والتوزيع السنوي 2007',
+                maxPoints: 15,
+                points: ptsCurriculum,
+                passed: ptsCurriculum === 15,
+                detail: `الإنجاز الفعلي: ${syncState.overallProgressPct || 0}% مقابل المفترض: ${syncState.expectedAnnualPct || 0}% (${syncState.completedAxesCount}/${syncState.totalPlannedAxes} محور)`,
+                actionLabel: 'عرض الخط الزمني',
+                actionJs: "window.StructuredCahier.setMode('timeline');"
+            },
+            {
+                id: 'visas',
+                title: 'التأشيرات والمراقبة التربوية والإدارية',
+                maxPoints: 10,
+                points: ptsVisas,
+                passed: ptsVisas === 10,
+                detail: visas.length > 0 ? `عدد التأشيرات المسجلة: ${visas.length}` : 'لا توجد تأشيرات مسجلة للسيد المفتش أو المدير/الناظر',
+                actionLabel: 'تسجيل تأشيرة',
+                actionJs: "document.getElementById('scVisaNotes')?.focus();"
+            }
+        ];
+
+        const statusLabel = score >= 80 ? 'ملف متكامل وجاهز للتفتيش ✓' : (score >= 50 ? 'مستوى جيد — يحتاج استكمال بعض البنود' : 'غير مكتمل — يستلزم استكمال التوثيق');
+        const statusColor = score >= 80 ? '#047857' : (score >= 50 ? '#b45309' : '#dc2626');
+        const statusBg = score >= 80 ? '#ecfdf5' : (score >= 50 ? '#fffbeb' : '#fef2f2');
+
+        return {
+            className: cls,
+            trackName: trackObj.shortName || trackObj.name || levelKey,
+            score,
+            maxScore: 100,
+            statusLabel,
+            statusColor,
+            statusBg,
+            checks,
+            stats: {
+                totalLogs: logs.length,
+                totalHours: Math.round(totalHours * 10) / 10,
+                homeworkCount,
+                homeworkDoneCount,
+                examLogsCount,
+                visasCount: visas.length
+            }
+        };
+    }
+
+    function renderInspectionView() {
+        let host = document.getElementById('structuredCahierInspectionHost');
+        if (!host) {
+            const modeBar = document.getElementById('structuredCahierModeBarHost');
+            if (modeBar && modeBar.parentNode) {
+                host = document.createElement('div');
+                host.id = 'structuredCahierInspectionHost';
+                host.style.marginTop = '12px';
+                modeBar.parentNode.insertBefore(host, modeBar.nextSibling);
+            }
+        }
+        if (!host) return;
+
+        const cls = document.getElementById('lessonLogClassSelect')?.value || '';
+        const r = computeInspectionReadiness(cls);
+        const visas = getVisas(cls);
+        const cmp = getParallelClassComparison(state.levelKey, cls);
+        const todayStr = new Date().toISOString().slice(0, 10);
+        const roleLabels = {
+            inspector: 'السيد المفتش التربوي',
+            director: 'السيد مدير المؤسسة',
+            censor: 'السيد الناظر / الحارس العام'
+        };
+
+        const checksHtml = r.checks.map(c => `
+            <div class="sc-check-item" style="border-right:4px solid ${c.passed ? '#059669' : '#f59e0b'};">
+                <div>
+                    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:4px;">
+                        <strong style="font-size:0.83rem; color:#0f172a;">${c.passed ? '✓' : '○'} ${esc(c.title)}</strong>
+                        <span style="font-size:0.74rem; font-weight:900; padding:1px 7px; border-radius:6px; background:${c.passed ? '#dcfce7' : '#fef3c7'}; color:${c.passed ? '#166534' : '#92400e'}; font-variant-numeric:tabular-nums;">${c.points}/${c.maxPoints}</span>
+                    </div>
+                    <div style="font-size:0.75rem; color:#475569; line-height:1.45;">${esc(c.detail)}</div>
+                </div>
+                <div>
+                    <button type="button" onclick="${c.actionJs}" style="padding:4px 10px; border-radius:6px; border:1px solid #cbd5e1; background:#ffffff; color:#1e3a8a; font-family:'Cairo',sans-serif; font-size:0.73rem; font-weight:800; cursor:pointer;">
+                        ${esc(c.actionLabel)} ←
+                    </button>
+                </div>
+            </div>
+        `).join('');
+
+        const parallelGapHtml = cmp.classes.length > 1 ? `
+            <div class="sc-parallel-gap-card">
+                <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+                    <strong style="font-size:0.88rem; color:#1e3a8a;">⚖️ مقارنة وتنسيق الإنجاز بين الأقسام المتوازية (${esc(cmp.leaderClass || '-')})</strong>
+                    <span style="font-size:0.75rem; color:#475569; font-weight:700;">رصد الفوارق واستدراك الفقرات غير المنجزة بضغطة زر</span>
+                </div>
+                <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:8px;">
+                    ${cmp.classes.map(c => `
+                        <div style="background:#ffffff; border:1px solid ${c.className === cls ? '#2563eb' : '#cbd5e1'}; border-radius:8px; padding:9px 11px;">
+                            <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.8rem; font-weight:900; margin-bottom:4px;">
+                                <span>${esc(c.className)}</span>
+                                <span style="color:#047857;">${c.pct}% (${c.doneItems}/${c.totalItems})</span>
+                            </div>
+                            <div style="height:6px; background:#e2e8f0; border-radius:99px; overflow:hidden; margin-bottom:6px;">
+                                <div style="width:${c.pct}%; height:100%; background:${c.gapCount > 0 ? '#f59e0b' : '#059669'};"></div>
+                            </div>
+                            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; font-size:0.72rem; color:#475569;">
+                                <span>${c.sessionsCount} حصة · ${c.totalHours} س</span>
+                                ${c.gapCount > 0 ? `
+                                    <button type="button" onclick="window.StructuredCahier.syncMissingFromLeader('${escJsAttr(c.className)}', '${escJsAttr(cmp.leaderClass)}')" style="padding:2px 8px; border-radius:5px; border:1px solid #d97706; background:#fffbeb; color:#92400e; font-family:'Cairo',sans-serif; font-size:0.71rem; font-weight:800; cursor:pointer;">
+                                        ⚡ استدراك الفارق (${c.gapCount})
+                                    </button>
+                                ` : '<span style="color:#047857; font-weight:800;">✓ متزامن</span>'}
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            </div>
+        ` : '';
+
+        const visasListHtml = visas.length === 0
+            ? `<div style="padding:16px; text-align:center; color:#64748b; font-size:0.82rem; border:1px dashed #cbd5e1; border-radius:8px;">لا توجد تأشيرات مسجلة لهذا القسم بعد — يمكنك تسجيل تأشيرة المفتش أو الإدارة التربوية أعلاه لتوثيقها في الطباعة الرسمية.</div>`
+            : visas.map(v => `
+                <div class="sc-visa-item">
+                    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:4px;">
+                        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                            <span style="background:#eff6ff; color:#1e3a8a; border:1px solid #bfdbfe; padding:2px 8px; border-radius:5px; font-size:0.74rem; font-weight:800;">${esc(roleLabels[v.role] || roleLabels.inspector)}</span>
+                            ${v.officerName ? `<strong style="font-size:0.82rem; color:#0f172a;">${esc(v.officerName)}</strong>` : ''}
+                            <span style="font-size:0.75rem; color:#64748b; font-weight:700; font-variant-numeric:tabular-nums;">📅 ${esc(v.date || '')}</span>
+                        </div>
+                        <button type="button" onclick="window.StructuredCahier.deleteVisa('${escJsAttr(cls)}', '${escJsAttr(v.id)}')" style="padding:2px 8px; border-radius:5px; border:1px solid #fecaca; background:#fef2f2; color:#dc2626; font-family:'Cairo',sans-serif; font-size:0.72rem; font-weight:800; cursor:pointer;">حذف</button>
+                    </div>
+                    <div style="font-size:0.81rem; color:#334155; line-height:1.5; white-space:pre-wrap;">${esc(v.notes || '')}</div>
+                </div>
+            `).join('');
+
+        host.innerHTML = `
+            <div class="sc-inspection-card">
+                <div class="sc-readiness-hero">
+                    <div>
+                        <h3 style="margin:0; font-size:1.03rem; font-weight:900; color:#0f172a;">
+                            🛡️ لوحة الجاهزية للتفتيش وسجل التأشيرات الرسمية — ${esc(cls || 'اختر قسماً')}
+                        </h3>
+                        <p style="margin:3px 0 0 0; font-size:0.78rem; color:#475569; font-weight:700;">
+                            تقييم فوري لمدى استيفاء دفتر النصوص لمعايير المذكرة 155 والمذكرة 142-08 والتوجيهات التربوية 2007 (${esc(r.trackName)})
+                        </p>
+                    </div>
+                    <div class="sc-readiness-badge" style="background:${r.statusBg}; color:${r.statusColor}; border:1.5px solid ${r.statusColor};">
+                        <div style="font-size:1.35rem; line-height:1.1;">${r.score}%</div>
+                        <div style="font-size:0.7rem; margin-top:2px;">${esc(r.statusLabel)}</div>
+                    </div>
+                </div>
+
+                <div class="sc-check-grid">${checksHtml}</div>
+
+                ${parallelGapHtml}
+
+                <div style="border-top:1px solid #e2e8f0; padding-top:14px;">
+                    <h4 style="margin:0 0 8px 0; font-size:0.92rem; font-weight:900; color:#1e3a8a;">
+                        ✍️ سجل التأشيرات والملاحظات التربوية والإدارية (المذكرة 155)
+                    </h4>
+                    <div class="sc-visa-form">
+                        <div>
+                            <label style="display:block; font-size:0.74rem; font-weight:800; margin-bottom:3px;">الصفة:</label>
+                            <select id="scVisaRole" style="width:100%; padding:6px 8px; border-radius:6px; border:1px solid #cbd5e1; font-family:'Cairo',sans-serif; font-size:0.79rem; font-weight:700;">
+                                <option value="inspector">السيد المفتش التربوي</option>
+                                <option value="director">السيد مدير المؤسسة</option>
+                                <option value="censor">السيد الناظر / الحارس العام</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label style="display:block; font-size:0.74rem; font-weight:800; margin-bottom:3px;">اسم المؤشّر (اختياري):</label>
+                            <input type="text" id="scVisaOfficer" placeholder="الاسم الكامل..." style="width:100%; padding:6px 8px; border-radius:6px; border:1px solid #cbd5e1; font-family:'Cairo',sans-serif; font-size:0.79rem;" />
+                        </div>
+                        <div>
+                            <label style="display:block; font-size:0.74rem; font-weight:800; margin-bottom:3px;">تاريخ التأشيرة:</label>
+                            <input type="date" id="scVisaDate" value="${esc(todayStr)}" style="width:100%; padding:6px 8px; border-radius:6px; border:1px solid #cbd5e1; font-family:'Cairo',sans-serif; font-size:0.79rem;" />
+                        </div>
+                        <div style="grid-column: 1 / -1; display:flex; gap:8px; flex-wrap:wrap; align-items:flex-end;">
+                            <div style="flex:1; min-width:220px;">
+                                <label style="display:block; font-size:0.74rem; font-weight:800; margin-bottom:3px;">الملاحظات والتوجيهات المسجلة:</label>
+                                <input type="text" id="scVisaNotes" placeholder="مثال: دفتر نصوص منتظم، احترام التوزيع السنوي وتنويع التمارين..." style="width:100%; padding:7px 10px; border-radius:6px; border:1px solid #cbd5e1; font-family:'Cairo',sans-serif; font-size:0.8rem;" />
+                            </div>
+                            <button type="button" id="btnAddCahierVisa" onclick="window.StructuredCahier.submitVisaForm()" style="padding:8px 16px; border-radius:7px; border:none; background:#1e3a8a; color:#ffffff; font-family:'Cairo',sans-serif; font-size:0.8rem; font-weight:800; cursor:pointer; white-space:nowrap;">
+                                ✓ حفظ التأشيرة الرسمية
+                            </button>
+                        </div>
+                    </div>
+                    <div>${visasListHtml}</div>
+                </div>
+            </div>
+        `;
+    }
+
     function renderModeSwitcher() {
         const host = document.getElementById('structuredCahierModeBarHost');
         if (!host) return;
@@ -3385,22 +4095,25 @@
         const massarStats = getMassarSyncStatsForClass(cls);
 
         host.innerHTML = `
-            <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; background:#ffffff; border:1px solid #cbd5e1; border-radius:12px; padding:10px 14px; margin-bottom:14px;">
+            <div class="sc-mode-bar" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; background:#ffffff; border:1px solid #cbd5e1; border-radius:12px; padding:10px 14px; margin-bottom:14px;">
                 <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-                    <div style="display:inline-flex; background:#f1f5f9; padding:4px; border-radius:10px; gap:4px; flex-wrap:wrap;">
-                        <button type="button" onclick="window.StructuredCahier.setMode('selector')" style="padding:8px 14px; border-radius:8px; border:none; cursor:pointer; font-family:'Cairo',sans-serif; font-size:0.81rem; font-weight:800; white-space:nowrap; transition:all 0.15s; background:${state.mode === 'selector' ? '#1e3a8a' : 'transparent'}; color:${state.mode === 'selector' ? '#ffffff' : '#334155'};">
-                            تدوين سريع بالقوائم المنسدلة والعلامة
+                    <div class="sc-mode-tabs" style="display:inline-flex; background:#f1f5f9; padding:4px; border-radius:10px; gap:4px; flex-wrap:wrap;">
+                        <button type="button" onclick="window.StructuredCahier.setMode('selector')" class="sc-mode-tab ${state.mode === 'selector' ? 'is-active is-selector' : ''}" style="padding:8px 14px; border-radius:8px; border:none; cursor:pointer; font-family:'Cairo',sans-serif; font-size:0.81rem; font-weight:800; white-space:nowrap; transition:all 0.15s; background:${state.mode === 'selector' ? '#1e3a8a' : 'transparent'}; color:${state.mode === 'selector' ? '#ffffff' : '#334155'};">
+                            ⚡ تدوين سريع بالقوائم المنسدلة والعلامة
                         </button>
-                        <button type="button" onclick="window.StructuredCahier.setMode('matrix')" style="padding:8px 14px; border-radius:8px; border:none; cursor:pointer; font-family:'Cairo',sans-serif; font-size:0.81rem; font-weight:800; white-space:nowrap; transition:all 0.15s; background:${state.mode === 'matrix' ? '#047857' : 'transparent'}; color:${state.mode === 'matrix' ? '#ffffff' : '#334155'};">
-                            دفتر النصوص الشبكي التفاعلي (وضع العلامة المباشر)
+                        <button type="button" onclick="window.StructuredCahier.setMode('matrix')" class="sc-mode-tab ${state.mode === 'matrix' ? 'is-active is-matrix' : ''}" style="padding:8px 14px; border-radius:8px; border:none; cursor:pointer; font-family:'Cairo',sans-serif; font-size:0.81rem; font-weight:800; white-space:nowrap; transition:all 0.15s; background:${state.mode === 'matrix' ? '#047857' : 'transparent'}; color:${state.mode === 'matrix' ? '#ffffff' : '#334155'};">
+                            📊 دفتر النصوص الشبكي التفاعلي (وضع العلامة المباشر)
                         </button>
-                        <button type="button" id="btnModeTimelineView" onclick="window.StructuredCahier.setMode('timeline')" style="padding:8px 14px; border-radius:8px; border:none; cursor:pointer; font-family:'Cairo',sans-serif; font-size:0.81rem; font-weight:800; white-space:nowrap; transition:all 0.15s; background:${state.mode === 'timeline' ? '#0f172a' : 'transparent'}; color:${state.mode === 'timeline' ? '#ffffff' : '#334155'};">
-                            العرض الزمني للمقرر (Timeline: المنجز مقابل التوزيع السنوي)
+                        <button type="button" id="btnModeTimelineView" onclick="window.StructuredCahier.setMode('timeline')" class="sc-mode-tab ${state.mode === 'timeline' ? 'is-active is-timeline' : ''}" style="padding:8px 14px; border-radius:8px; border:none; cursor:pointer; font-family:'Cairo',sans-serif; font-size:0.81rem; font-weight:800; white-space:nowrap; transition:all 0.15s; background:${state.mode === 'timeline' ? '#0f172a' : 'transparent'}; color:${state.mode === 'timeline' ? '#ffffff' : '#334155'};">
+                            🗓️ العرض الزمني للمقرر (Timeline: المنجز مقابل التوزيع السنوي)
+                        </button>
+                        <button type="button" id="btnModeInspectionView" onclick="window.StructuredCahier.setMode('inspection')" class="sc-mode-tab ${state.mode === 'inspection' ? 'is-active is-inspection' : ''}" style="padding:8px 14px; border-radius:8px; border:none; cursor:pointer; font-family:'Cairo',sans-serif; font-size:0.81rem; font-weight:800; white-space:nowrap; transition:all 0.15s; background:${state.mode === 'inspection' ? '#7c2d12' : 'transparent'}; color:${state.mode === 'inspection' ? '#ffffff' : '#334155'};">
+                            🛡️ الجاهزية للتفتيش والتأشيرات
                         </button>
                     </div>
                 </div>
 
-                <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; font-size:0.78rem; color:#475569; font-weight:700; font-variant-numeric:tabular-nums;">
+                <div class="sc-mode-meta" style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; font-size:0.78rem; color:#475569; font-weight:700; font-variant-numeric:tabular-nums;">
                     <span>القسم: <strong style="color:#0f172a;">${esc(cls || 'غير محدد')}</strong></span>
                     <span aria-hidden="true">·</span>
                     <span>العناصر المنجزة: <strong style="color:#047857;">${doneItems} / ${totalItems}</strong> (${pct}%)</span>
@@ -3411,10 +4124,10 @@
                         مزامنة وتصدير مسار (${massarStats.syncedLogs})
                     </button>
                     <button type="button" onclick="window.StructuredCahier.printStructuredMatrix(false)" style="padding:6px 11px; border-radius:8px; border:1px solid #cbd5e1; background:#f8fafc; color:#0f172a; font-family:'Cairo',sans-serif; font-size:0.75rem; font-weight:800; cursor:pointer; white-space:nowrap;">
-                        طباعة الجزء الحالي PDF
+                        🖨️ طباعة الجزء الحالي PDF
                     </button>
                     <button type="button" onclick="window.StructuredCahier.printStructuredMatrix(true)" style="padding:6px 11px; border-radius:8px; border:1px solid #1e3a8a; background:#ffffff; color:#1e3a8a; font-family:'Cairo',sans-serif; font-size:0.75rem; font-weight:800; cursor:pointer; white-space:nowrap;">
-                        طباعة الدفتر الرسمي الكامل
+                        📘 طباعة الدفتر الرسمي الكامل
                     </button>
                 </div>
             </div>
@@ -3425,14 +4138,18 @@
         const mainLayout = document.querySelector('#lessonLogView .lesson-log-layout');
         const matrixHost = document.getElementById('structuredCahierMatrixHost');
         const timelineHost = document.getElementById('structuredCahierTimelineHost');
+        const inspectionHost = document.getElementById('structuredCahierInspectionHost');
         if (mainLayout) {
-            mainLayout.style.display = (state.mode === 'matrix' || state.mode === 'timeline') ? 'none' : '';
+            mainLayout.style.display = (state.mode === 'matrix' || state.mode === 'timeline' || state.mode === 'inspection') ? 'none' : '';
         }
         if (matrixHost) {
             matrixHost.style.display = state.mode === 'matrix' ? 'block' : 'none';
         }
         if (timelineHost) {
             timelineHost.style.display = state.mode === 'timeline' ? 'block' : 'none';
+        }
+        if (inspectionHost) {
+            inspectionHost.style.display = state.mode === 'inspection' ? 'block' : 'none';
         }
         applyManualEditorVisibility();
     }
@@ -3571,10 +4288,10 @@
                             : (prevRec ? '#64748b' : '#0f172a');
 
                         return `
-                            <label style="display:inline-flex; align-items:center; gap:7px; padding:7px 11px; min-height:36px; border-radius:8px; border:1.5px solid ${border}; background:${bg}; color:${textColor}; cursor:pointer; font-size:0.81rem; font-weight:700; transition:background 0.15s, border-color 0.15s; user-select:none;">
-                                <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="window.StructuredCahier.togglePendingItem('${esc(key)}')" style="width:16px; height:16px; accent-color:#059669; cursor:pointer; margin:0; flex-shrink:0;" />
+                            <label class="sc-item-chip ${isChecked ? 'sc-item-chip--checked' : (prevRec ? 'sc-item-chip--done' : '')}" style="display:inline-flex; align-items:center; gap:7px; padding:7px 11px; min-height:36px; border-radius:8px; border:1.5px solid ${border}; background:${bg}; color:${textColor}; cursor:pointer; font-size:0.81rem; font-weight:700; transition:background 0.15s, border-color 0.15s; user-select:none;">
+                                <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="window.StructuredCahier.togglePendingItem('${escJsAttr(key)}')" style="width:16px; height:16px; accent-color:#059669; cursor:pointer; margin:0; flex-shrink:0;" />
                                 <span dir="${isFr ? 'ltr' : 'rtl'}" style="${prevRec && !isChecked ? 'text-decoration:line-through; opacity:0.85;' : ''}">${esc(itemLabel)}</span>
-                                ${prevRec ? `<span style="font-size:0.69rem; color:#047857; font-weight:800; font-variant-numeric:tabular-nums;">✓ ${esc(formatShortDate(prevRec.date))}</span>` : ''}
+                                ${prevRec ? `<span class="sc-item-date-badge" style="font-size:0.69rem; color:#047857; font-weight:800; font-variant-numeric:tabular-nums;">✓ ${esc(formatShortDate(prevRec.date))}</span>` : ''}
                             </label>
                         `;
                     }).join('');
@@ -3582,29 +4299,29 @@
                     const guidanceNoteText = getParagraphGuidanceNote(state.levelKey, activeLesson, ax, p);
 
                     return `
-                        <div draggable="true"
+                        <div class="sc-para-block" draggable="true"
                              data-drag-type="paragraph"
                              data-lesson-id="${esc(activeLesson.id)}"
                              data-axis-id="${esc(ax.id)}"
                              data-para-id="${esc(p.id)}"
                              data-annual-para-status="${pIsAnnualDone ? 'completed' : (pIsAnnualInProgress ? 'in_progress' : 'pending')}"
-                             ondragstart="window.StructuredCahier.onParagraphDragStart(event, '${esc(activeLesson.id)}', '${esc(ax.id)}', '${esc(p.id)}')"
+                             ondragstart="window.StructuredCahier.onParagraphDragStart(event, '${escJsAttr(activeLesson.id)}', '${escJsAttr(ax.id)}', '${escJsAttr(p.id)}')"
                              ondragover="window.StructuredCahier.onParagraphDragOver(event)"
-                             ondrop="window.StructuredCahier.onParagraphDrop(event, '${esc(activeLesson.id)}', '${esc(ax.id)}', '${esc(p.id)}')"
+                             ondrop="window.StructuredCahier.onParagraphDrop(event, '${escJsAttr(activeLesson.id)}', '${escJsAttr(ax.id)}', '${escJsAttr(p.id)}')"
                              style="padding:10px 12px; border-top:1px solid #f1f5f9;">
                             <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px; flex-wrap:wrap;">
                                 <div style="display:inline-flex; align-items:center; gap:8px; flex-wrap:wrap;">
                                     <span style="cursor:grab; color:#059669; font-size:0.9rem; user-select:none;" title="اسحب الفقرة لإعادة ترتيبها داخل المحور">⠿</span>
-                                    <label style="display:inline-flex; align-items:center; gap:8px; cursor:pointer; font-size:0.85rem; font-weight:800; color:#047857;">
-                                        <input type="checkbox" ${allPSelected ? 'checked' : ''} onchange="window.StructuredCahier.toggleParagraphItems('${esc(activeLesson.id)}', '${esc(ax.id)}', '${esc(p.id)}', this.checked)" style="width:16px; height:16px; accent-color:#047857; cursor:pointer; margin:0;" />
+                                    <label class="sc-para-label" style="display:inline-flex; align-items:center; gap:8px; cursor:pointer; font-size:0.85rem; font-weight:800; color:#047857;">
+                                        <input type="checkbox" ${allPSelected ? 'checked' : ''} onchange="window.StructuredCahier.toggleParagraphItems('${escJsAttr(activeLesson.id)}', '${escJsAttr(ax.id)}', '${escJsAttr(p.id)}', this.checked)" style="width:16px; height:16px; accent-color:#047857; cursor:pointer; margin:0;" />
                                         <span dir="${isFr ? 'ltr' : 'rtl'}" style="text-decoration:underline; text-underline-offset:4px;">${esc(p.title)}</span>
                                     </label>
                                     <span style="font-size:0.69rem; font-weight:800; padding:2px 7px; border-radius:5px; background:${pIsAnnualDone ? '#dcfce7' : (pIsAnnualInProgress ? '#dbeafe' : '#f1f5f9')}; color:${pIsAnnualDone ? '#166534' : (pIsAnnualInProgress ? '#1e40af' : '#64748b')}; border:1px solid ${pIsAnnualDone ? '#86efac' : (pIsAnnualInProgress ? '#93c5fd' : '#e2e8f0')};">
                                         ${esc(pAnnualBadgeText)}
                                     </span>
                                     <div style="display:inline-flex; gap:2px;">
-                                        <button type="button" onclick="window.StructuredCahier.moveParagraphStep('${esc(activeLesson.id)}', '${esc(ax.id)}', '${esc(p.id)}', -1)" title="تحريك الفقرة لأعلى" style="padding:1px 5px; border-radius:4px; border:1px solid #a7f3d0; background:#f0fdf4; color:#047857; font-size:0.68rem; font-weight:800; cursor:pointer;">↑</button>
-                                        <button type="button" onclick="window.StructuredCahier.moveParagraphStep('${esc(activeLesson.id)}', '${esc(ax.id)}', '${esc(p.id)}', 1)" title="تحريك الفقرة لأسفل" style="padding:1px 5px; border-radius:4px; border:1px solid #a7f3d0; background:#f0fdf4; color:#047857; font-size:0.68rem; font-weight:800; cursor:pointer;">↓</button>
+                                        <button type="button" onclick="window.StructuredCahier.moveParagraphStep('${escJsAttr(activeLesson.id)}', '${escJsAttr(ax.id)}', '${escJsAttr(p.id)}', -1)" title="تحريك الفقرة لأعلى" style="padding:1px 5px; border-radius:4px; border:1px solid #a7f3d0; background:#f0fdf4; color:#047857; font-size:0.68rem; font-weight:800; cursor:pointer;">↑</button>
+                                        <button type="button" onclick="window.StructuredCahier.moveParagraphStep('${escJsAttr(activeLesson.id)}', '${escJsAttr(ax.id)}', '${escJsAttr(p.id)}', 1)" title="تحريك الفقرة لأسفل" style="padding:1px 5px; border-radius:4px; border:1px solid #a7f3d0; background:#f0fdf4; color:#047857; font-size:0.68rem; font-weight:800; cursor:pointer;">↓</button>
                                     </div>
                                 </div>
                                 <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
@@ -3614,8 +4331,8 @@
                                         ${pDoneCount > 0 ? `منجز سابقاً: ${pDoneCount}/${pKeys.length}` : ''}
                                     </span>
                                     <div style="display:inline-flex; align-items:center; gap:4px;">
-                                        <input type="text" id="${esc(customInputId)}" placeholder="${isFr ? '+ Ex. 4 p.38...' : '+ تمرين 4 ص 38...'}" onkeydown="if(event.key==='Enter'){event.preventDefault();window.StructuredCahier.addCustomItemFromInput('${esc(activeLesson.id)}','${esc(ax.id)}','${esc(p.id)}','${esc(customInputId)}');}" style="width:128px; padding:3px 7px; border-radius:6px; border:1px solid #cbd5e1; background:#ffffff; font-family:'Cairo',sans-serif; font-size:0.72rem; color:#0f172a;" />
-                                        <button type="button" onclick="window.StructuredCahier.addCustomItemFromInput('${esc(activeLesson.id)}','${esc(ax.id)}','${esc(p.id)}','${esc(customInputId)}')" title="إضافة عنصر أو تمرين مخصص لهذه الفقرة وتحديده فوراً" style="padding:3px 8px; border-radius:6px; border:1px solid #a7f3d0; background:#ecfdf5; color:#047857; font-family:'Cairo',sans-serif; font-size:0.72rem; font-weight:800; cursor:pointer; white-space:nowrap;">
+                                        <input type="text" id="${esc(customInputId)}" placeholder="${isFr ? '+ Ex. 4 p.38...' : '+ تمرين 4 ص 38...'}" onkeydown="if(event.key==='Enter'){event.preventDefault();window.StructuredCahier.addCustomItemFromInput('${escJsAttr(activeLesson.id)}','${escJsAttr(ax.id)}','${escJsAttr(p.id)}','${escJsAttr(customInputId)}');}" class="sc-custom-input" style="width:128px; padding:3px 7px; border-radius:6px; border:1px solid #cbd5e1; background:#ffffff; font-family:'Cairo',sans-serif; font-size:0.72rem; color:#0f172a;" />
+                                        <button type="button" onclick="window.StructuredCahier.addCustomItemFromInput('${escJsAttr(activeLesson.id)}','${escJsAttr(ax.id)}','${escJsAttr(p.id)}','${escJsAttr(customInputId)}')" title="إضافة عنصر أو تمرين مخصص لهذه الفقرة وتحديده فوراً" class="sc-custom-add-btn" style="padding:3px 8px; border-radius:6px; border:1px solid #a7f3d0; background:#ecfdf5; color:#047857; font-family:'Cairo',sans-serif; font-size:0.72rem; font-weight:800; cursor:pointer; white-space:nowrap;">
                                             + إضافة
                                         </button>
                                     </div>
@@ -3626,40 +4343,40 @@
                             </div>
                             <div style="display:flex; align-items:center; gap:6px; margin-top:7px; padding-right:22px; flex-wrap:wrap;">
                                 <span style="font-size:0.71rem; font-weight:800; color:#475569; white-space:nowrap;">الملاحظة التوجيهية للفقرة:</span>
-                                <input type="text" value="${esc(guidanceNoteText)}" onchange="window.StructuredCahier.updateParagraphGuidanceNote('${esc(activeLesson.id)}','${esc(ax.id)}','${esc(p.id)}',this.value)" placeholder="ملاحظة توجيهية بيداغوجية لهذه الفقرة..." style="flex:1; min-width:210px; padding:3px 8px; border-radius:6px; border:1px dashed #cbd5e1; background:#f8fafc; font-family:'Cairo',sans-serif; font-size:0.72rem; color:#334155;" />
+                                <input type="text" value="${esc(guidanceNoteText)}" onchange="window.StructuredCahier.updateParagraphGuidanceNote('${escJsAttr(activeLesson.id)}','${escJsAttr(ax.id)}','${escJsAttr(p.id)}',this.value)" placeholder="ملاحظة توجيهية بيداغوجية لهذه الفقرة..." class="sc-guidance-input" style="flex:1; min-width:210px; padding:3px 8px; border-radius:6px; border:1px dashed #cbd5e1; background:#f8fafc; font-family:'Cairo',sans-serif; font-size:0.72rem; color:#334155;" />
                             </div>
                         </div>
                     `;
                 }).join('');
 
                 return `
-                    <div draggable="true"
+                    <div class="sc-axis-card" draggable="true"
                          data-drag-type="axis"
                          data-lesson-id="${esc(activeLesson.id)}"
                          data-axis-id="${esc(ax.id)}"
                          data-annual-axis-status="${axIsAnnualDone ? 'completed' : (axIsAnnualInProgress ? 'in_progress' : 'pending')}"
-                         ondragstart="window.StructuredCahier.onAxisDragStart(event, '${esc(activeLesson.id)}', '${esc(ax.id)}')"
+                         ondragstart="window.StructuredCahier.onAxisDragStart(event, '${escJsAttr(activeLesson.id)}', '${escJsAttr(ax.id)}')"
                          ondragover="window.StructuredCahier.onAxisDragOver(event)"
-                         ondrop="window.StructuredCahier.onAxisDrop(event, '${esc(activeLesson.id)}', '${esc(ax.id)}')"
+                         ondrop="window.StructuredCahier.onAxisDrop(event, '${escJsAttr(activeLesson.id)}', '${escJsAttr(ax.id)}')"
                          style="background:#ffffff; border:1px solid #e2e8f0; border-radius:10px; overflow:hidden; margin-bottom:10px;">
-                        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; padding:10px 14px; background:#fef2f2; border-bottom:1px solid #fecaca;">
+                        <div class="sc-axis-header" style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; padding:10px 14px; background:#fef2f2; border-bottom:1px solid #fecaca;">
                             <div style="display:inline-flex; align-items:center; gap:8px; flex-wrap:wrap;">
                                 <span style="cursor:grab; color:#991b1b; font-size:1rem; user-select:none;" title="اسحب المحور لإعادة ترتيب تسلسل الدرس">⠿</span>
                                 <label style="display:inline-flex; align-items:center; gap:8px; cursor:pointer; font-size:0.9rem; font-weight:900; color:#991b1b;">
-                                    <input type="checkbox" ${allAxSelected ? 'checked' : ''} onchange="window.StructuredCahier.toggleAxisItems('${esc(activeLesson.id)}', '${esc(ax.id)}', this.checked)" style="width:17px; height:17px; accent-color:#991b1b; cursor:pointer; margin:0;" />
+                                    <input type="checkbox" ${allAxSelected ? 'checked' : ''} onchange="window.StructuredCahier.toggleAxisItems('${escJsAttr(activeLesson.id)}', '${escJsAttr(ax.id)}', this.checked)" style="width:17px; height:17px; accent-color:#991b1b; cursor:pointer; margin:0;" />
                                     <span dir="${isFr ? 'ltr' : 'rtl'}">${axIdx + 1}. ${esc(ax.title)}</span>
                                 </label>
                                 <span class="axis-annual-sync-badge" style="font-size:0.71rem; font-weight:900; padding:2px 8px; border-radius:6px; background:${axAnnualBadgeBg}; color:${axAnnualBadgeColor}; border:1px solid ${axAnnualBadgeBorder}; font-variant-numeric:tabular-nums;">
                                     ${esc(axAnnualBadgeText)}
                                 </span>
                                 <div style="display:inline-flex; gap:3px;">
-                                    <button type="button" onclick="window.StructuredCahier.moveAxisStep('${esc(activeLesson.id)}', '${esc(ax.id)}', -1)" title="تحريك المحور لأعلى" style="padding:1px 6px; border-radius:4px; border:1px solid #fca5a5; background:#ffffff; color:#991b1b; font-size:0.7rem; font-weight:800; cursor:pointer;">↑</button>
-                                    <button type="button" onclick="window.StructuredCahier.moveAxisStep('${esc(activeLesson.id)}', '${esc(ax.id)}', 1)" title="تحريك المحور لأسفل" style="padding:1px 6px; border-radius:4px; border:1px solid #fca5a5; background:#ffffff; color:#991b1b; font-size:0.7rem; font-weight:800; cursor:pointer;">↓</button>
+                                    <button type="button" onclick="window.StructuredCahier.moveAxisStep('${escJsAttr(activeLesson.id)}', '${escJsAttr(ax.id)}', -1)" title="تحريك المحور لأعلى" style="padding:1px 6px; border-radius:4px; border:1px solid #fca5a5; background:#ffffff; color:#991b1b; font-size:0.7rem; font-weight:800; cursor:pointer;">↑</button>
+                                    <button type="button" onclick="window.StructuredCahier.moveAxisStep('${escJsAttr(activeLesson.id)}', '${escJsAttr(ax.id)}', 1)" title="تحريك المحور لأسفل" style="padding:1px 6px; border-radius:4px; border:1px solid #fca5a5; background:#ffffff; color:#991b1b; font-size:0.7rem; font-weight:800; cursor:pointer;">↓</button>
                                 </div>
                             </div>
                             <div style="display:flex; align-items:center; gap:10px; font-size:0.73rem; font-weight:800; color:#7f1d1d; font-variant-numeric:tabular-nums;">
                                 <span>منجز: ${axLiveCombinedCount}/${axItemKeys.length}</span>
-                                <button type="button" onclick="window.StructuredCahier.selectRemainingInAxis('${esc(activeLesson.id)}', '${esc(ax.id)}')" style="padding:3px 9px; border-radius:6px; border:1px solid #fca5a5; background:#ffffff; color:#991b1b; font-family:'Cairo',sans-serif; font-size:0.72rem; font-weight:800; cursor:pointer; white-space:nowrap;">
+                                <button type="button" onclick="window.StructuredCahier.selectRemainingInAxis('${escJsAttr(activeLesson.id)}', '${escJsAttr(ax.id)}')" class="sc-remaining-btn" style="padding:3px 9px; border-radius:6px; border:1px solid #fca5a5; background:#ffffff; color:#991b1b; font-family:'Cairo',sans-serif; font-size:0.72rem; font-weight:800; cursor:pointer; white-space:nowrap;">
                                     تحديد المتبقي غير المنجز
                                 </button>
                             </div>
@@ -3670,11 +4387,13 @@
             }).join('');
         }
 
-        // شريط التأطير البيداغوجي الرسمي والمزامنة التلقائية مع التوزيع السنوي الوزاري (التوجيهات التربوية 2007 + المذكرة 142-08)
+        // شريط التأطير البيداغوجي الرسمي والمزامنة التلقائية مع التوزيع السنوي الوزاري (التوجيهات التربوية 2007 + المذكرة 142-08 + المذكرة 155)
+        const hoursPct = officialMeta.plannedHours > 0 ? Math.min(100, Math.round((officialMeta.loggedHours / officialMeta.plannedHours) * 100)) : 0;
+        const hoursBadgeColor = officialMeta.loggedHours > officialMeta.plannedHours ? '#b45309' : (hoursPct >= 80 ? '#047857' : '#1e40af');
         const pedagogicalReferenceStripHtml = (state.part === 'lessons' && activeLesson) ? `
-            <div style="background:#ffffff; border:1px solid #cbd5e1; border-right:4px solid #1e3a8a; border-radius:9px; padding:9px 12px; margin-bottom:12px;">
-                <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; font-size:0.76rem; color:#334155; font-weight:700; font-variant-numeric:tabular-nums; margin-bottom:5px;">
-                    <span>الغلاف الزمني الرسمي للدرس: <strong style="color:#0f172a;">${officialMeta.loggedHours} س منجزة / ${officialMeta.plannedHours} س مقررة</strong></span>
+            <div class="sc-ref-strip" style="background:#ffffff; border:1px solid #cbd5e1; border-right:4px solid #1e3a8a; border-radius:9px; padding:10px 13px; margin-bottom:12px;">
+                <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; font-size:0.76rem; color:#334155; font-weight:700; font-variant-numeric:tabular-nums; margin-bottom:6px;">
+                    <span>الغلاف الزمني الرسمي للدرس: <strong style="color:${hoursBadgeColor};">${officialMeta.loggedHours} س منجزة / ${officialMeta.plannedHours} س مقررة (${hoursPct}%)</strong></span>
                     <span aria-hidden="true">·</span>
                     <span>تقدم فقرات الدرس: <strong style="color:#047857;">${lessonCompletion.done}/${lessonCompletion.total} (${lessonPct}%)</strong></span>
                     <span aria-hidden="true">·</span>
@@ -3684,25 +4403,48 @@
                     <span aria-hidden="true">·</span>
                     <span style="color:#047857; font-weight:800;">🔄 متزامن تلقائياً مع التوزيع السنوي الوزاري (${annualSyncState.completedAxesCount}/${annualSyncState.totalPlannedAxes} محور منجز)</span>
                 </div>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:6px;">
+                    <div style="height:5px; background:#e2e8f0; border-radius:99px; overflow:hidden;" title="تقدم فقرات الدرس (${lessonPct}%)"><div style="width:${lessonPct}%; height:100%; background:#059669;"></div></div>
+                    <div style="height:5px; background:#e2e8f0; border-radius:99px; overflow:hidden;" title="استهلاك الغلاف الزمني (${hoursPct}%)"><div style="width:${hoursPct}%; height:100%; background:${hoursBadgeColor};"></div></div>
+                </div>
                 <div style="font-size:0.74rem; color:#475569; line-height:1.45;">
                     <strong style="color:#0f172a;">الكفاية التربوية المستهدفة (التوجيهات التربوية 2007):</strong> ${esc(officialMeta.competency)}
                 </div>
             </div>
-        ` : '';
+        ` : (state.part === 'exams' ? `
+            <div class="sc-exam-142-banner" style="background:#fffbeb; border:1px solid #fde68a; border-right:4px solid #d97706; border-radius:9px; padding:9px 13px; margin-bottom:12px; font-size:0.76rem; color:#78350f;">
+                <div style="font-weight:900; margin-bottom:3px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:6px;">
+                    <span>📋 ضوابط المراقبة المستمرة — ${esc(officialMeta.trackName)} (المذكرة 142-08)</span>
+                    <span style="background:#ffffff; border:1px solid #fcd34d; color:#92400e; padding:1px 8px; border-radius:6px; font-size:0.72rem; font-variant-numeric:tabular-nums;">${officialMeta.examsPerSemester} فروض/دورة · مدة الفرض: ${officialMeta.examDurationHours} س · المراقبة المندمجة: ${officialMeta.continuousWeight}%</span>
+                </div>
+                <div style="font-weight:700; color:#92400e; line-height:1.45;">
+                    إلزامية التوثيق (مذكرة 142-08 ص 1 ومذكرة 155): تدوين مواضيع الفروض المحروسة والمنزلية وسلاليم التنقيط وتواريخ الإجراء والتصحيح وتقارير النتائج في دفتر النصوص.
+                </div>
+            </div>
+        ` : '');
 
-        // شريط الأقسام المتوازية
+        // شريط الأقسام المتوازية + تنبيه الفوارق الذكي
+        const parallelGapData = parallelClasses.length > 1 ? getParallelClassComparison(state.levelKey, cls) : null;
+        const activeGapInfo = parallelGapData && parallelGapData.classes.find(c => c.className === cls);
         const parallelClassesHtml = parallelClasses.length > 1 ? `
-            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; padding:8px 12px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; margin-bottom:10px;">
-                <span style="font-size:0.77rem; font-weight:800; color:#334155;">تطبيق الحصة على الأقسام:</span>
-                ${parallelClasses.map(cName => {
-                    const checked = state.parallelTargets.has(cName);
-                    return `
-                        <label style="display:inline-flex; align-items:center; gap:5px; padding:4px 10px; border-radius:6px; border:1px solid ${checked ? '#2563eb' : '#cbd5e1'}; background:${checked ? '#eff6ff' : '#ffffff'}; color:${checked ? '#1d4ed8' : '#334155'}; font-size:0.76rem; font-weight:800; cursor:pointer;">
-                            <input type="checkbox" ${checked ? 'checked' : ''} onchange="window.StructuredCahier.toggleParallelTarget('${esc(cName)}')" style="accent-color:#2563eb; margin:0; cursor:pointer;" />
-                            <span>${esc(cName)}</span>
-                        </label>
-                    `;
-                }).join('')}
+            <div class="sc-parallel-bar" style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; padding:8px 12px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; margin-bottom:10px;">
+                <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                    <span style="font-size:0.77rem; font-weight:800; color:#334155;">تطبيق الحصة على الأقسام:</span>
+                    ${parallelClasses.map(cName => {
+                        const checked = state.parallelTargets.has(cName);
+                        return `
+                            <label style="display:inline-flex; align-items:center; gap:5px; padding:4px 10px; border-radius:6px; border:1px solid ${checked ? '#2563eb' : '#cbd5e1'}; background:${checked ? '#eff6ff' : '#ffffff'}; color:${checked ? '#1d4ed8' : '#334155'}; font-size:0.76rem; font-weight:800; cursor:pointer;">
+                                <input type="checkbox" ${checked ? 'checked' : ''} onchange="window.StructuredCahier.toggleParallelTarget('${escJsAttr(cName)}')" style="accent-color:#2563eb; margin:0; cursor:pointer;" />
+                                <span>${esc(cName)}</span>
+                            </label>
+                        `;
+                    }).join('')}
+                </div>
+                ${activeGapInfo && activeGapInfo.gapCount > 0 ? `
+                    <button type="button" onclick="window.StructuredCahier.syncMissingFromLeader('${escJsAttr(cls)}', '${escJsAttr(parallelGapData.leaderClass)}')" style="padding:4px 10px; border-radius:6px; border:1px solid #d97706; background:#fffbeb; color:#92400e; font-family:'Cairo',sans-serif; font-size:0.74rem; font-weight:800; cursor:pointer; white-space:nowrap;">
+                        ⚡ استدراك ${activeGapInfo.gapCount} عنصراً متأخراً عن «${esc(parallelGapData.leaderClass)}»
+                    </button>
+                ` : ''}
             </div>
         ` : '';
 
@@ -3710,7 +4452,7 @@
         const cahierSummaryForAdmin = getCompletedCahierReportForClass(cls, { includeGuidanceNotes: state.includeGuidanceNotesInAdminReport });
 
         host.innerHTML = `
-            <div style="background:#f8fafc; border:1.5px solid #cbd5e1; border-radius:12px; padding:14px; margin-bottom:14px;">
+            <div class="sc-panel" style="background:#f8fafc; border:1.5px solid #cbd5e1; border-radius:12px; padding:14px; margin-bottom:14px;">
                 <!-- Header row: Part selector + Add New Lesson Dropdown Button + Language toggle -->
                 <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; padding-bottom:10px; margin-bottom:12px; border-bottom:1px solid #e2e8f0;">
                     <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
@@ -3732,12 +4474,13 @@
 
                 ${(state.showNewLessonDropdown && state.newLessonDropdownAnchor === 'selector') ? buildOfficialNewLessonDropdownHtml('selector') : ''}
 
-                <!-- 3-Part Official Cahier Tabs -->
+                <!-- 4-Part Official Cahier Tabs -->
                 <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:12px;">
                     ${[
                         { id: 'lessons', label: 'الجزء 2: الدروس والمحاور' },
                         { id: 'startup', label: 'الجزء 1: انطلاق السنة والتشخيصي' },
-                        { id: 'exams', label: 'الجزء 3: المراقبة المستمرة (مذكرة 142-08)' }
+                        { id: 'exams', label: 'الجزء 3: المراقبة المستمرة (مذكرة 142-08)' },
+                        { id: 'annex', label: 'الجزء 4: الملحق والدعم والأنشطة' }
                     ].map(tab => `
                         <button type="button" onclick="window.StructuredCahier.setPart('${tab.id}')" style="padding:6px 12px; border-radius:7px; border:1px solid ${state.part === tab.id ? '#1d4ed8' : '#cbd5e1'}; background:${state.part === tab.id ? '#eff6ff' : '#ffffff'}; color:${state.part === tab.id ? '#1d4ed8' : '#475569'}; font-family:'Cairo',sans-serif; font-size:0.77rem; font-weight:800; cursor:pointer; white-space:nowrap;">
                             ${tab.label}
@@ -3796,7 +4539,7 @@
                             اقتراح الفقرة الموالية تلقائياً
                         </button>
                         ${activeLesson ? `
-                            <button type="button" onclick="window.StructuredCahier.resetLessonCustomOrder('${esc(activeLesson.id)}')" style="padding:5px 10px; border-radius:6px; border:1px solid #cbd5e1; background:#ffffff; color:#475569; font-family:'Cairo',sans-serif; font-size:0.73rem; font-weight:700; cursor:pointer; white-space:nowrap;">
+                            <button type="button" onclick="window.StructuredCahier.resetLessonCustomOrder('${escJsAttr(activeLesson.id)}')" style="padding:5px 10px; border-radius:6px; border:1px solid #cbd5e1; background:#ffffff; color:#475569; font-family:'Cairo',sans-serif; font-size:0.73rem; font-weight:700; cursor:pointer; white-space:nowrap;">
                                 استعادة ترتيب المحاور ↺
                             </button>
                         ` : ''}
@@ -3965,7 +4708,7 @@
                             const allDone = axKeys.length > 0 && doneCnt === axKeys.length;
                             return `
                                 <td style="padding:6px; text-align:center; border-left:1px dashed #cbd5e1; font-variant-numeric:tabular-nums;">
-                                    <button type="button" onclick="window.StructuredCahier.toggleMatrixAxisForClass('${esc(cName)}', '${esc(lesson.id)}', '${esc(ax.id)}', ${!allDone})" title="تحديد / إلغاء كافة عناصر هذا المحور للقسم ${esc(cName)}" style="padding:3px 7px; border-radius:5px; border:1px solid ${allDone ? '#059669' : '#cbd5e1'}; background:${allDone ? '#d1fae5' : '#ffffff'}; color:${allDone ? '#065f46' : '#64748b'}; font-family:'Cairo',sans-serif; font-size:0.7rem; font-weight:800; cursor:pointer; white-space:nowrap;">
+                                    <button type="button" onclick="window.StructuredCahier.toggleMatrixAxisForClass('${escJsAttr(cName)}', '${escJsAttr(lesson.id)}', '${escJsAttr(ax.id)}', ${!allDone})" title="تحديد / إلغاء كافة عناصر هذا المحور للقسم ${esc(cName)}" style="padding:3px 7px; border-radius:5px; border:1px solid ${allDone ? '#059669' : '#cbd5e1'}; background:${allDone ? '#d1fae5' : '#ffffff'}; color:${allDone ? '#065f46' : '#64748b'}; font-family:'Cairo',sans-serif; font-size:0.7rem; font-weight:800; cursor:pointer; white-space:nowrap;">
                                         ${allDone ? '✓ الكل' : `${doneCnt}/${axKeys.length}`}
                                     </button>
                                 </td>
@@ -3984,7 +4727,7 @@
 
                     // صف الفقرة المرقمة (أخضر مسطر مطابق للملف المرفق)
                     rowsHtml.push(`
-                        <tr style="background:#f0fdf4; border-bottom:1px solid #bbf7d0;">
+                        <tr class="sc-matrix-para-row" style="background:#f0fdf4; border-bottom:1px solid #bbf7d0;">
                             <td style="padding:6px 8px; text-align:center; font-size:0.72rem; color:#047857; font-weight:700; border-left:1px dashed #cbd5e1;"></td>
                             <td style="padding:7px 14px; font-size:0.85rem; font-weight:800; color:#047857; text-decoration:underline; text-underline-offset:4px; border-left:1px dashed #cbd5e1;" dir="${isFr ? 'ltr' : 'rtl'}">
                                 ${esc(p.title)}
@@ -3995,7 +4738,7 @@
                                 const allDone = pKeys.length > 0 && doneCnt === pKeys.length;
                                 return `
                                     <td style="padding:5px; text-align:center; border-left:1px dashed #cbd5e1;">
-                                        <button type="button" onclick="window.StructuredCahier.toggleMatrixParagraphForClass('${esc(cName)}', '${esc(lesson.id)}', '${esc(ax.id)}', '${esc(p.id)}', ${!allDone})" title="تأشير / إلغاء الفقرة كاملة للقسم ${esc(cName)}" style="padding:2px 7px; border-radius:5px; border:1px solid ${allDone ? '#047857' : '#a7f3d0'}; background:${allDone ? '#059669' : '#ffffff'}; color:${allDone ? '#ffffff' : '#047857'}; font-family:'Cairo',sans-serif; font-size:0.7rem; font-weight:800; cursor:pointer; white-space:nowrap;">
+                                        <button type="button" onclick="window.StructuredCahier.toggleMatrixParagraphForClass('${escJsAttr(cName)}', '${escJsAttr(lesson.id)}', '${escJsAttr(ax.id)}', '${escJsAttr(p.id)}', ${!allDone})" title="تأشير / إلغاء الفقرة كاملة للقسم ${esc(cName)}" style="padding:2px 7px; border-radius:5px; border:1px solid ${allDone ? '#047857' : '#a7f3d0'}; background:${allDone ? '#059669' : '#ffffff'}; color:${allDone ? '#ffffff' : '#047857'}; font-family:'Cairo',sans-serif; font-size:0.7rem; font-weight:800; cursor:pointer; white-space:nowrap;">
                                             ${allDone ? '✓ منجز' : '✓ الفقرة'}
                                         </button>
                                     </td>
@@ -4018,7 +4761,7 @@
                         }
 
                         rowsHtml.push(`
-                            <tr style="border-bottom:1px solid ${state.matrixNotebookStyle ? '#bae6fd' : '#e2e8f0'}; background:${state.matrixNotebookStyle ? 'rgba(255,255,255,0.82)' : '#ffffff'};">
+                            <tr class="sc-matrix-item-row" style="border-bottom:1px solid ${state.matrixNotebookStyle ? '#bae6fd' : '#e2e8f0'}; background:${state.matrixNotebookStyle ? 'rgba(255,255,255,0.82)' : '#ffffff'};">
                                 <td style="padding:6px 6px; text-align:center; font-size:0.75rem; font-weight:800; color:#1e40af; border-left:1px dashed #94a3b8; font-variant-numeric:tabular-nums;">
                                     ${weekVal ? `أ ${esc(weekVal)}` : '—'}
                                 </td>
@@ -4030,16 +4773,16 @@
                                     return `
                                         <td style="padding:5px 6px; text-align:center; border-left:1px dashed #94a3b8; vertical-align:middle;">
                                             <div style="display:inline-flex; align-items:center; justify-content:center; gap:5px;">
-                                                <input type="checkbox" ${rec ? 'checked' : ''} onchange="window.StructuredCahier.toggleMatrixCell('${esc(cName)}', '${esc(lesson.id)}', '${esc(ax.id)}', '${esc(p.id)}', ${iIdx}, this.checked)" aria-label="${esc(itemLabel)} - ${esc(cName)}" style="width:17px; height:17px; accent-color:#059669; cursor:pointer; margin:0;" />
+                                                <input type="checkbox" ${rec ? 'checked' : ''} onchange="window.StructuredCahier.toggleMatrixCell('${escJsAttr(cName)}', '${escJsAttr(lesson.id)}', '${escJsAttr(ax.id)}', '${escJsAttr(p.id)}', ${iIdx}, this.checked)" aria-label="${esc(itemLabel)} - ${esc(cName)}" style="width:17px; height:17px; accent-color:#059669; cursor:pointer; margin:0;" />
                                                 ${rec ? `
-                                                    <input type="date" value="${esc(rec.date || '')}" onchange="window.StructuredCahier.updateMatrixCellDate('${esc(cName)}', '${esc(lesson.id)}', '${esc(itemKey)}', this.value)" title="تعديل تاريخ الإنجاز" style="width:106px; padding:2px 4px; border:1px solid #a7f3d0; border-radius:5px; background:#ecfdf5; color:#065f46; font-size:0.71rem; font-weight:800; font-variant-numeric:tabular-nums;" />
+                                                    <input type="date" value="${esc(rec.date || '')}" onchange="window.StructuredCahier.updateMatrixCellDate('${escJsAttr(cName)}', '${escJsAttr(lesson.id)}', '${escJsAttr(itemKey)}', this.value)" title="تعديل تاريخ الإنجاز" style="width:106px; padding:2px 4px; border:1px solid #a7f3d0; border-radius:5px; background:#ecfdf5; color:#065f46; font-size:0.71rem; font-weight:800; font-variant-numeric:tabular-nums;" />
                                                 ` : `<span style="font-size:0.7rem; color:#cbd5e1;">—</span>`}
                                             </div>
                                         </td>
                                     `;
                                 }).join('')}
                                 <td style="padding:4px 6px;">
-                                    <select onchange="window.StructuredCahier.updateMatrixNote('${esc(itemKey)}', this.value)" style="width:100%; min-width:105px; padding:4px 6px; border-radius:6px; border:1px solid #e2e8f0; background:#f8fafc; font-family:'Cairo',sans-serif; font-size:0.73rem; font-weight:700; color:#334155;">
+                                    <select onchange="window.StructuredCahier.updateMatrixNote('${escJsAttr(itemKey)}', this.value)" style="width:100%; min-width:105px; padding:4px 6px; border-radius:6px; border:1px solid #e2e8f0; background:#f8fafc; font-family:'Cairo',sans-serif; font-size:0.73rem; font-weight:700; color:#334155;">
                                         <option value="" ${!savedNote ? 'selected' : ''}>—</option>
                                         <option value="تم الإنجاز" ${savedNote === 'تم الإنجاز' ? 'selected' : ''}>تم الإنجاز</option>
                                         <option value="قيد الاستكمال" ${savedNote === 'قيد الاستكمال' ? 'selected' : ''}>قيد الاستكمال</option>
@@ -4060,7 +4803,7 @@
             : 'background-color:#ffffff;';
 
         host.innerHTML = `
-            <div class="card" style="border:1.5px solid #cbd5e1; border-radius:14px; padding:16px; background:#ffffff;">
+            <div class="card sc-matrix-card" style="border:1.5px solid #cbd5e1; border-radius:14px; padding:16px; background:#ffffff;">
                 <!-- Matrix Toolbar -->
                 <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; padding-bottom:12px; margin-bottom:12px; border-bottom:1px solid #e2e8f0;">
                     <div>
@@ -4095,6 +4838,7 @@
                         <option value="lessons" ${state.part === 'lessons' ? 'selected' : ''}>الجزء 2: الدروس</option>
                         <option value="startup" ${state.part === 'startup' ? 'selected' : ''}>الجزء 1: انطلاق السنة</option>
                         <option value="exams" ${state.part === 'exams' ? 'selected' : ''}>الجزء 3: المراقبة المستمرة</option>
+                        <option value="annex" ${state.part === 'annex' ? 'selected' : ''}>الجزء 4: الملحق والدعم</option>
                     </select>
                     <select onchange="window.StructuredCahier.setLevel(this.value)" style="padding:7px 10px; border-radius:8px; border:1px solid #cbd5e1; background:#ffffff; font-family:'Cairo',sans-serif; font-size:0.8rem; font-weight:700;">
                         ${trackKeys.map(k => `<option value="${esc(k)}" ${k === state.levelKey ? 'selected' : ''}>${esc((cur[k] && (cur[k].shortName || cur[k].name)) || k)}</option>`).join('')}
@@ -4121,8 +4865,8 @@
                 </div>
 
                 <!-- Authentic Structured Cahier Grid -->
-                <div style="overflow-x:auto; border:1.5px solid #94a3b8; border-radius:10px; ${notebookBgStyle}">
-                    <table style="width:100%; border-collapse:collapse; min-width:760px;">
+                <div class="sc-matrix-scroll-wrap" style="overflow:auto; max-height:68vh; border:1.5px solid #94a3b8; border-radius:10px; ${notebookBgStyle}">
+                    <table class="sc-matrix-table" style="width:100%; border-collapse:collapse; min-width:760px;">
                         <thead>
                             <tr style="background:#e0f2fe; border-bottom:2px solid #64748b;">
                                 <th rowspan="2" style="width:72px; padding:10px 6px; font-size:0.78rem; font-weight:900; color:#0f172a; text-align:center; border-left:1.5px solid #64748b;">أسبوع الإنجاز</th>
@@ -4148,7 +4892,7 @@
                 </div>
 
                 <!-- Official Visas Footer (مطابق لأسفل صفحات الملف المرفق) -->
-                <div style="display:grid; grid-template-columns:1fr 1fr; margin-top:12px; border:1.5px solid #94a3b8; border-radius:8px; overflow:hidden; background:#fff7ed;">
+                <div class="sc-matrix-visas" style="display:grid; grid-template-columns:1fr 1fr; margin-top:12px; border:1.5px solid #94a3b8; border-radius:8px; overflow:hidden; background:#fff7ed;">
                     <div style="padding:12px 16px; border-left:1.5px solid #94a3b8; min-height:68px;">
                         <div style="font-size:0.82rem; font-weight:900; color:#0f172a; text-align:center; text-decoration:underline; text-underline-offset:4px;">
                             ملاحظات السيد مفتش المادة
@@ -4235,18 +4979,36 @@
         const academyName = tp.academy || st.academy || 'الأكاديمية الجهوية للتربية والتكوين';
         const directorateName = tp.directorate || st.directorate || 'المديرية الإقليمية';
         const schoolName = tp.school || st.schoolName || 'الثانوية التأهيلية';
-        const schoolYear = tp.academicYear || st.schoolYear || '2025 / 2026';
+        const schoolYear = tp.academicYear || st.schoolYear || getCurrentMoroccanSchoolYear();
+        const isLandscape = parallelClasses.length >= 4;
+        const pageSizeCss = isLandscape ? 'A4 landscape' : 'A4 portrait';
 
         let bodyTablesHtml = '';
         if (fullBinderMode) {
             const partsOrder = [
                 { id: 'startup', title: 'الجزء الأول: انطلاق السنة الدراسية والتقويم التشخيصي والدعم الوقائي' },
                 { id: 'lessons', title: 'الجزء الثاني: إنجاز الدروس المقررة والمحاور والفقرات (التوجيهات التربوية 2007)' },
-                { id: 'exams', title: 'الجزء الثالث: المراقبة المستمرة — الفروض المنزلية والمحروسة وحصص التصحيح (المذكرة 142-08)' }
+                { id: 'exams', title: 'الجزء الثالث: المراقبة المستمرة — الفروض المنزلية والمحروسة وحصص التصحيح (المذكرة 142-08)' },
+                { id: 'annex', title: 'الجزء الرابع: الملحق التربوي، الدعم التربوي والأنشطة المندمجة (المذكرة 155)' }
             ];
             bodyTablesHtml = partsOrder.map((pt, idx) => {
                 const ptLessons = getStructuredLessonsForTrack(state.levelKey, state.lang, pt.id);
-                const rowsStr = buildPrintableRowsForLessonsList(ptLessons, parallelClasses, isFr);
+                let rowsStr = '';
+                if (pt.id === 'lessons') {
+                    const s1L = ptLessons.filter(l => l.semester === 's1');
+                    const s2L = ptLessons.filter(l => l.semester === 's2');
+                    if (s1L.length > 0) {
+                        rowsStr += `<tr class="sem-subdivider-row"><td colspan="${parallelClasses.length + 3}" class="sem-subdivider-cell">الأسدس الأول (الدورة الأولى)</td></tr>`;
+                        rowsStr += buildPrintableRowsForLessonsList(s1L, parallelClasses, isFr);
+                    }
+                    if (s2L.length > 0) {
+                        rowsStr += `<tr class="sem-subdivider-row"><td colspan="${parallelClasses.length + 3}" class="sem-subdivider-cell">الأسدس الثاني (الدورة الثانية)</td></tr>`;
+                        rowsStr += buildPrintableRowsForLessonsList(s2L, parallelClasses, isFr);
+                    }
+                    if (!rowsStr) rowsStr = buildPrintableRowsForLessonsList(ptLessons, parallelClasses, isFr);
+                } else {
+                    rowsStr = buildPrintableRowsForLessonsList(ptLessons, parallelClasses, isFr);
+                }
                 return `
                     <div class="part-section" style="${idx > 0 ? 'page-break-before: always;' : ''}">
                         <div class="part-divider">${esc(pt.title)}</div>
@@ -4299,6 +5061,45 @@
             `;
         }
 
+        const recordedVisasList = [];
+        const visaSeenIds = new Set();
+        [cls, ...parallelClasses].filter(Boolean).forEach(cName => {
+            getVisas(cName).forEach(v => {
+                if (v && !visaSeenIds.has(v.id)) {
+                    visaSeenIds.add(v.id);
+                    recordedVisasList.push({ ...v, className: cName });
+                }
+            });
+        });
+        const visaRoleMap = { inspector: 'السيد المفتش التربوي', director: 'السيد مدير المؤسسة', censor: 'السيد الناظر / الحارس العام' };
+        const printedVisasTableHtml = recordedVisasList.length > 0 ? `
+            <div style="margin-top:10px; page-break-inside:avoid;">
+                <div style="font-size:11.5px; font-weight:900; color:#92400e; margin-bottom:4px;">سجل التأشيرات والملاحظات التربوية المسجلة (المذكرة 155)</div>
+                <table class="visas-log-table">
+                    <thead>
+                        <tr>
+                            <th>القسم</th>
+                            <th>الصفة</th>
+                            <th>المؤشّر</th>
+                            <th>التاريخ</th>
+                            <th>الملاحظات والتوجيهات</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${recordedVisasList.map(v => `
+                            <tr>
+                                <td style="text-align:center; font-weight:800;">${esc(v.className)}</td>
+                                <td style="text-align:center; font-weight:800;">${esc(visaRoleMap[v.role] || visaRoleMap.inspector)}</td>
+                                <td style="text-align:center;">${esc(v.officerName || '-')}</td>
+                                <td style="text-align:center;">${esc(v.date || '')}</td>
+                                <td style="padding:4px 8px;">${esc(v.notes || '')}</td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+            </div>
+        ` : '';
+
         const html = `<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -4306,44 +5107,60 @@
 <title>دفتر النصوص — ${esc(trackTitle)}</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-  @page { size: A4 portrait; margin: 10mm; }
+  @page { size: ${pageSizeCss}; margin: 9mm; }
   * { box-sizing: border-box; }
   body { font-family: 'Cairo', sans-serif; margin: 0; color: #0f172a; background: #fff; }
+  .official-top-bar { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #1e3a8a; padding-bottom: 6px; margin-bottom: 8px; font-size: 10px; font-weight: 800; color: #1e293b; line-height: 1.5; }
   .header-banner { border: 2px solid #0284c7; border-radius: 10px; padding: 8px 14px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; background: #f0f9ff; }
-  .header-banner h1 { margin: 0; font-size: 15.5px; color: #0f172a; }
+  .header-banner h1 { margin: 0; font-size: 15px; color: #0f172a; }
   .header-meta { font-size: 10.5px; font-weight: 700; color: #334155; line-height: 1.5; }
   .part-divider { background: #1e3a8a; color: #ffffff; font-size: 13px; font-weight: 900; padding: 6px 12px; border-radius: 6px; margin: 8px 0; text-align: center; }
+  .sem-subdivider-cell { background: #dbeafe; color: #1e3a8a; font-size: 12px; font-weight: 900; padding: 5px; text-align: center; }
   table { width: 100%; border-collapse: collapse; ${state.matrixNotebookStyle ? 'background-image: linear-gradient(to right, rgba(56,189,248,0.16) 1px, transparent 1px), linear-gradient(to bottom, rgba(56,189,248,0.16) 1px, transparent 1px); background-size: 18px 18px;' : ''} }
+  thead { display: table-header-group; }
+  tr { page-break-inside: avoid; }
   th, td { border: 1px solid #64748b; }
   thead th { background: #e0f2fe; font-size: 11px; font-weight: 900; padding: 6px; text-align: center; }
-  .lesson-title-cell { text-align: center; font-size: 14.5px; font-weight: 900; color: #b91c1c; background: #fef2f2; padding: 7px; }
+  .lesson-title-cell { text-align: center; font-size: 14px; font-weight: 900; color: #b91c1c; background: #fef2f2; padding: 7px; }
   .axis-title-cell { font-size: 12px; font-weight: 900; color: #991b1b; padding: 5px 8px; background: rgba(255,247,237,0.85); }
   .para-title-cell { font-size: 11px; font-weight: 800; color: #047857; text-decoration: underline; padding: 4px 12px; background: rgba(240,253,244,0.85); }
   .item-title-cell { font-size: 10.5px; font-weight: 700; color: #0f172a; padding: 3px 18px; }
   .week-cell { width: 42px; text-align: center; font-size: 10.5px; font-weight: 800; color: #1e40af; font-variant-numeric: tabular-nums; }
-  .date-cell { width: 68px; text-align: center; font-size: 10.5px; font-weight: 800; color: #065f46; border-left: 1px dashed #64748b; font-variant-numeric: tabular-nums; }
+  .date-cell { width: 64px; text-align: center; font-size: 10.5px; font-weight: 800; color: #065f46; border-left: 1px dashed #64748b; font-variant-numeric: tabular-nums; }
   .note-cell { width: 88px; font-size: 10px; font-weight: 700; color: #334155; padding: 3px 5px; }
+  .visas-log-table th { background: #fef3c7; font-size: 10.5px; padding: 4px 6px; }
+  .visas-log-table td { background: #ffffff; font-size: 10.5px; padding: 4px 6px; }
   .visas { display: grid; grid-template-columns: 1fr 1fr; border: 1.5px solid #475569; margin-top: 10px; background: #fff7ed; page-break-inside: avoid; }
   .visas > div { padding: 8px 12px; min-height: 72px; text-align: center; font-size: 11.5px; font-weight: 900; text-decoration: underline; }
   .visas > div:first-child { border-left: 1.5px solid #475569; }
-  .footer { margin-top: 6px; display: flex; justify-content: space-between; font-size: 10px; font-weight: 800; color: #64748b; border-top: 2px solid #be185d; padding-top: 4px; }
+  .footer { margin-top: 6px; display: flex; justify-content: space-between; font-size: 9.5px; font-weight: 800; color: #64748b; border-top: 2px solid #1e3a8a; padding-top: 4px; }
 </style>
 </head>
 <body>
+  <div class="official-top-bar">
+    <div>
+      <div>المملكة المغربية · وزارة التربية الوطنية والتعليم الأولي والرياضة</div>
+      <div>${esc(academyName)} · ${esc(directorateName)}</div>
+    </div>
+    <div style="text-align:left;">
+      <div>المؤسسة: ${esc(schoolName)}</div>
+      <div>السنة الدراسية: ${esc(schoolYear)}</div>
+    </div>
+  </div>
   <div class="header-banner">
     <div>
       <h1>${esc(trackTitle)} — دفتر النصوص الرسمي (Cahier de Textes)</h1>
-      <div class="header-meta">${esc(academyName)} · ${esc(directorateName)} · ${esc(schoolName)}</div>
-      <div class="header-meta">الأستاذ(ة): ${esc(teacherName + teacherPpr)} · الأقسام: ${esc(parallelClasses.join(' ، '))} · الموسم الدراسي: ${esc(schoolYear)}</div>
+      <div class="header-meta">الأستاذ(ة): ${esc(teacherName + teacherPpr)} · الأقسام: ${esc(parallelClasses.join(' ، '))}</div>
     </div>
     <div class="header-meta" style="text-align:left;">
-      <div>${fullBinderMode ? 'الدفتر الكامل (الأجزاء الأربعة)' : (state.semester === 's2' ? 'الأسدس الثاني' : (state.semester === 's1' ? 'الأسدس الأول' : 'السنة الكاملة'))}</div>
-      <div>المعامل: ${esc(trackObj.coefficient || 5)} · الحصص: ${esc(trackObj.weeklyHours || 5)} س/أسبوع</div>
+      <div>${fullBinderMode ? 'الدفتر الكامل (الأجزاء الأربعة الرسمية)' : (state.semester === 's2' ? 'الأسدس الثاني' : (state.semester === 's1' ? 'الأسدس الأول' : 'السنة الكاملة'))}</div>
+      <div>المعامل: ${esc(trackObj.coefficient ?? 5)} · الحصص: ${esc(trackObj.weeklyHours ?? 5)} س/أسبوع</div>
     </div>
   </div>
   ${bodyTablesHtml}
+  ${printedVisasTableHtml}
   <div class="footer">
-    <span>دفتر النصوص المطابق للتوجيهات التربوية 2007 والمذكرة الوزارية 142-08 — مادة الرياضيات</span>
+    <span>المذكرة الوزارية رقم 155 (17 نونبر 2011) · المذكرة الوزارية رقم 142-08 (16 نونبر 2007) · التوجيهات التربوية (نونبر 2007)</span>
     <span>Cahier de Textes — Mathématiques</span>
   </div>
 </body>
@@ -4415,7 +5232,7 @@
                 const statusBg = ls.pct >= 100 ? '#ecfdf5' : (ls.pct > 0 ? '#f0f9ff' : '#ffffff');
                 const isCurrentWeekInLesson = td.currentSchoolWeek >= ls.proposedStartWeek && td.currentSchoolWeek <= ls.proposedEndWeek;
                 return `
-                    <div onclick="window.StructuredCahier.jumpToTimelineLesson('${esc(ls.lessonId)}', '${esc(ls.semester)}')" title="انقر للانتقال إلى هذا الدرس في دفتر النصوص" style="flex:${spanWeeks} 1 115px; min-width:115px; background:${statusBg}; border:1.5px solid ${isCurrentWeekInLesson ? '#1d4ed8' : statusBorder}; border-radius:8px; padding:7px 9px; cursor:pointer; position:relative;">
+                    <div onclick="window.StructuredCahier.jumpToTimelineLesson('${escJsAttr(ls.lessonId)}', '${escJsAttr(ls.semester)}')" title="انقر للانتقال إلى هذا الدرس في دفتر النصوص" class="sc-timeline-strip-item" style="flex:${spanWeeks} 1 115px; min-width:115px; background:${statusBg}; border:1.5px solid ${isCurrentWeekInLesson ? '#1d4ed8' : statusBorder}; border-radius:8px; padding:7px 9px; cursor:pointer; position:relative;">
                         <div style="display:flex; align-items:center; justify-content:space-between; gap:4px; font-size:0.69rem; font-weight:800; color:#475569; font-variant-numeric:tabular-nums; margin-bottom:3px;">
                             <span>أ${ls.proposedStartWeek}–أ${ls.proposedEndWeek} (${ls.plannedHours}س)</span>
                             ${isCurrentWeekInLesson ? `<span style="color:#1d4ed8; font-weight:900;">● الأسبوع الحالي</span>` : `<span style="color:${ls.pct >= 100 ? '#047857' : '#334155'};">${ls.pct}%</span>`}
@@ -4457,10 +5274,10 @@
                     const pBorder = pDone ? '#bbf7d0' : (pPartial ? '#bae6fd' : '#e2e8f0');
 
                     return `
-                        <div style="background:${pBg}; border:1px solid ${pBorder}; border-radius:7px; padding:7px 10px;">
+                        <div class="sc-tl-para-box" style="background:${pBg}; border:1px solid ${pBorder}; border-radius:7px; padding:7px 10px;">
                             <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
                                 <label style="display:inline-flex; align-items:center; gap:7px; font-size:0.78rem; font-weight:800; color:${pColor}; cursor:pointer;">
-                                    <input type="checkbox" ${pDone ? 'checked' : ''} onchange="window.StructuredCahier.toggleMatrixParagraphForClass('${esc(cls)}', '${esc(ls.lessonId)}', '${esc(ax.axisId)}', '${esc(p.paraId)}', this.checked)" style="width:15px; height:15px; accent-color:#059669; margin:0; cursor:pointer;" />
+                                    <input type="checkbox" ${pDone ? 'checked' : ''} onchange="window.StructuredCahier.toggleMatrixParagraphForClass('${escJsAttr(cls)}', '${escJsAttr(ls.lessonId)}', '${escJsAttr(ax.axisId)}', '${escJsAttr(p.paraId)}', this.checked)" style="width:15px; height:15px; accent-color:#059669; margin:0; cursor:pointer;" />
                                     <span dir="${isFr ? 'ltr' : 'rtl'}">${esc(p.title)}</span>
                                 </label>
                                 <div style="display:flex; align-items:center; gap:8px; font-size:0.71rem; font-weight:800; color:#475569; font-variant-numeric:tabular-nums;">
@@ -4483,7 +5300,7 @@
                 }).join('');
 
                 return `
-                    <div style="background:#f8fafc; border:1px solid #e2e8f0; border-right:3.5px solid ${axStatusColor}; border-radius:8px; padding:9px 12px; margin-bottom:8px;">
+                    <div class="sc-tl-axis-box" style="background:#f8fafc; border:1px solid #e2e8f0; border-right:3.5px solid ${axStatusColor}; border-radius:8px; padding:9px 12px; margin-bottom:8px;">
                         <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:7px;">
                             <div style="display:inline-flex; align-items:center; gap:7px; font-size:0.83rem; font-weight:900; color:#991b1b;">
                                 <span style="color:${axStatusColor};">${axStatusIcon}</span>
@@ -4511,7 +5328,7 @@
                     </div>
 
                     <!-- Lesson Timeline Card -->
-                    <div style="flex:1; min-width:0; background:#ffffff; border:1.5px solid ${ls.pct >= 100 ? '#86efac' : (ls.pct > 0 ? '#7dd3fc' : '#e2e8f0')}; border-radius:12px; padding:14px;">
+                    <div class="sc-tl-lesson-card" style="flex:1; min-width:0; background:#ffffff; border:1.5px solid ${ls.pct >= 100 ? '#86efac' : (ls.pct > 0 ? '#7dd3fc' : '#e2e8f0')}; border-radius:12px; padding:14px;">
                         <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:10px; padding-bottom:10px; border-bottom:1px solid #f1f5f9;">
                             <div>
                                 <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
@@ -4533,13 +5350,13 @@
                                     <span>📝 <strong>مذكرة 142-08:</strong> ${esc(ls.examTarget)}</span>
                                 </div>
                             </div>
-                            <button type="button" onclick="window.StructuredCahier.jumpToTimelineLesson('${esc(ls.lessonId)}', '${esc(ls.semester)}')" style="padding:6px 12px; border-radius:7px; border:1px solid #1e3a8a; background:#eff6ff; color:#1e3a8a; font-family:'Cairo',sans-serif; font-size:0.75rem; font-weight:800; cursor:pointer; white-space:nowrap;">
+                            <button type="button" class="sc-tl-open-btn" onclick="window.StructuredCahier.jumpToTimelineLesson('${escJsAttr(ls.lessonId)}', '${escJsAttr(ls.semester)}')" style="padding:6px 12px; border-radius:7px; border:1px solid #1e3a8a; background:#eff6ff; color:#1e3a8a; font-family:'Cairo',sans-serif; font-size:0.75rem; font-weight:800; cursor:pointer; white-space:nowrap;">
                                 فتح الدرس للتدوين ←
                             </button>
                         </div>
 
                         <!-- Dual Progress Comparison Bar (Proposed vs Actual) -->
-                        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:10px; margin-bottom:12px; background:#f8fafc; padding:8px 12px; border-radius:8px; border:1px solid #e2e8f0; font-variant-numeric:tabular-nums;">
+                        <div class="sc-tl-dual-bar" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:10px; margin-bottom:12px; background:#f8fafc; padding:8px 12px; border-radius:8px; border:1px solid #e2e8f0; font-variant-numeric:tabular-nums;">
                             <div>
                                 <div style="display:flex; justify-content:space-between; font-size:0.73rem; font-weight:800; color:#475569; margin-bottom:3px;">
                                     <span>التقدم المفترض وفق التوزيع السنوي (أ${td.currentSchoolWeek}):</span>
@@ -4570,7 +5387,7 @@
         }).join('');
 
         host.innerHTML = `
-            <div style="background:#ffffff; border:1.5px solid #cbd5e1; border-radius:14px; padding:16px;">
+            <div class="sc-timeline-card" style="background:#ffffff; border:1.5px solid #cbd5e1; border-radius:14px; padding:16px;">
                 <!-- Timeline Executive Header -->
                 <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; padding-bottom:12px; margin-bottom:12px; border-bottom:1px solid #e2e8f0;">
                     <div>
@@ -4582,7 +5399,7 @@
                         </p>
                     </div>
                     <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-                        <label style="display:inline-flex; align-items:center; gap:6px; font-size:0.76rem; font-weight:800; color:#1e3a8a; background:#eff6ff; padding:6px 10px; border-radius:7px; border:1px solid #bfdbfe; cursor:pointer;">
+                        <label class="sc-tl-guidance-toggle" style="display:inline-flex; align-items:center; gap:6px; font-size:0.76rem; font-weight:800; color:#1e3a8a; background:#eff6ff; padding:6px 10px; border-radius:7px; border:1px solid #bfdbfe; cursor:pointer;">
                             <input type="checkbox" ${state.includeGuidanceNotesInAdminReport ? 'checked' : ''} onchange="window.StructuredCahier.toggleIncludeGuidanceNotesInAdminReport(this.checked)" style="width:15px; height:15px; accent-color:#1e3a8a; margin:0; cursor:pointer;" />
                             <span>تضمين الملاحظات التوجيهية لكل فقرة</span>
                         </label>
@@ -4593,52 +5410,52 @@
                 </div>
 
                 <!-- Executive Pacing Comparison KPIs -->
-                <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(175px, 1fr)); gap:10px; margin-bottom:14px; font-variant-numeric:tabular-nums;">
-                    <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:10px 12px;">
+                <div class="sc-tl-kpi-grid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(175px, 1fr)); gap:10px; margin-bottom:14px; font-variant-numeric:tabular-nums;">
+                    <div class="sc-tl-kpi-box" style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:10px 12px;">
                         <div style="font-size:0.74rem; color:#64748b; font-weight:800;">الأسبوع الدراسي والتقدم المقترح</div>
                         <div style="font-size:1.05rem; font-weight:900; color:#0f172a; margin-top:2px;">الأسبوع أ${td.currentSchoolWeek} / 34 (${td.expectedAnnualPct}%)</div>
                     </div>
-                    <div style="background:#f0fdf4; border:1px solid #bbf7d0; border-radius:10px; padding:10px 12px;">
+                    <div class="sc-tl-kpi-box" style="background:#f0fdf4; border:1px solid #bbf7d0; border-radius:10px; padding:10px 12px;">
                         <div style="font-size:0.74rem; color:#15803d; font-weight:800;">نسبة الإنجاز الفعلي للمقرر</div>
                         <div style="font-size:1.05rem; font-weight:900; color:#047857; margin-top:2px;">${td.actualAnnualPct}% (${td.doneItemsAll}/${td.totalItemsAll} عنصر)</div>
                     </div>
-                    <div style="background:#eff6ff; border:1px solid #bfdbfe; border-radius:10px; padding:10px 12px;">
+                    <div class="sc-tl-kpi-box" style="background:#eff6ff; border:1px solid #bfdbfe; border-radius:10px; padding:10px 12px;">
                         <div style="font-size:0.74rem; color:#1d4ed8; font-weight:800;">المحاور والفقرات المنجزة</div>
                         <div style="font-size:1.05rem; font-weight:900; color:#1e3a8a; margin-top:2px;">${td.completedAxesCount}/${td.totalPlannedAxes} محور · ${td.completedParagraphsCount}/${td.totalPlannedParagraphs} فقرة</div>
                     </div>
-                    <div style="background:${td.globalPacingBg}; border:1px solid #cbd5e1; border-radius:10px; padding:10px 12px;">
+                    <div class="sc-tl-kpi-box" style="background:${td.globalPacingBg}; border:1px solid #cbd5e1; border-radius:10px; padding:10px 12px;">
                         <div style="font-size:0.74rem; color:#475569; font-weight:800;">إيقاع الإنجاز مقابل التوزيع السنوي</div>
                         <div style="font-size:0.95rem; font-weight:900; color:${td.globalPacingColor}; margin-top:3px;">${esc(td.globalPacingLabel)}</div>
                     </div>
                 </div>
 
                 <!-- Timeline Filter Toolbar -->
-                <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; padding:10px 12px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; margin-bottom:14px;">
+                <div class="sc-tl-toolbar" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; padding:10px 12px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; margin-bottom:14px;">
                     <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
                         <label style="font-size:0.76rem; font-weight:800; color:#334155;">المسلك:</label>
                         <select onchange="window.StructuredCahier.setLevel(this.value)" style="padding:6px 10px; border-radius:7px; border:1px solid #cbd5e1; background:#ffffff; font-family:'Cairo',sans-serif; font-size:0.79rem; font-weight:700;">
                             ${trackOptions}
                         </select>
-                        <div style="display:inline-flex; background:#e2e8f0; padding:3px; border-radius:8px; gap:3px;">
+                        <div class="sc-tl-seg-group" style="display:inline-flex; background:#e2e8f0; padding:3px; border-radius:8px; gap:3px;">
                             ${[
                                 { id: 'all', label: 'السنة كاملة (د1 + د2)' },
                                 { id: 's1', label: 'الأسدس الأول (أ1–أ17)' },
                                 { id: 's2', label: 'الأسدس الثاني (أ18–أ34)' }
                             ].map(s => `
-                                <button type="button" onclick="window.StructuredCahier.setTimelineSemester('${s.id}')" style="padding:4px 10px; border-radius:6px; border:none; font-family:'Cairo',sans-serif; font-size:0.75rem; font-weight:800; cursor:pointer; background:${state.timelineSemester === s.id ? '#0f172a' : 'transparent'}; color:${state.timelineSemester === s.id ? '#ffffff' : '#475569'};">
+                                <button type="button" class="${state.timelineSemester === s.id ? 'is-active' : ''}" onclick="window.StructuredCahier.setTimelineSemester('${s.id}')" style="padding:4px 10px; border-radius:6px; border:none; font-family:'Cairo',sans-serif; font-size:0.75rem; font-weight:800; cursor:pointer; background:${state.timelineSemester === s.id ? '#0f172a' : 'transparent'}; color:${state.timelineSemester === s.id ? '#ffffff' : '#475569'};">
                                     ${s.label}
                                 </button>
                             `).join('')}
                         </div>
                     </div>
-                    <div style="display:inline-flex; background:#e2e8f0; padding:3px; border-radius:8px; gap:3px; flex-wrap:wrap;">
+                    <div class="sc-tl-seg-group" style="display:inline-flex; background:#e2e8f0; padding:3px; border-radius:8px; gap:3px; flex-wrap:wrap;">
                         ${[
                             { id: 'all', label: 'جميع الدروس' },
                             { id: 'completed', label: 'المكتملة ✓' },
                             { id: 'in_progress', label: 'قيد الإنجاز ⏳' },
                             { id: 'planned', label: 'المبرمجة ○' }
                         ].map(f => `
-                            <button type="button" onclick="window.StructuredCahier.setTimelineFilter('${f.id}')" style="padding:4px 10px; border-radius:6px; border:none; font-family:'Cairo',sans-serif; font-size:0.74rem; font-weight:800; cursor:pointer; background:${state.timelineFilter === f.id ? '#1e3a8a' : 'transparent'}; color:${state.timelineFilter === f.id ? '#ffffff' : '#475569'};">
+                            <button type="button" class="${state.timelineFilter === f.id ? 'is-active' : ''}" onclick="window.StructuredCahier.setTimelineFilter('${f.id}')" style="padding:4px 10px; border-radius:6px; border:none; font-family:'Cairo',sans-serif; font-size:0.74rem; font-weight:800; cursor:pointer; background:${state.timelineFilter === f.id ? '#1e3a8a' : 'transparent'}; color:${state.timelineFilter === f.id ? '#ffffff' : '#475569'};">
                                 ${f.label}
                             </button>
                         `).join('')}
@@ -4646,7 +5463,7 @@
                 </div>
 
                 <!-- Horizontal 34-Week Annual Distribution Roadmap Strip -->
-                <div style="margin-bottom:16px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:10px 12px;">
+                <div class="sc-tl-roadmap" style="margin-bottom:16px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:10px 12px;">
                     <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:8px; font-size:0.77rem; font-weight:800; color:#1e293b;">
                         <span>خريطة التوزيع السنوي المقترح على مدار الأسابيع (الشريط الرمادي: التوزيع السنوي المقترح · الشريط الملون: الإنجاز الفعلي)</span>
                         <span style="color:#1d4ed8;">● مؤشر الأسبوع الحالي: أ${td.currentSchoolWeek}</span>
@@ -4676,6 +5493,8 @@
             renderInteractiveMatrixView();
         } else if (state.mode === 'timeline') {
             renderTimelineView();
+        } else if (state.mode === 'inspection') {
+            renderInspectionView();
         }
         applyModeVisibility();
         const activeCls = document.getElementById('lessonLogClassSelect')?.value || '';
@@ -4684,12 +5503,35 @@
 
     const StructuredCahier = {
         getStructuredLessonsForTrack,
+        getLessonOfficialMeta,
         getCompletedCahierReportForClass,
         buildAnnualTimelineDataset,
         getOfficialAnnualDistributionSyncState,
         getLessonAnnualDistributionProgress,
         syncWithOfficialAnnualDistribution,
         renderOfficialAnnualDistributionProgressCard,
+        computeInspectionReadiness,
+        getVisas,
+        addVisa,
+        deleteVisa,
+        getParallelClassComparison,
+        syncMissingFromLeader,
+
+        submitVisaForm(targetClass) {
+            const cls = targetClass || document.getElementById('lessonLogClassSelect')?.value || '';
+            const role = document.getElementById('scVisaRole')?.value || 'inspector';
+            const officerName = document.getElementById('scVisaOfficer')?.value || '';
+            const date = document.getElementById('scVisaDate')?.value || new Date().toISOString().slice(0, 10);
+            const notes = document.getElementById('scVisaNotes')?.value || '';
+            const created = addVisa(cls, { role, officerName, date, notes });
+            if (created) {
+                if (typeof window.showAppToast === 'function') {
+                    window.showAppToast('✓ تم حفظ التأشيرة الرسمية وتوثيقها في دفتر النصوص', 'success');
+                }
+                renderModeSwitcher();
+            }
+            return created;
+        },
 
         refresh(forceClass) {
             syncStateWithActiveClass(forceClass);
@@ -5114,7 +5956,7 @@
                     trackCode: state.levelKey,
                     trackName: trackObj.shortName || trackObj.name || state.levelKey,
                     teacherName: tp.name || st.teacherName || '',
-                    schoolYear: tp.academicYear || st.schoolYear || '2025/2026'
+                    schoolYear: tp.academicYear || st.schoolYear || getCurrentMoroccanSchoolYear().replace(/\s+/g, '')
                 });
             } else {
                 const header = 'رقم الحصة;تاريخ الإنجاز;القسم;عنوان الدرس;المحاور المنجزة;معرف مسار';
@@ -5148,12 +5990,12 @@
         },
 
         setMode(mode) {
-            state.mode = (mode === 'matrix' || mode === 'timeline') ? mode : 'selector';
+            state.mode = (mode === 'matrix' || mode === 'timeline' || mode === 'inspection') ? mode : 'selector';
             renderAll();
         },
 
         setPart(part) {
-            state.part = (part === 'startup' || part === 'exams') ? part : 'lessons';
+            state.part = (part === 'startup' || part === 'exams' || part === 'annex') ? part : 'lessons';
             state.selectedLessonId = '';
             state.selectedAxisId = 'all';
             state.selectedParagraphId = 'all';
@@ -5269,6 +6111,10 @@
                         setClassCheckRecord(className, k, null);
                     }
                 });
+            }
+            const store = ensureChecklistStore();
+            if (store.__massarSyncRegistry && store.__massarSyncRegistry[className] && store.__massarSyncRegistry[className].records) {
+                delete store.__massarSyncRegistry[className].records[deletedLog.id];
             }
             persistDbSafely();
             syncWithOfficialAnnualDistribution(className, { source: 'delete_lesson_log' });
@@ -5413,7 +6259,7 @@
 
         setManualEditorOpen(open) {
             const shouldOpen = Boolean(open);
-            if (shouldOpen && state.mode === 'matrix') {
+            if (shouldOpen && (state.mode === 'matrix' || state.mode === 'timeline' || state.mode === 'inspection')) {
                 state.mode = 'selector';
                 applyModeVisibility();
                 renderModeSwitcher();
@@ -5481,8 +6327,10 @@
 
             const targets = state.parallelTargets.size > 0 ? Array.from(state.parallelTargets) : [activeClass];
             const date = document.getElementById('lessonLogDate')?.value || new Date().toISOString().slice(0, 10);
-            const quickHw = document.getElementById('scQuickHomeworkSelect')?.value || document.getElementById('lessonLogHomework')?.value || '';
-            const quickNote = document.getElementById('scQuickNotesSelect')?.value || document.getElementById('lessonLogNotes')?.value || '';
+            const hwSelect = document.getElementById('scQuickHomeworkSelect');
+            const noteSelect = document.getElementById('scQuickNotesSelect');
+            const quickHw = (hwSelect && hwSelect.value) || document.getElementById('lessonLogHomework')?.value || '';
+            const quickNote = (noteSelect && noteSelect.value) || document.getElementById('lessonLogNotes')?.value || '';
             const selectedKeys = Array.from(state.pendingChecks);
 
             targets.forEach(cls => {
@@ -5496,6 +6344,8 @@
             });
 
             state.pendingChecks.clear();
+            if (hwSelect) hwSelect.value = '';
+            if (noteSelect) noteSelect.value = '';
             targets.forEach(cls => {
                 syncWithOfficialAnnualDistribution(cls, { source: 'save_checked_session', lessonId: lesson.id });
             });
@@ -5505,6 +6355,12 @@
                 window.renderLessonLogs();
             } else {
                 renderAll();
+            }
+            if (typeof window.renderDashboardWeeklyHomework === 'function') {
+                try { window.renderDashboardWeeklyHomework(); } catch (e) {}
+            }
+            if (typeof window.checkLessonLogReminders === 'function') {
+                try { window.checkLessonLogReminders(); } catch (e) {}
             }
 
             if (typeof window.showAppToast === 'function') {
@@ -5568,9 +6424,12 @@
             } else {
                 renderInteractiveMatrixView();
             }
-            if (typeof window.updateLessonLogStats === 'function') {
-                const activeCls = document.getElementById('lessonLogClassSelect')?.value;
-                if (activeCls) window.updateLessonLogStats(activeCls);
+            const activeCls = document.getElementById('lessonLogClassSelect')?.value || className;
+            if (activeCls && typeof window.updateLessonLogStats === 'function') {
+                window.updateLessonLogStats(activeCls);
+            }
+            if (typeof window.renderDashboardWeeklyHomework === 'function') {
+                try { window.renderDashboardWeeklyHomework(); } catch (e) {}
             }
         },
 
@@ -5611,6 +6470,13 @@
                 renderTimelineView();
             } else {
                 renderInteractiveMatrixView();
+            }
+            const activeCls = document.getElementById('lessonLogClassSelect')?.value || className;
+            if (activeCls && typeof window.updateLessonLogStats === 'function') {
+                window.updateLessonLogStats(activeCls);
+            }
+            if (typeof window.renderDashboardWeeklyHomework === 'function') {
+                try { window.renderDashboardWeeklyHomework(); } catch (e) {}
             }
         },
 
@@ -5654,11 +6520,19 @@
             } else {
                 renderInteractiveMatrixView();
             }
+            const activeCls = document.getElementById('lessonLogClassSelect')?.value || className;
+            if (activeCls && typeof window.updateLessonLogStats === 'function') {
+                window.updateLessonLogStats(activeCls);
+            }
+            if (typeof window.renderDashboardWeeklyHomework === 'function') {
+                try { window.renderDashboardWeeklyHomework(); } catch (e) {}
+            }
         },
 
         updateMatrixCellDate(className, lessonId, itemKey, newDate) {
             if (!newDate) return;
             const prev = getClassCheckRecord(className, itemKey);
+            const prevDate = prev ? prev.date : null;
             const weekNum = computeSchoolWeekNumber(newDate);
             setClassCheckRecord(className, itemKey, {
                 ...(prev || {}),
@@ -5667,9 +6541,49 @@
                 updatedAt: new Date().toISOString()
             });
             setItemWeekStamp(state.levelKey, itemKey, weekNum);
+
+            // Two-way sync updated date into linked db.lessonLogs entry
+            if (window.db && window.db.lessonLogs && Array.isArray(window.db.lessonLogs[className])) {
+                const logs = window.db.lessonLogs[className];
+                const matchingIdx = logs.findIndex(l =>
+                    l &&
+                    l.source === 'STRUCTURED_CAHIER_CHECKLIST' &&
+                    l.structuredLessonId === lessonId &&
+                    (!prevDate || l.date === prevDate) &&
+                    Array.isArray(l.cahierItemIds) &&
+                    l.cahierItemIds.includes(itemKey)
+                );
+                if (matchingIdx >= 0) {
+                    const oldLog = logs[matchingIdx];
+                    if (oldLog.cahierItemIds.length === 1) {
+                        oldLog.date = newDate;
+                        oldLog.weekNum = weekNum;
+                        oldLog.updatedAt = new Date().toISOString();
+                        if (oldLog.massarSynced) registerMassarSyncedRecord(className, oldLog);
+                    } else if (prevDate && prevDate !== newDate) {
+                        const allLessons = getStructuredLessonsForTrack(state.levelKey, state.lang, state.part);
+                        const lesson = allLessons.find(l => l.id === lessonId) || getFilteredLessons().find(l => l.id === lessonId);
+                        if (lesson) {
+                            removeItemFromAutoSyncedLog(className, lesson, itemKey, prevDate);
+                            syncCheckedItemsToLessonLog(className, lesson, [itemKey], {
+                                date: newDate,
+                                weekNum,
+                                lang: state.lang,
+                                part: state.part,
+                                mergeSameDateLesson: true
+                            });
+                        }
+                    }
+                }
+            }
+
             syncWithOfficialAnnualDistribution(className, { source: 'matrix_date_update', lessonId, itemKey, newDate });
             persistDbSafely();
             renderInteractiveMatrixView();
+            const activeCls = document.getElementById('lessonLogClassSelect')?.value || className;
+            if (activeCls && typeof window.updateLessonLogStats === 'function') {
+                window.updateLessonLogStats(activeCls);
+            }
         },
 
         updateMatrixNote(itemKey, noteText) {
@@ -5685,7 +6599,7 @@
         StructuredCahier.refresh(cls);
     };
 
-    // جسر التوجيهات التربوية الرسمية لبطاقة تقدم المحاور (يربط جميع المسالك الـ 10 بالعربية والفرنسية مع بطاقة التقدم في app.js)
+    // جسر التوجيهات التربوية الرسمية لبطاقة تقدم المحاور (يربط جميع المسالك الـ 12 الرسمية بالعربية والفرنسية مع بطاقة التقدم في app.js)
     window.getCurriculumPlannedAxes = function (className, lessonTitle) {
         const rawTitle = String(lessonTitle || '').trim();
         if (!rawTitle) return [];

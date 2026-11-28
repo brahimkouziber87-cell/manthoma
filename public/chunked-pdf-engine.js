@@ -430,7 +430,7 @@
                             <div style="display: flex; justify-content: space-between; align-items: flex-start;">
                                 <div style="text-align: right; font-size: 0.84rem; line-height: 1.6; color: #1e293b; font-weight: 700;">
                                     <div style="font-weight: 900; color: #0f172a;">المملكة المغربية</div>
-                                    <div style="color: #1e3a8a; font-weight: 800;">وزارة التربية الوطنية والتعليم الأولي والتكوين المهني والتأهيل</div>
+                                    <div style="color: #1e3a8a; font-weight: 800;">وزارة التربية الوطنية والتعليم الأولي والرياضة</div>
                                     <div>${pAcademy}</div>
                                     <div>${pDirectorate}</div>
                                     <div>${pSchool}</div>
@@ -625,7 +625,7 @@
                                 <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;">
                                     <div style="text-align: right; width: 33%; font-size: 0.72rem; line-height: 1.4; color: #334155; font-weight: 700;">
                                         <div style="font-weight: 900; color: #0f172a; font-size: 0.82rem;">المملكة المغربية</div>
-                                        <div style="color: #1e3a8a; font-weight: 800; font-size: 0.73rem;">وزارة التربية الوطنية والتعليم الأولي والتكوين المهني والتأهيل</div>
+                                        <div style="color: #1e3a8a; font-weight: 800; font-size: 0.73rem;">وزارة التربية الوطنية والتعليم الأولي والرياضة</div>
                                         <div>${pAcademy} · ${pDirectorate}</div>
                                         <div>المؤسسة: <strong style="color: #0f172a;">${pSchool}</strong></div>
                                     </div>

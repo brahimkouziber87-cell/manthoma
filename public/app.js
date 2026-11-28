@@ -5977,7 +5977,7 @@
                 };
             }
 
-            // 7. شعبة الفنون التطبيقية (Arts Appliqués) - 3 ساعات أسبوعياً، المعامل 4، 3 فروض محروسة (1h)
+            // 7. شعبة الفنون التطبيقية (Arts Appliqués) - المذكرة 142-08 (جدولا 7 و12): 3 ساعات أسبوعياً، المعامل 4، فرضان محروسان (1h) + فرضان منزليان
             if (/\bART/i.test(upper) || raw.includes('فنون تطبيقية')) {
                 const is2Bac = upper.includes('2') || raw.includes('ثانية');
                 return {
@@ -5985,9 +5985,9 @@
                     levelLabel: is2Bac ? 'الثانية باكالوريا' : 'الأولى باكالوريا',
                     branchLabel: 'الفنون التطبيقية (Arts Appliqués)',
                     weeklyHours: 3,
-                    examsCount: 3,
+                    examsCount: 2,
                     examDuration: 'ساعة واحدة (1h)',
-                    homeworkPerSemester: 3,
+                    homeworkPerSemester: 2,
                     coef: 4,
                     isAutoRecognized: true
                 };
@@ -7269,7 +7269,7 @@
                 <div class="header-box">
                     <div class="header-side" style="text-align: right;">
                         <strong style="font-size: 0.95rem; color: #0f172a;">المملكة المغربية</strong><br>
-                        <span style="color: #1e3a8a; font-weight: 800;">وزارة التربية الوطنية والتعليم الأولي والتكوين المهني والتأهيل</span><br>
+                        <span style="color: #1e3a8a; font-weight: 800;">وزارة التربية الوطنية والتعليم الأولي والرياضة</span><br>
                         <span>${pAcademy}</span><br>
                         <span>${pDirectorate}</span>
                     </div>
@@ -12417,7 +12417,7 @@
             const pName = (db.teacherProfile && db.teacherProfile.name) || 'أستاذ مادة الرياضيات';
 
             const rows = [
-                ['المملكة المغربية - وزارة التربية الوطنية والتعليم الأولي والتكوين المهني والتأهيل'],
+                ['المملكة المغربية - وزارة التربية الوطنية والتعليم الأولي والرياضة'],
                 ['المؤسسة التعليمية:', pSchool, '', 'السنة الدراسية:', pYear],
                 ['المادة: الرياضيات (Mathématiques)', 'القسم:', className, 'الدورة:', semLabel, 'الأستاذ(ة):', pName],
                 []
@@ -12513,7 +12513,7 @@
                 </head>
                 <body>
                     <div style="text-align: center; margin-bottom: 20px; border-bottom: 2px solid #000; padding-bottom: 10px;">
-                        <h2>المملكة المغربية - وزارة التربية الوطنية والتعليم الأولي والتكوين المهني والتأهيل</h2>
+                        <h2>المملكة المغربية - وزارة التربية الوطنية والتعليم الأولي والرياضة</h2>
                         <h3>كشف الملاحظات والتوجيهات التربوية (مسار وبيان النتائج)</h3>
                         <p style="margin: 0; font-size: 13px;">القسم: <strong>${safeClassName}</strong> | تاريخ الاستخراج: ${new Date().toLocaleDateString('ar-MA')}</p>
                     </div>
@@ -19079,7 +19079,7 @@
             });
 
             const rows = [
-                ['المملكة المغربية - وزارة التربية الوطنية والتعليم الأولي والتكوين المهني والتأهيل'],
+                ['المملكة المغربية - وزارة التربية الوطنية والتعليم الأولي والرياضة'],
                 ['المؤسسة:', (db.teacherProfile && db.teacherProfile.school) || 'الثانوية التأهيلية', '', 'الموسم الدراسي:', (db.teacherProfile && db.teacherProfile.academicYear) || '2026/2027'],
                 ['المادة:', 'الرياضيات (Mathématiques)', 'القسم:', className, 'الدورة:', semLabel, 'الأستاذ(ة):', (db.teacherProfile && db.teacherProfile.name) || 'أستاذ مادة الرياضيات'],
                 []
@@ -22622,7 +22622,7 @@ ${behaviorData.note ? `ملاحظات: ${behaviorData.note}` : ''}
                     <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #0f172a; padding-bottom: 10px; gap: 10px;">
                         <div style="text-align: right; font-size: 0.78rem; line-height: 1.5; width: 33%; color: #0f172a;">
                             <div style="font-weight: 900; font-size: 0.86rem;">المملكة المغربية</div>
-                            <div style="font-weight: 800; color: #1e3a8a;">وزارة التربية الوطنية والتعليم الأولي والتكوين المهني والتأهيل</div>
+                            <div style="font-weight: 800; color: #1e3a8a;">وزارة التربية الوطنية والتعليم الأولي والرياضة</div>
                             <div>الأكاديمية: <strong>${pAcademy}</strong></div>
                             <div>المديرية: <strong>${pDirectorate}</strong></div>
                             <div>المؤسسة: <strong>${pSchool}</strong></div>
@@ -26928,7 +26928,7 @@ ${behaviorData.note ? `ملاحظات: ${behaviorData.note}` : ''}
                     <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #0f172a; padding-bottom: 10px; margin-bottom: 14px;">
                         <div style="font-size: 12px; font-weight: 700;">
                             <div>المملكة المغربية</div>
-                            <div>وزارة التربية الوطنية والتعليم الأولي والتكوين المهني والتأهيل</div>
+                            <div>وزارة التربية الوطنية والتعليم الأولي والرياضة</div>
                             <div>المؤسسة: ${schoolName}</div>
                         </div>
                         <div style="text-align: center;">
@@ -27513,7 +27513,7 @@ ${behaviorData.note ? `ملاحظات: ${behaviorData.note}` : ''}
                         <div style="border-bottom: 2.5px solid #1e3a8a; padding-bottom: 10px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;">
                             <div style="text-align: right; width: 30%; line-height: 1.45;">
                                 <div style="font-weight: 900; font-size: 12px; color: #0f172a;">المملكة المغربية</div>
-                                <div style="font-weight: 800; font-size: 10.5px; color: #1e3a8a;">وزارة التربية الوطنية والتعليم الأولي والتكوين المهني والتأهيل</div>
+                                <div style="font-weight: 800; font-size: 10.5px; color: #1e3a8a;">وزارة التربية الوطنية والتعليم الأولي والرياضة</div>
                                 <div style="font-weight: 700; font-size: 10px; color: #475569;">${escapeHtml((db.teacherProfile && db.teacherProfile.academy) || 'الأكاديمية الجهوية للتربية والتكوين')}</div>
                                 <div style="font-weight: 700; font-size: 10px; color: #475569;">${escapeHtml((db.teacherProfile && db.teacherProfile.directorate) || 'المديرية الإقليمية')}</div>
                                 <div style="font-weight: 800; font-size: 10.5px; color: #0f172a;">المؤسسة: <strong style="color: #1e3a8a;">${escapeHtml(schoolName)}</strong></div>
@@ -28978,7 +28978,7 @@ ${behaviorData.note ? `ملاحظات: ${behaviorData.note}` : ''}
                         <!-- Right: Ministry & Administrative Details -->
                         <div style="text-align: right; width: 28%; line-height: 1.4; font-size: 0.78rem; color: #334155;">
                             <div style="font-weight: 900; color: #0f172a; font-size: 0.92rem;">المملكة المغربية</div>
-                            <div style="font-weight: 700; color: #1e293b; font-size: 0.78rem;">وزارة التربية الوطنية والتعليم الأولي والتكوين المهني والتأهيل</div>
+                            <div style="font-weight: 700; color: #1e293b; font-size: 0.78rem;">وزارة التربية الوطنية والتعليم الأولي والرياضة</div>
                             <div>الأكاديمية الجهوية: <strong>${escapeHtml(pAcademy)}</strong></div>
                             <div>المديرية الإقليمية: <strong>${escapeHtml(pDirectorate)}</strong></div>
                             <div style="font-weight: 800; color: #1e3a8a; margin-top: 2px;">المؤسسة: <strong>${escapeHtml(pSchool)}</strong></div>
@@ -29661,7 +29661,7 @@ ${behaviorData.note ? `ملاحظات: ${behaviorData.note}` : ''}
                 <div style="border-bottom: 2px solid #1e3a8a; padding-bottom: ${isA5 ? '6px' : '9px'}; margin-bottom: ${secMargin}; display: flex; justify-content: space-between; align-items: center;">
                     <div style="text-align: right; line-height: 1.42; font-size: ${isA5 ? '8.8px' : '10.8px'}; width: 32%;">
                         <div style="font-weight: 900; color: #0f172a; font-size: ${isA5 ? '10px' : '12px'};">المملكة المغربية</div>
-                        <div style="font-weight: 800; color: #1e3a8a;">وزارة التربية الوطنية والتعليم الأولي والتكوين المهني والتأهيل</div>
+                        <div style="font-weight: 800; color: #1e3a8a;">وزارة التربية الوطنية والتعليم الأولي والرياضة</div>
                         <div>${pAcademy ? `الأكاديمية: <strong>${pAcademy}</strong>` : ''}</div>
                         <div>${pDirectorate ? `المديرية الإقليمية: <strong>${pDirectorate}</strong>` : ''}</div>
                         <div>${pSchool ? `المؤسسة: <strong>${pSchool}</strong>` : ''}</div>
@@ -30338,7 +30338,7 @@ ${behaviorData.note ? `ملاحظات: ${behaviorData.note}` : ''}
                     <div style="border-bottom: 2.5px solid #1e3a8a; padding-bottom: 10px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center;">
                         <div style="text-align: right; line-height: 1.5; font-size: 11px; width: 32%;">
                             <div style="font-weight: 900; color: #0f172a; font-size: 12.5px;">المملكة المغربية</div>
-                            <div style="color: #1e3a8a; font-weight: 800;">وزارة التربية الوطنية والتعليم الأولي والتكوين المهني والتأهيل</div>
+                            <div style="color: #1e3a8a; font-weight: 800;">وزارة التربية الوطنية والتعليم الأولي والرياضة</div>
                             <div>${pAcademy ? `الأكاديمية: <strong>${pAcademy}</strong>` : ''}</div>
                             <div>${pDirectorate ? `المديرية الإقليمية: <strong>${pDirectorate}</strong>` : ''}</div>
                             <div>${pSchool ? `المؤسسة: <strong>${pSchool}</strong>` : ''}</div>
@@ -32075,7 +32075,7 @@ ${behaviorData.note ? `ملاحظات: ${behaviorData.note}` : ''}
                         <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2.5px solid #1e3a8a; padding-bottom: 10px; margin-bottom: 18px;">
                             <div style="text-align: right; font-size: 11px; line-height: 1.5; color: #334155; width: 32%;">
                                 <div style="font-weight: 900; color: #0f172a; font-size: 12.5px;">المملكة المغربية</div>
-                                <div style="font-weight: 800; color: #1e3a8a;">وزارة التربية الوطنية والتعليم الأولي والتكوين المهني والتأهيل</div>
+                                <div style="font-weight: 800; color: #1e3a8a;">وزارة التربية الوطنية والتعليم الأولي والرياضة</div>
                                 <div style="font-weight: 700; color: #0f172a;">${escapeHtml(pAcademy)}</div>
                                 <div>${escapeHtml(pDirectorate)}</div>
                                 <div>المؤسسة: <strong style="color: #1e3a8a;">${escapeHtml(pSchool)}</strong></div>
@@ -35463,7 +35463,7 @@ window.isPresentationMode = isPresentationMode;
                     extraSupportHours += actualH;
                 }
             });
-            if (totalHoursEl) totalHoursEl.textContent = `${totalHours} س`;
+            if (totalHoursEl) totalHoursEl.textContent = String(totalHours);
             if (extraSupportEl) extraSupportEl.textContent = `${extraSupportCount} (${extraSupportHours}س)`;
 
             if (logs.length > 0) {
@@ -35486,6 +35486,10 @@ window.isPresentationMode = isPresentationMode;
                 if (sessionNumInput) {
                     sessionNumInput.value = logs.length + 1;
                 }
+            }
+
+            if (typeof renderLessonLogCurriculumProgress === 'function') {
+                renderLessonLogCurriculumProgress(className);
             }
         }
 
@@ -36155,7 +36159,7 @@ window.isPresentationMode = isPresentationMode;
                     <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 8px 12px; transition: all 0.2s;" onmouseover="this.style.borderColor='#93c5fd'" onmouseout="this.style.borderColor='#e2e8f0'">
                         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; flex-wrap: wrap; gap: 6px;">
                             <div style="display: flex; align-items: center; gap: 6px;">
-                                <span style="color: ${p.color}; font-weight: 900; font-size: 0.86rem;">${p.lessonTitle}</span>
+                                <span style="color: ${p.color}; font-weight: 900; font-size: 0.86rem;">${escapeHtml(p.lessonTitle)}</span>
                                 <span style="background: ${p.bg}; color: ${p.color}; font-size: 0.7rem; font-weight: 800; padding: 1px 7px; border-radius: 4px; border: 1px solid ${p.color}33;">
                                     ${p.statusLabel}
                                 </span>
@@ -39620,6 +39624,192 @@ window.isPresentationMode = isPresentationMode;
             `;
         }
 
+        function toggleLessonLogHomeworkStatus(className, logId, completed) {
+            if (!className || !logId || !db.lessonLogs || !Array.isArray(db.lessonLogs[className])) return;
+            const log = db.lessonLogs[className].find(l => l && String(l.id) === String(logId));
+            if (!log) return;
+            const nextState = typeof completed === 'boolean' ? completed : !Boolean(log.homeworkCompleted);
+            log.homeworkCompleted = nextState;
+            log.homeworkCompletedAt = nextState ? new Date().toISOString() : '';
+            if (typeof saveDB === 'function') saveDB();
+            renderLessonLogs();
+            if (typeof window.renderDashboardWeeklyHomework === 'function') {
+                try { window.renderDashboardWeeklyHomework(); } catch (e) {}
+            }
+            if (typeof window.showAppToast === 'function') {
+                window.showAppToast(nextState ? '✓ تم توثيق إنجاز وتصحيح الواجب المنزلي' : '↺ تم إرجاع الواجب المنزلي إلى قيد الانتظار', 'info');
+            }
+        }
+
+        function insertHomeworkCorrectionIntoForm(className, logId) {
+            if (!className || !logId || !db.lessonLogs || !Array.isArray(db.lessonLogs[className])) return;
+            const log = db.lessonLogs[className].find(l => l && String(l.id) === String(logId));
+            if (!log) return;
+            if (window.StructuredCahier && typeof window.StructuredCahier.setMode === 'function') {
+                window.StructuredCahier.setMode('selector');
+            }
+            if (window.StructuredCahier && typeof window.StructuredCahier.setManualEditorOpen === 'function') {
+                window.StructuredCahier.setManualEditorOpen(true);
+            }
+            const typeSel = document.getElementById('lessonLogSessionType');
+            if (typeSel) {
+                typeSel.value = 'homework';
+                if (typeof onLessonLogSessionTypeChanged === 'function') onLessonLogSessionTypeChanged('homework');
+            }
+            const numInput = document.getElementById('lessonLogNumber');
+            if (numInput && !numInput.value.trim() && log.number) {
+                numInput.value = log.number;
+            }
+            const sumEl = document.getElementById('lessonLogSummary');
+            const prefix = `• تصحيح الواجب المنزلي للحصة السابقة (${log.date || '-'}): ${log.homework || ''}`;
+            if (sumEl) {
+                sumEl.value = sumEl.value.trim() ? `${sumEl.value.trim()}\n${prefix}` : prefix;
+            }
+            const formCard = document.getElementById('lessonLogFormCard');
+            if (formCard) formCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            if (typeof window.showAppToast === 'function') {
+                window.showAppToast('📝 تم إدراج فقرة تصحيح الواجب المنزلي في حصة اليوم', 'info');
+            }
+        }
+
+        function renderLessonLogPendingHomeworkBanner(className) {
+            const host = document.getElementById('lessonLogPendingHomeworkBanner');
+            if (!host) return;
+            const logs = (className && db.lessonLogs && Array.isArray(db.lessonLogs[className]))
+                ? db.lessonLogs[className]
+                : [];
+            const today = formatLocalDate();
+            const pending = logs
+                .filter(l => l && String(l.homework || '').trim().length > 0 && !l.homeworkCompleted)
+                .sort((a, b) => new Date(b.date || 0) - new Date(a.date || 0))
+                .slice(0, 2);
+
+            if (pending.length === 0) {
+                host.style.display = 'none';
+                host.innerHTML = '';
+                return;
+            }
+
+            const safeClsAttr = escapeHtml(String(className || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'"));
+            host.style.display = 'block';
+            host.innerHTML = `
+                <div class="ll-hw-banner-head">
+                    <span class="ll-hw-banner-title">📋 واجبات منزلية مسندة للقسم تنتظر التصحيح (${pending.length})</span>
+                    <span style="font-size:0.74rem; color:#78350f; font-weight:700;">المذكرة 142-08 · تتبع الأعمال المنزلية</span>
+                </div>
+                ${pending.map(l => {
+                    const safeIdAttr = escapeHtml(String(l.id || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'"));
+                    const dueStr = String(l.homeworkDueDate || '').trim();
+                    const isOverdue = Boolean(dueStr && dueStr < today);
+                    return `
+                        <div class="ll-hw-item-row">
+                            <div style="font-size:0.8rem; line-height:1.45;">
+                                <strong>${escapeHtml(l.number || 'واجب منزلي')}</strong>
+                                <span style="color:#64748b; font-size:0.73rem;"> (${escapeHtml(l.date || '')})</span>:
+                                <span>${escapeHtml(l.homework || '')}</span>
+                                ${dueStr ? `<span style="margin-right:6px; font-size:0.72rem; font-weight:800; color:${isOverdue ? '#dc2626' : '#0369a1'};">${isOverdue ? '⚠️ متأخر عن التسليم: ' : '📅 الاستحقاق: '}${escapeHtml(dueStr)}</span>` : ''}
+                            </div>
+                            <div class="ll-hw-item-actions">
+                                <button type="button" onclick="toggleLessonLogHomeworkStatus('${safeClsAttr}', '${safeIdAttr}', true)" style="padding:4px 10px; border-radius:6px; border:1px solid #059669; background:#059669; color:#ffffff; font-family:'Cairo',sans-serif; font-size:0.73rem; font-weight:800; cursor:pointer; white-space:nowrap;">
+                                    ✓ تم التصحيح
+                                </button>
+                                <button type="button" onclick="insertHomeworkCorrectionIntoForm('${safeClsAttr}', '${safeIdAttr}')" style="padding:4px 10px; border-radius:6px; border:1px solid #1d4ed8; background:#eff6ff; color:#1d4ed8; font-family:'Cairo',sans-serif; font-size:0.73rem; font-weight:800; cursor:pointer; white-space:nowrap;">
+                                    📝 إدراج التصحيح بحصة اليوم
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                }).join('')}
+            `;
+        }
+
+        function prepareSmartNextSession() {
+            const cls = document.getElementById('lessonLogClassSelect')?.value || '';
+            if (!cls) {
+                if (typeof window.notifySafeToast === 'function') window.notifySafeToast('يرجى اختيار القسم أولاً.');
+                return;
+            }
+            const dateEl = document.getElementById('lessonLogDate');
+            if (dateEl) {
+                dateEl.value = formatLocalDate();
+                if (typeof onLessonLogDateChanged === 'function') onLessonLogDateChanged();
+            }
+            if (typeof syncSessionFromTimetable === 'function') {
+                try { syncSessionFromTimetable(); } catch (e) {}
+            }
+            const logs = (db.lessonLogs && Array.isArray(db.lessonLogs[cls])) ? db.lessonLogs[cls] : [];
+            const numEl = document.getElementById('lessonLogSessionNum');
+            if (numEl) {
+                let maxN = logs.length;
+                logs.forEach(l => {
+                    const p = parseInt(l && l.sessionNum, 10);
+                    if (Number.isFinite(p) && p > maxN) maxN = p;
+                });
+                numEl.value = maxN + 1;
+            }
+            if (window.StructuredCahier) {
+                if (typeof window.StructuredCahier.setMode === 'function') window.StructuredCahier.setMode('selector');
+                if (typeof window.StructuredCahier.setPart === 'function') window.StructuredCahier.setPart('lessons');
+                if (typeof window.StructuredCahier.selectNextPendingBatch === 'function') window.StructuredCahier.selectNextPendingBatch();
+            }
+            const host = document.getElementById('structuredCahierSelectorHost');
+            if (host && typeof host.scrollIntoView === 'function') {
+                host.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+            if (typeof window.showAppToast === 'function') {
+                window.showAppToast('⏭️ تم تجهيز الحصة الموالية ذكياً ومواءمة التوقيت واقتراح الفقرة القادمة', 'success');
+            }
+        }
+
+        function shareLessonLogSummary(className, logId) {
+            if (!className || !logId || !db.lessonLogs || !Array.isArray(db.lessonLogs[className])) return;
+            const log = db.lessonLogs[className].find(l => l && String(l.id) === String(logId));
+            if (!log) return;
+            const typeConfig = LESSON_LOG_TYPES[log.sessionType || 'cours'] || LESSON_LOG_TYPES.cours;
+            const lines = [
+                `📘 دفتر النصوص الرقمي — ${className}`,
+                `📅 التاريخ: ${log.date || '-'} (${log.timeSlot || '08:00 - 10:00'} · ${log.duration || '2'} س)`,
+                `🏷️ الحصة #${log.sessionNum || '-'} — ${typeConfig.short || typeConfig.label}`,
+                `📚 الدرس: ${log.number || log.title || '-'}`
+            ];
+            if (Array.isArray(log.axes) && log.axes.length > 0) {
+                lines.push(`📌 المحاور: ${log.axes.map(a => (typeof a === 'object' ? a.title : a)).filter(Boolean).join(' · ')}`);
+            }
+            if (log.summary) {
+                lines.push(`📝 المحتوى:\n${log.summary}`);
+            }
+            if (log.homework) {
+                lines.push(`📋 الواجب المنزلي: ${log.homework}${log.homeworkDueDate ? ` (الاستحقاق: ${log.homeworkDueDate})` : ''}`);
+            }
+            const text = lines.join('\n');
+            const copyFallback = () => {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                try { document.execCommand('copy'); } catch (e) {}
+                ta.remove();
+            };
+            if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+                navigator.clipboard.writeText(text).catch(copyFallback);
+            } else {
+                copyFallback();
+            }
+            if (typeof window.showAppToast === 'function') {
+                window.showAppToast('📋 تم نسخ ملخص الحصة (متوافق مع القانون 09-08 بدون معطيات شخصية)', 'success');
+            }
+        }
+
+        function setLessonLogArchiveViewMode(mode) {
+            window._lessonLogArchiveViewMode = (mode === 'table' || mode === 'grouped') ? mode : 'cards';
+            document.querySelectorAll('#lessonLogArchiveViewSwitcher .ll-archive-view-btn').forEach(btn => {
+                btn.classList.toggle('is-active', btn.dataset.archiveView === window._lessonLogArchiveViewMode);
+            });
+            renderLessonLogs();
+        }
+
         function renderLessonLogs() {
             const className = document.getElementById('lessonLogClassSelect')?.value;
             const container = document.getElementById('lessonLogList');
@@ -39638,6 +39828,7 @@ window.isPresentationMode = isPresentationMode;
             const logs = db.lessonLogs[className] || [];
 
             updateLessonLogStats(className);
+            renderLessonLogPendingHomeworkBanner(className);
             updateLessonLogLessonsDatalist(className);
             if (typeof window.refreshStructuredCahierSelector === 'function') {
                 window.refreshStructuredCahierSelector(className);
@@ -39678,8 +39869,8 @@ window.isPresentationMode = isPresentationMode;
 
             // Filters
             const searchQuery = (document.getElementById('lessonLogSearchInput')?.value || '').trim().toLowerCase();
-            const monthFilter = document.getElementById('lessonLogMonthFilter')?.value || 'all';
-            const typeFilter = document.getElementById('lessonLogTypeFilter')?.value || 'all';
+            const monthFilter = document.getElementById('lessonLogMonthFilter')?.value || '';
+            const typeFilter = document.getElementById('lessonLogTypeFilter')?.value || '';
             const lessonFilter = document.getElementById('lessonLogLessonFilter')?.value || 'all';
 
             // Filter logic
@@ -39695,9 +39886,12 @@ window.isPresentationMode = isPresentationMode;
                         return false;
                     }
                 }
-                if (monthFilter !== 'all') {
-                    const logMonth = (log.date || '').substring(0, 7);
-                    if (logMonth !== monthFilter) return false;
+                if (monthFilter && monthFilter !== 'all') {
+                    const logDateStr = String(log.date || '');
+                    const matchesMonth = monthFilter.startsWith('-')
+                        ? logDateStr.includes(monthFilter)
+                        : logDateStr.substring(0, 7) === monthFilter;
+                    if (!matchesMonth) return false;
                 }
                 if (lessonFilter !== 'all') {
                     const logNorm = normalizeLessonTitle(log.number || log.title || '');
@@ -39718,7 +39912,7 @@ window.isPresentationMode = isPresentationMode;
                     <div style="text-align: center; color: var(--text-muted); padding: 30px 20px; background: #fff; border: 1px dashed #cbd5e1; border-radius: 10px;">
                         <span style="font-size: 1.8rem; display: block; margin-bottom: 6px;">🔍</span>
                         <div style="font-weight: 700; color: #475569; font-size: 0.9rem;">لا توجد حصص تطابق معايير البحث أو التصفية الحالية</div>
-                        <button type="button" onclick="document.getElementById('lessonLogSearchInput').value=''; document.getElementById('lessonLogMonthFilter').value='all'; document.getElementById('lessonLogTypeFilter').value='all'; if(document.getElementById('lessonLogLessonFilter')) document.getElementById('lessonLogLessonFilter').value='all'; renderLessonLogs();" style="margin-top: 10px; background: #f1f5f9; border: 1px solid #cbd5e1; color: #334155; padding: 4px 12px; border-radius: 6px; font-size: 0.8rem; font-weight: 700; cursor: pointer;">
+                        <button type="button" onclick="document.getElementById('lessonLogSearchInput').value=''; document.getElementById('lessonLogMonthFilter').value=''; document.getElementById('lessonLogTypeFilter').value=''; if(document.getElementById('lessonLogLessonFilter')) document.getElementById('lessonLogLessonFilter').value='all'; renderLessonLogs();" style="margin-top: 10px; background: #f1f5f9; border: 1px solid #cbd5e1; color: #334155; padding: 4px 12px; border-radius: 6px; font-size: 0.8rem; font-weight: 700; cursor: pointer;">
                             إعادة ضبط الفلاتر
                         </button>
                     </div>`;
@@ -39784,7 +39978,8 @@ window.isPresentationMode = isPresentationMode;
                 const typeConfig = LESSON_LOG_TYPES[sessionTypeKey] || LESSON_LOG_TYPES.cours;
                 // Calculate accurate session attendance indicators using O(1) indexed map
                 let sessionAttBadgeHtml = '';
-                const classStdList = (db.classes && db.classes[className]) ? db.classes[className] : [];
+                const _rawClsList = (db.classes && db.classes[className]) ? db.classes[className] : [];
+                const classStdList = Array.isArray(_rawClsList) ? _rawClsList : (Array.isArray(_rawClsList.students) ? _rawClsList.students : []);
                 if (classStdList.length > 0 && log.date && db.records) {
                     const dayClassRecords = getClassDateRecordsFast(className, log.date);
                     const slotMatchedRecords = dayClassRecords.filter(r => !log.timeSlot || (r.session && r.session.includes(log.timeSlot)) || r.timeSlot === log.timeSlot);
@@ -39859,6 +40054,12 @@ window.isPresentationMode = isPresentationMode;
                                 <span data-lucide="calendar" data-size="12"></span>
                                 <span>${dayName ? dayName + ' ' : ''}${escapeHtml(log.date)}</span>
                             </span>
+
+                            <!-- Share Session Summary Button -->
+                            <button class="btn-action hide-in-presentation" onclick="shareLessonLogSummary('${safeClsAttr}', '${safeLogIdAttr}')" style="background: #f0fdf4; border: 1px solid #86efac; color: #166534; cursor: pointer; padding: 4px 8px; border-radius: 6px; font-size: 0.75rem; font-weight: 800; display: inline-flex; align-items: center; gap: 4px;" title="نسخ ملخص الحصة للمشاركة مع التلاميذ أو الفريق التربوي (بدون معطيات شخصية)">
+                                <span data-lucide="share-2" data-size="13"></span>
+                                <span>مشاركة</span>
+                            </button>
 
                             <!-- Preview Content Button -->
                             <button class="btn-action hide-in-presentation" onclick="previewLessonLogContent('${safeClsAttr}', '${safeLogIdAttr}')" style="background: #eff6ff; border: 1.5px solid #93c5fd; color: #1d4ed8; cursor: pointer; padding: 4px 9px; border-radius: 6px; font-size: 0.75rem; font-weight: 800; display: inline-flex; align-items: center; gap: 4px;" title="معاينة محتوى الحصة والبطاقة البيداغوجية">
@@ -39966,9 +40167,14 @@ window.isPresentationMode = isPresentationMode;
                     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 8px; margin-top: 8px;">
                         ${log.homework ? `
                         <div style="background: #fffbeb; border: 1px solid #fef3c7; border-radius: 8px; padding: 8px 12px; font-size: 0.82rem; color: #92400e;">
-                            <div style="font-weight: 800; display: flex; align-items: center; gap: 5px; margin-bottom: 2px;">
-                                <span data-lucide="book-marked" data-size="13"></span>
-                                <span>العمل المطلوب إنجازه (واجب منزلي):</span>
+                            <div style="font-weight: 800; display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; margin-bottom: 4px;">
+                                <span style="display:inline-flex; align-items:center; gap:5px;">
+                                    <span data-lucide="book-marked" data-size="13"></span>
+                                    <span>العمل المطلوب إنجازه (واجب منزلي):</span>
+                                </span>
+                                <button type="button" class="ll-hw-toggle-btn ${log.homeworkCompleted ? 'is-done' : ''}" onclick="toggleLessonLogHomeworkStatus('${safeClsAttr}', '${safeLogIdAttr}')">
+                                    ${log.homeworkCompleted ? '✓ تم التصحيح' : '⏳ في انتظار التصحيح'}
+                                </button>
                             </div>
                             <div style="white-space: pre-wrap; color: #78350f;">${(window.renderMathInText ? window.renderMathInText(log.homework) : escapeHtml(log.homework))}</div>
                         </div>` : ''}
@@ -39983,6 +40189,116 @@ window.isPresentationMode = isPresentationMode;
                     </div>` : ''}
                 `;
                 return div;
+            }
+
+            const totalFilteredHours = filteredLogs.reduce((acc, l) => {
+                const d = parseFloat(String((l && l.duration) || '2').replace(/[^\d.]/g, ''));
+                return acc + (Number.isFinite(d) && d > 0 ? d : 2);
+            }, 0);
+            if (filteredBadge) {
+                filteredBadge.textContent = `${filteredLogs.length} حصة · ${Math.round(totalFilteredHours * 10) / 10} س`;
+            }
+
+            const archiveViewMode = window._lessonLogArchiveViewMode || 'cards';
+            if (archiveViewMode === 'table') {
+                const wrap = document.createElement('div');
+                wrap.className = 'll-archive-table-wrap';
+                wrap.innerHTML = `
+                    <table class="ll-archive-table">
+                        <thead>
+                            <tr>
+                                <th>ر.ت</th>
+                                <th>التاريخ والتوقيت</th>
+                                <th>طبيعة الحصة</th>
+                                <th>الدرس والمحاور</th>
+                                <th>المضامين المنجزة</th>
+                                <th>الواجب المنزلي</th>
+                                <th>إجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${filteredLogs.map((log, idx) => {
+                                const typeConfig = LESSON_LOG_TYPES[log.sessionType || 'cours'] || LESSON_LOG_TYPES.cours;
+                                const dayName = getArabicDayName(log.date);
+                                const safeLogIdAttr = escapeHtml(String(log.id || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'"));
+                                const axesTxt = Array.isArray(log.axes) && log.axes.length > 0
+                                    ? log.axes.map(a => (typeof a === 'object' ? a.title : a)).filter(Boolean).join(' · ')
+                                    : '';
+                                return `
+                                    <tr>
+                                        <td style="text-align:center; font-weight:800;">#${escapeHtml(log.sessionNum || (filteredLogs.length - idx))}</td>
+                                        <td style="text-align:center; white-space:nowrap;">
+                                            <div style="font-weight:800;">${escapeHtml(dayName)} ${escapeHtml(log.date || '')}</div>
+                                            <div style="font-size:0.72rem; color:#475569;">${escapeHtml(log.timeSlot || '08:00 - 10:00')} (${escapeHtml(log.duration || '2')} س)</div>
+                                        </td>
+                                        <td style="text-align:center;"><span style="background:${typeConfig.bg}; color:${typeConfig.text}; border:1px solid ${typeConfig.border}; padding:2px 6px; border-radius:5px; font-size:0.72rem; font-weight:800; display:inline-block;">${escapeHtml(typeConfig.short || typeConfig.label)}</span></td>
+                                        <td>
+                                            <div style="font-weight:800;">${escapeHtml(log.number || log.title || '-')}</div>
+                                            ${axesTxt ? `<div style="font-size:0.73rem; color:#475569; margin-top:2px;">${escapeHtml(axesTxt)}</div>` : ''}
+                                        </td>
+                                        <td style="white-space:pre-wrap; font-size:0.76rem;">${escapeHtml(cleanPedagogicalLogText(log.summary || '-'))}</td>
+                                        <td>
+                                            ${log.homework ? `
+                                                <div style="font-size:0.75rem;">${escapeHtml(log.homework)}</div>
+                                                <button type="button" class="ll-hw-toggle-btn ${log.homeworkCompleted ? 'is-done' : ''}" onclick="toggleLessonLogHomeworkStatus('${safeClsAttr}', '${safeLogIdAttr}')" style="margin-top:4px;">${log.homeworkCompleted ? '✓ تم التصحيح' : '⏳ قيد الانتظار'}</button>
+                                            ` : '<span style="color:#94a3b8;">—</span>'}
+                                        </td>
+                                        <td style="white-space:nowrap; text-align:center;">
+                                            <button type="button" onclick="editLessonLog('${safeClsAttr}', '${safeLogIdAttr}')" style="padding:3px 7px; border-radius:5px; border:1px solid #cbd5e1; background:#f8fafc; color:#1d4ed8; font-size:0.72rem; font-weight:800; cursor:pointer;">تعديل</button>
+                                            <button type="button" onclick="shareLessonLogSummary('${safeClsAttr}', '${safeLogIdAttr}')" style="padding:3px 7px; border-radius:5px; border:1px solid #86efac; background:#f0fdf4; color:#166534; font-size:0.72rem; font-weight:800; cursor:pointer;">مشاركة</button>
+                                            <button type="button" onclick="deleteLessonLog('${safeClsAttr}', '${safeLogIdAttr}')" style="padding:3px 7px; border-radius:5px; border:1px solid #fecaca; background:#fef2f2; color:#dc2626; font-size:0.72rem; font-weight:800; cursor:pointer;">حذف</button>
+                                        </td>
+                                    </tr>
+                                `;
+                            }).join('')}
+                        </tbody>
+                    </table>
+                `;
+                container.appendChild(wrap);
+                if (window.renderLucide) window.renderLucide();
+                if (typeof renderAxisContinuityBar === 'function') renderAxisContinuityBar(className, lessonFilter);
+                if (typeof renderLessonResourcesSidebar === 'function') renderLessonResourcesSidebar();
+                return;
+            }
+
+            if (archiveViewMode === 'grouped') {
+                const groups = [];
+                const groupMap = {};
+                filteredLogs.forEach((log, idx) => {
+                    const title = String(log.number || log.title || 'دروس وأنشطة عامة').trim();
+                    const key = normalizeLessonTitle(title) || title;
+                    if (!groupMap[key]) {
+                        groupMap[key] = { title, items: [], hours: 0 };
+                        groups.push(groupMap[key]);
+                    }
+                    groupMap[key].items.push({ log, idx });
+                    const d = parseFloat(String(log.duration || '2').replace(/[^\d.]/g, ''));
+                    groupMap[key].hours += Number.isFinite(d) && d > 0 ? d : 2;
+                });
+                groups.forEach(g => {
+                    const det = document.createElement('details');
+                    det.open = true;
+                    det.className = 'll-grouped-lesson';
+                    const sum = document.createElement('summary');
+                    sum.className = 'll-grouped-lesson-summary';
+                    sum.innerHTML = `
+                        <span>📘 ${escapeHtml(g.title)}</span>
+                        <span style="font-size:0.76rem; font-weight:800;">${g.items.length} حصة · ${Math.round(g.hours * 10) / 10} ساعة</span>
+                    `;
+                    const body = document.createElement('div');
+                    body.className = 'll-grouped-lesson-body';
+                    g.items.forEach(entry => body.appendChild(buildSingleLessonLogCard(entry.log, entry.idx)));
+                    det.appendChild(sum);
+                    det.appendChild(body);
+                    container.appendChild(det);
+                });
+                if (window.renderLucide) window.renderLucide();
+                if (window.renderMathInContainer) {
+                    try { window.renderMathInContainer(container); } catch (e) {}
+                }
+                if (typeof renderAxisContinuityBar === 'function') renderAxisContinuityBar(className, lessonFilter);
+                if (typeof renderLessonResourcesSidebar === 'function') renderLessonResourcesSidebar();
+                return;
             }
 
             function appendNextLessonLogVirtualBatch() {
@@ -40040,13 +40356,16 @@ window.isPresentationMode = isPresentationMode;
 
         function focusNewLessonLogForm() {
             window._editingLessonLog = null;
+            if (window.StructuredCahier && typeof window.StructuredCahier.setMode === 'function') {
+                window.StructuredCahier.setMode('selector');
+            }
             resetLessonLogForm();
             const formCard = document.getElementById('lessonLogFormCard');
             if (formCard) {
                 formCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
             }
             const summaryInput = document.getElementById('lessonLogSummary');
-            if (summaryInput) setTimeout(() => summaryInput.focus(), 300);
+            if (summaryInput && summaryInput.offsetParent !== null) setTimeout(() => summaryInput.focus(), 300);
         }
 
         function resetLessonLogForm() {
@@ -40056,8 +40375,8 @@ window.isPresentationMode = isPresentationMode;
             const btnCancel = document.getElementById('btnCancelEditLessonLog');
             if (btnCancel) btnCancel.style.display = 'none';
 
-            const formTitle = document.getElementById('lessonLogFormTitle');
-            if (formTitle) formTitle.textContent = 'تدوين وإضافة حصة دراسية جديدة';
+            const formTitle = document.getElementById('lessonLogFormHeaderTitle') || document.getElementById('lessonLogFormTitle');
+            if (formTitle) formTitle.textContent = 'تدوين وإضافة حصة جديدة';
 
             const summaryInput = document.getElementById('lessonLogSummary');
             if (summaryInput) summaryInput.value = '';
@@ -40069,6 +40388,12 @@ window.isPresentationMode = isPresentationMode;
             if (notesInput) notesInput.value = '';
             const titleInput = document.getElementById('lessonLogTitle');
             if (titleInput) titleInput.value = '';
+            const remReasonInput = document.getElementById('lessonLogRemedialReason');
+            if (remReasonInput) remReasonInput.value = '';
+            const remBenSelect = document.getElementById('lessonLogRemedialBeneficiaries');
+            if (remBenSelect) remBenSelect.selectedIndex = 0;
+            const remOutCheck = document.getElementById('lessonLogOutOfScheduleCheck');
+            if (remOutCheck) remOutCheck.checked = true;
             setLessonLogAxesFields([]);
 
             const className = document.getElementById('lessonLogClassSelect')?.value;
@@ -40182,7 +40507,18 @@ window.isPresentationMode = isPresentationMode;
             const notesInput = document.getElementById('lessonLogNotes');
             if (notesInput) notesInput.value = log.notes || '';
 
-            const formTitle = document.getElementById('lessonLogFormTitle');
+            const remReasonInput = document.getElementById('lessonLogRemedialReason');
+            if (remReasonInput) remReasonInput.value = log.remedialReason || '';
+            const remBenSelect = document.getElementById('lessonLogRemedialBeneficiaries');
+            if (remBenSelect && log.remedialBeneficiaries) remBenSelect.value = log.remedialBeneficiaries;
+            const remOutCheck = document.getElementById('lessonLogOutOfScheduleCheck');
+            if (remOutCheck) remOutCheck.checked = Boolean(log.outOfSchedule || log.isExtraSession || log.isRemedial || log.sessionType === 'soutien' || log.sessionType === 'rattrapage');
+            const remedialBox = document.getElementById('lessonLogRemedialBox');
+            if (remedialBox && (log.isExtraSession || log.isRemedial || log.outOfSchedule || log.sessionType === 'soutien' || log.sessionType === 'rattrapage')) {
+                remedialBox.style.display = 'block';
+            }
+
+            const formTitle = document.getElementById('lessonLogFormHeaderTitle') || document.getElementById('lessonLogFormTitle');
             if (formTitle) formTitle.textContent = `تعديل الحصة (${log.sessionNum || log.number || log.date})`;
 
             const btnText = document.getElementById('btnSaveLessonLogText');
@@ -40318,12 +40654,13 @@ window.isPresentationMode = isPresentationMode;
                 }
             }
 
-            // استرجاع بيانات الموعد المرتبط إن وجدت في الحصة السابقة عند التعديل
+            // استرجاع بيانات الموعد المرتبط والربط الهيكلي لدفتر النصوص إن وجدت في الحصة السابقة عند التعديل
             let existingLinkedId = '';
             let existingLinkedTitle = '';
             let existingLinkedDate = '';
             let existingHomeworkCompleted = false;
             let existingHomeworkDueDate = '';
+            let existingStructuredMeta = null;
             if (window._editingLessonLog && db.lessonLogs && db.lessonLogs[className]) {
                 const ex = db.lessonLogs[className].find(l => l.id === window._editingLessonLog.logId);
                 if (ex) {
@@ -40332,12 +40669,31 @@ window.isPresentationMode = isPresentationMode;
                     existingLinkedDate = ex.linkedCalendarEventDate || '';
                     existingHomeworkCompleted = !!ex.homeworkCompleted;
                     existingHomeworkDueDate = ex.homeworkDueDate || '';
+                    existingStructuredMeta = {
+                        structuredLessonId: ex.structuredLessonId,
+                        cahierPart: ex.cahierPart,
+                        cahierItemIds: Array.isArray(ex.cahierItemIds) ? [...ex.cahierItemIds] : undefined,
+                        source: ex.source,
+                        weekNum: ex.weekNum,
+                        massarSynced: ex.massarSynced,
+                        massarSyncCode: ex.massarSyncCode,
+                        massarTrack: ex.massarTrack,
+                        massarSemester: ex.massarSemester,
+                        massarSyncedAt: ex.massarSyncedAt,
+                        remedialBadgeTitle: ex.remedialBadgeTitle
+                    };
                 }
             }
 
             const linkedId = window._currentLinkedCalendarEvent ? window._currentLinkedCalendarEvent.id : (window._unlinkCalendarEvent ? '' : existingLinkedId);
             const linkedTitle = window._currentLinkedCalendarEvent ? window._currentLinkedCalendarEvent.title : (window._unlinkCalendarEvent ? '' : existingLinkedTitle);
             const linkedDate = window._currentLinkedCalendarEvent ? window._currentLinkedCalendarEvent.date : (window._unlinkCalendarEvent ? '' : existingLinkedDate);
+
+            const remedialReasonVal = document.getElementById('lessonLogRemedialReason')?.value?.trim() || '';
+            const remedialBenVal = document.getElementById('lessonLogRemedialBeneficiaries')?.value || '';
+            const remedialOutCheck = document.getElementById('lessonLogOutOfScheduleCheck')?.checked === true;
+            const remedialBoxEl = document.getElementById('lessonLogRemedialBox');
+            const isRemedialType = sessionType === 'soutien' || sessionType === 'rattrapage' || (remedialBoxEl && remedialBoxEl.style.display !== 'none' && remedialOutCheck);
 
             const sessionRecord = {
                 date,
@@ -40358,6 +40714,20 @@ window.isPresentationMode = isPresentationMode;
                 linkedCalendarEventDate: linkedDate,
                 updatedAt: new Date().toISOString()
             };
+
+            if (isRemedialType) {
+                sessionRecord.isExtraSession = true;
+                sessionRecord.isRemedial = true;
+                sessionRecord.outOfSchedule = remedialOutCheck;
+                if (remedialReasonVal) sessionRecord.remedialReason = remedialReasonVal;
+                if (remedialBenVal) sessionRecord.remedialBeneficiaries = remedialBenVal;
+            }
+
+            if (existingStructuredMeta) {
+                Object.entries(existingStructuredMeta).forEach(([k, v]) => {
+                    if (v !== undefined) sessionRecord[k] = v;
+                });
+            }
 
             if (typeof window.resolveLessonLegalReference === 'function') {
                 sessionRecord.legalReference = window.resolveLessonLegalReference(className, sessionRecord, sessionType);
@@ -40875,7 +41245,11 @@ window.isPresentationMode = isPresentationMode;
             const school = teacher.school || 'المؤسسة التعليمية';
             const teacherName = teacher.name || 'الأستاذ(ة)';
             const subject = teacher.subject || 'الرياضيات';
-            const academicYear = teacher.academicYear || '2026/2027';
+            const _nowPdf = new Date();
+            const _defaultAcYear = _nowPdf.getMonth() >= 8
+                ? `${_nowPdf.getFullYear()}/${_nowPdf.getFullYear() + 1}`
+                : `${_nowPdf.getFullYear() - 1}/${_nowPdf.getFullYear()}`;
+            const academicYear = teacher.academicYear || _defaultAcYear;
 
             let totalHours = 0;
             logs.forEach(l => {
@@ -40899,7 +41273,7 @@ window.isPresentationMode = isPresentationMode;
                         <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #e2e8f0; padding-bottom: 10px; margin-bottom: 16px;">
                             <div style="text-align: right; font-size: 0.82rem; font-weight: 700; color: #334155; line-height: 1.4;">
                                 <div style="font-size: 0.95rem; font-weight: 900; color: #0f172a;">المملكة المغربية</div>
-                                <div style="font-weight: 800; color: #1e3a8a;">وزارة التربية الوطنية والتعليم الأولي والتكوين المهني والتأهيل</div>
+                                <div style="font-weight: 800; color: #1e3a8a;">وزارة التربية الوطنية والتعليم الأولي والرياضة</div>
                                 <div>الأكاديمية الجهوية: ${escapeHtml(academy)}</div>
                                 <div>المديرية الإقليمية: ${escapeHtml(directorate)}</div>
                             </div>
@@ -41038,11 +41412,11 @@ window.isPresentationMode = isPresentationMode;
                     html += `
                         <tr style="background: ${rowBg}; page-break-inside: avoid;">
                             <td style="border: 1px solid #cbd5e1; padding: 6px 4px; text-align: center; font-weight: 800; color: #1e3a8a;">
-                                ${log.sessionNum || (idx + 1)}
+                                ${escapeHtml(log.sessionNum || (idx + 1))}
                             </td>
                             <td style="border: 1px solid #cbd5e1; padding: 6px 5px; text-align: center;">
-                                <div style="font-weight: 800; color: #0f172a;">${dayName} ${log.date || ''}</div>
-                                <div style="font-size: 0.72rem; color: #475569; margin-top: 1px;">${log.timeSlot || '08:00 - 10:00'} <strong style="color: #0284c7;">(${log.duration || '2'} س)</strong></div>
+                                <div style="font-weight: 800; color: #0f172a;">${escapeHtml(dayName)} ${escapeHtml(log.date || '')}</div>
+                                <div style="font-size: 0.72rem; color: #475569; margin-top: 1px;">${escapeHtml(log.timeSlot || '08:00 - 10:00')} <strong style="color: #0284c7;">(${escapeHtml(log.duration || '2')} س)</strong></div>
                             </td>
                             <td style="border: 1px solid #cbd5e1; padding: 6px 5px; text-align: center;">
                                 <span style="background: ${typeInfo.bg}; color: ${typeInfo.text}; border: 1px solid ${typeInfo.border}; padding: 2px 5px; border-radius: 4px; font-size: 0.7rem; font-weight: 800; display: inline-block;">
@@ -41130,10 +41504,10 @@ window.isPresentationMode = isPresentationMode;
                                         const cleanHw = cleanPedagogicalLogText(log.homework || '', optOfficialClean);
                                         return `
                                             <tr style="background: ${sIdx % 2 === 0 ? '#ffffff' : '#f8fafc'}; page-break-inside: avoid;">
-                                                <td style="border: 1px solid #cbd5e1; padding: 5px 4px; text-align: center; font-weight: 800; color: #1e3a8a;">#${log.sessionNum || (sIdx + 1)}</td>
+                                                <td style="border: 1px solid #cbd5e1; padding: 5px 4px; text-align: center; font-weight: 800; color: #1e3a8a;">#${escapeHtml(log.sessionNum || (sIdx + 1))}</td>
                                                 <td style="border: 1px solid #cbd5e1; padding: 5px 6px; text-align: center;">
-                                                    <div style="font-weight: 700;">${dayName} ${log.date || ''}</div>
-                                                    <div style="font-size: 0.7rem; color: #475569;">${log.timeSlot || ''} (${log.duration || '2'} س)</div>
+                                                    <div style="font-weight: 700;">${escapeHtml(dayName)} ${escapeHtml(log.date || '')}</div>
+                                                    <div style="font-size: 0.7rem; color: #475569;">${escapeHtml(log.timeSlot || '')} (${escapeHtml(log.duration || '2')} س)</div>
                                                 </td>
                                                 <td style="border: 1px solid #cbd5e1; padding: 5px 6px; text-align: center; font-weight: 800; font-size: 0.72rem; color: ${typeInfo.text};">${typeInfo.short || typeInfo.label}</td>
                                                 <td style="border: 1px solid #cbd5e1; padding: 5px 8px; vertical-align: top; text-align: right;">${axesColHtml || '<span style="color:#64748b;">أنشطة الدرس</span>'}</td>
@@ -41166,13 +41540,13 @@ window.isPresentationMode = isPresentationMode;
                         <div style="border: 1.5px solid #cbd5e1; border-radius: 8px; padding: 10px 14px; background: #ffffff; page-break-inside: avoid;">
                             <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e2e8f0; padding-bottom: 5px; margin-bottom: 6px;">
                                 <div style="display: flex; align-items: center; gap: 8px;">
-                                    <span style="background: #1e3a8a; color: white; padding: 2px 8px; border-radius: 5px; font-weight: 800; font-size: 0.78rem;">حصة #${log.sessionNum || (idx + 1)}</span>
+                                    <span style="background: #1e3a8a; color: white; padding: 2px 8px; border-radius: 5px; font-weight: 800; font-size: 0.78rem;">حصة #${escapeHtml(log.sessionNum || (idx + 1))}</span>
                                     <span style="background: ${typeInfo.bg}; color: ${typeInfo.text}; border: 1px solid ${typeInfo.border}; padding: 2px 7px; border-radius: 5px; font-size: 0.74rem; font-weight: 800;">${typeInfo.label}</span>
                                     ${cardSvgBadge}
                                     <strong style="color: #0f172a; font-size: 0.88rem;">${escapeHtml(cleanLessonTitle)}</strong>
                                 </div>
                                 <div style="font-size: 0.78rem; font-weight: 700; color: #475569;">
-                                    ${dayName} ${log.date} | ${log.timeSlot || '-'} (${log.duration || '2'} س)
+                                    ${escapeHtml(dayName)} ${escapeHtml(log.date)} | ${escapeHtml(log.timeSlot || '-')} (${escapeHtml(log.duration || '2')} س)
                                 </div>
                             </div>
                             ${axesColHtml ? `<div style="margin-bottom: 6px;">${axesColHtml}</div>` : ''}
@@ -41192,6 +41566,35 @@ window.isPresentationMode = isPresentationMode;
 
             // Visas & Signatures Footer if enabled
             if (optVisas) {
+                const recordedVisas = (db.cahierVisas && Array.isArray(db.cahierVisas[className])) ? db.cahierVisas[className] : [];
+                const visaRoleNames = { inspector: 'السيد المفتش التربوي', director: 'السيد مدير المؤسسة', censor: 'السيد الناظر / الحارس العام' };
+                if (recordedVisas.length > 0) {
+                    html += `
+                        <div style="margin-top: 14px; border: 1px solid #cbd5e1; border-radius: 8px; padding: 8px 10px; background: #fffbeb; page-break-inside: avoid;">
+                            <div style="font-size: 0.8rem; font-weight: 900; color: #92400e; margin-bottom: 6px;">سجل التأشيرات والملاحظات التربوية المسجلة (المذكرة 155)</div>
+                            <table style="width: 100%; border-collapse: collapse; font-size: 0.74rem;">
+                                <thead>
+                                    <tr style="background: #fef3c7; color: #78350f;">
+                                        <th style="border: 1px solid #fcd34d; padding: 4px 6px;">الصفة</th>
+                                        <th style="border: 1px solid #fcd34d; padding: 4px 6px;">الاسم</th>
+                                        <th style="border: 1px solid #fcd34d; padding: 4px 6px;">التاريخ</th>
+                                        <th style="border: 1px solid #fcd34d; padding: 4px 6px; text-align: right;">الملاحظات والتوجيهات</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    ${recordedVisas.map(v => `
+                                        <tr style="background: #ffffff;">
+                                            <td style="border: 1px solid #fcd34d; padding: 4px 6px; font-weight: 800;">${escapeHtml(visaRoleNames[v.role] || visaRoleNames.inspector)}</td>
+                                            <td style="border: 1px solid #fcd34d; padding: 4px 6px;">${escapeHtml(v.officerName || '-')}</td>
+                                            <td style="border: 1px solid #fcd34d; padding: 4px 6px; text-align: center;">${escapeHtml(v.date || '')}</td>
+                                            <td style="border: 1px solid #fcd34d; padding: 4px 6px; text-align: right;">${escapeHtml(v.notes || '')}</td>
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                    `;
+                }
                 html += `
                     <div style="margin-top: 20px; border-top: 1.5px solid #cbd5e1; padding-top: 12px; page-break-inside: avoid;">
                         <table style="width: 100%; border-collapse: collapse; text-align: center; font-size: 0.8rem; font-weight: 700; color: #334155;">
@@ -42687,7 +43090,8 @@ window.isPresentationMode = isPresentationMode;
                 const logs = db.lessonLogs && db.lessonLogs[className] ? db.lessonLogs[className] : [];
                 const hasLog = logs.some(log => log.date === date && (!log.timeSlot || session.includes(log.timeSlot)));
                 if (!hasLog) {
-                    const classStudents = (db.classes && db.classes[className]) ? db.classes[className] : [];
+                    const _rawRemCls = (db.classes && db.classes[className]) ? db.classes[className] : [];
+                    const classStudents = Array.isArray(_rawRemCls) ? _rawRemCls : (Array.isArray(_rawRemCls.students) ? _rawRemCls.students : []);
                     const totalStudents = classStudents.length > 0 ? classStudents.length : Math.max(1, explicitPresent + absentCount);
                     // In Moroccan schools, students not recorded as absent/justified are present
                     const finalPresent = totalStudents > 0 ? Math.max(0, totalStudents - absentCount) : explicitPresent;
@@ -45385,7 +45789,7 @@ ${log.notes || 'سير الحصة عادي'}
                     <!-- Right side: Ministry & Directorate hierarchy -->
                     <div style="text-align: right; font-size: 0.78rem; line-height: 1.45; color: #334155; font-weight: 700; width: 30%;">
                         <div style="font-weight: 900; color: #0f172a; font-size: 0.94rem;">المملكة المغربية</div>
-                        <div style="color: #1e3a8a; font-weight: 800; font-size: 0.8rem;">وزارة التربية الوطنية والتعليم الأولي والتكوين المهني والتأهيل</div>
+                        <div style="color: #1e3a8a; font-weight: 800; font-size: 0.8rem;">وزارة التربية الوطنية والتعليم الأولي والرياضة</div>
                         <div style="color: #475569; font-size: 0.75rem;">${pAcademy}</div>
                         <div style="color: #475569; font-size: 0.75rem;">${pDirectorate}</div>
                         <div style="color: #0f172a; font-weight: 800; margin-top: 2px;">المؤسسة: <strong style="color: #1e3a8a;">${rawSchool}</strong></div>
@@ -45630,7 +46034,7 @@ ${log.notes || 'سير الحصة عادي'}
                     <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
                         <div style="font-size: 0.7rem; font-weight: 800; color: #1e293b; line-height: 1.35;">
                             <div style="color: #0f172a; font-weight: 900;">المملكة المغربية</div>
-                            <div style="color: #1e3a8a;">وزارة التربية الوطنية والتعليم الأولي والتكوين المهني والتأهيل</div>
+                            <div style="color: #1e3a8a;">وزارة التربية الوطنية والتعليم الأولي والرياضة</div>
                             <div style="color: #475569; font-size: 0.65rem;">${escapeHtml((db.teacherProfile && db.teacherProfile.school) || 'الثانوية التأهيلية')}</div>
                         </div>
                         <div style="text-align: center; flex: 1; max-width: 44%;">
@@ -45859,7 +46263,7 @@ ${log.notes || 'سير الحصة عادي'}
             const footerBarHtml = `
             <div class="official-universal-bottom-bar" style="margin-top: 14px; padding-top: 6px; border-top: 1.5px solid #cbd5e1; display: flex; justify-content: space-between; align-items: center; font-size: 0.74rem; color: #1e3a8a; font-weight: 800; page-break-inside: avoid; break-inside: avoid; font-family: 'Cairo', sans-serif;">
                 <div>منظومة التدبير التربوي - مادة الرياضيات - ${pName}</div>
-                <div style="color: #64748b; font-size: 0.68rem; font-weight: 700;">المملكة المغربية · وزارة التربية الوطنية والتعليم الأولي والتكوين المهني والتأهيل</div>
+                <div style="color: #64748b; font-size: 0.68rem; font-weight: 700;">المملكة المغربية · وزارة التربية الوطنية والتعليم الأولي والرياضة</div>
             </div>`;
 
             if (options && options.optVisas === false) return footerBarHtml;
@@ -46173,7 +46577,7 @@ ${log.notes || 'سير الحصة عادي'}
                     <!-- اليمين: الوزارة والمؤسسة -->
                     <div style="text-align: right; font-size: 0.72rem; line-height: 1.35; color: #334155; font-weight: 700; width: 30%;">
                         <div style="font-weight: 900; color: #0f172a; font-size: 0.82rem;">المملكة المغربية</div>
-                        <div style="color: #0f766e; font-weight: 800; font-size: 0.74rem;">وزارة التربية الوطنية والتعليم الأولي والتكوين المهني والتأهيل</div>
+                        <div style="color: #0f766e; font-weight: 800; font-size: 0.74rem;">وزارة التربية الوطنية والتعليم الأولي والرياضة</div>
                         <div style="color: #475569; font-size: 0.70rem;">${pAcademy}</div>
                         <div style="color: #475569; font-size: 0.70rem;">${pDirectorate} | ${pSchool}</div>
                     </div>
@@ -46849,10 +47253,10 @@ ${log.notes || 'سير الحصة عادي'}
 
                 return `
                 <tr style="border-bottom: 1.5px solid #cbd5e1; page-break-inside: avoid; background: ${isRemedialSession ? '#fdf4ff' : (idx % 2 === 0 ? '#fff' : '#f8fafc')};">
-                    <td style="padding: 7px 5px; text-align: center; font-weight: 800; color: #1e3a8a; border: 1px solid #cbd5e1;">#${log.sessionNum || (idx + 1)}</td>
+                    <td style="padding: 7px 5px; text-align: center; font-weight: 800; color: #1e3a8a; border: 1px solid #cbd5e1;">#${escapeHtml(log.sessionNum || (idx + 1))}</td>
                     <td style="padding: 7px 6px; text-align: center; font-size: 0.8rem; font-weight: 700; border: 1px solid #cbd5e1;">
-                        <div>${dayName ? dayName + ' ' : ''}${log.date || ''}</div>
-                        <div style="color: #64748b; font-size: 0.74rem;">${log.timeSlot || ''} (${log.duration || '2'} س)</div>
+                        <div>${dayName ? escapeHtml(dayName) + ' ' : ''}${escapeHtml(log.date || '')}</div>
+                        <div style="color: #64748b; font-size: 0.74rem;">${escapeHtml(log.timeSlot || '')} (${escapeHtml(log.duration || '2')} س)</div>
                     </td>
                     <td style="padding: 7px 6px; text-align: center; font-weight: 800; font-size: 0.78rem; color: ${isRemedialSession ? '#9333ea' : '#0284c7'}; border: 1px solid #cbd5e1;">
                         <div>${type}</div>
@@ -46905,7 +47309,8 @@ ${log.notes || 'سير الحصة عادي'}
         window.buildReportsPdfHTML = buildReportsPdfHTML;
         function buildReportsPdfHTML(className, options) {
             const header = buildOfficialMoroccanHeader('التقرير التربوي والتركيبي الشامل للقسم', className, null, options);
-            const students = (db.classes && db.classes[className]) ? db.classes[className] : [];
+            const _rawRepCls = (db.classes && db.classes[className]) ? db.classes[className] : [];
+            const students = Array.isArray(_rawRepCls) ? _rawRepCls : (Array.isArray(_rawRepCls.students) ? _rawRepCls.students : []);
             const logs = (db.lessonLogs && db.lessonLogs[className]) ? db.lessonLogs[className] : [];
             const attendanceRecords = getClassRecordsFast(className);
             const absentCount = attendanceRecords.filter(r => r.status === 'غائب' || r.status === 'مبرر' || r.status === 'absent').reduce((sum, r) => sum + getRecordAbsenceDuration(r), 0);
@@ -48951,6 +49356,39 @@ ${log.notes || 'سير الحصة عادي'}
         window.deleteLessonLog = deleteLessonLog;
         window.resetLessonLogForm = resetLessonLogForm;
         window.focusNewLessonLogForm = focusNewLessonLogForm;
+        window.toggleLessonLogHomeworkStatus = toggleLessonLogHomeworkStatus;
+        window.insertHomeworkCorrectionIntoForm = insertHomeworkCorrectionIntoForm;
+        window.renderLessonLogPendingHomeworkBanner = renderLessonLogPendingHomeworkBanner;
+        window.prepareSmartNextSession = prepareSmartNextSession;
+        window.shareLessonLogSummary = shareLessonLogSummary;
+        window.setLessonLogArchiveViewMode = setLessonLogArchiveViewMode;
+
+        if (!window._lessonLogShortcutsBound) {
+            window._lessonLogShortcutsBound = true;
+            document.addEventListener('keydown', function (ev) {
+                const llView = document.getElementById('lessonLogView');
+                if (!llView || llView.style.display === 'none') return;
+                if (ev.altKey && !ev.ctrlKey && !ev.metaKey) {
+                    const modeMap = { '1': 'selector', '2': 'matrix', '3': 'timeline', '4': 'inspection' };
+                    if (modeMap[ev.key] && window.StructuredCahier && typeof window.StructuredCahier.setMode === 'function') {
+                        ev.preventDefault();
+                        window.StructuredCahier.setMode(modeMap[ev.key]);
+                    }
+                } else if ((ev.ctrlKey || ev.metaKey) && ev.key === 'Enter') {
+                    const formCard = document.getElementById('lessonLogFormCard');
+                    if (formCard && ev.target && formCard.contains(ev.target)) {
+                        const manualWrap = document.getElementById('lessonLogManualAdvancedWrapper');
+                        const manualOpen = manualWrap && manualWrap.style.display !== 'none';
+                        ev.preventDefault();
+                        if (manualOpen) {
+                            saveLessonLog();
+                        } else if (window.StructuredCahier && typeof window.StructuredCahier.saveCheckedSessionDirectly === 'function') {
+                            window.StructuredCahier.saveCheckedSessionDirectly();
+                        }
+                    }
+                }
+            });
+        }
         window.autoFillSessionFromRecentAttendance = autoFillSessionFromRecentAttendance;
         window.onLessonLogSessionTypeChanged = onLessonLogSessionTypeChanged;
         window.fillMathTemplateForCurrentType = fillMathTemplateForCurrentType;
@@ -49118,7 +49556,7 @@ ${log.notes || 'سير الحصة عادي'}
             }
 
             const rows = [
-                ['المملكة المغربية - وزارة التربية الوطنية والتعليم الأولي والتكوين المهني والتأهيل'],
+                ['المملكة المغربية - وزارة التربية الوطنية والتعليم الأولي والرياضة'],
                 ['الأكاديمية الجهوية للتربية والتكوين:', pAcademy, '', 'المديرية الإقليمية:', pDirectorate],
                 ['المؤسسة التعليمية:', pSchool, '', 'السنة الدراسية:', pYear],
                 ['المادة: الرياضيات (Mathématiques)', 'السلك: الثانوي التأهيلي', '', 'الدورة الدراسية:', semLabel],
@@ -49557,7 +49995,7 @@ ${log.notes || 'سير الحصة عادي'}
             const pYear = (db.teacherProfile && db.teacherProfile.academicYear) || `${startYearM}/${startYearM + 1}`;
 
             const rows = [
-                ['المملكة المغربية - وزارة التربية الوطنية والتعليم الأولي والتكوين المهني والتأهيل'],
+                ['المملكة المغربية - وزارة التربية الوطنية والتعليم الأولي والرياضة'],
                 ['الأكاديمية الجهوية للتربية والتكوين:', pAcademy, '', 'المديرية الإقليمية:', pDirectorate],
                 ['المؤسسة التعليمية:', pSchool, '', 'السنة الدراسية:', pYear],
                 ['المادة: الرياضيات', 'السلك: الثانوي التأهيلي', '', 'الشهر:', monthLabel, 'الأستاذ(ة):', pName],
@@ -50009,7 +50447,7 @@ ${log.notes || 'سير الحصة عادي'}
     <div class="official-header">
         <div class="side" style="text-align: right;">
             <strong style="color: #0f172a; font-size: 9.5pt;">المملكة المغربية</strong><br>
-            <span style="color: #1e3a8a; font-weight: 800;">وزارة التربية الوطنية والتعليم الأولي والتكوين المهني والتأهيل</span><br>
+            <span style="color: #1e3a8a; font-weight: 800;">وزارة التربية الوطنية والتعليم الأولي والرياضة</span><br>
             <span>${pAcademy}</span><br>
             <span>${pDirectorate}</span><br>
             <strong>المؤسسة:</strong> <span style="color: #1e3a8a;">${schoolName}</span>
@@ -51184,9 +51622,9 @@ ${log.notes || 'سير الحصة عادي'}
                         const hasLogs = db.lessonLogs && Array.isArray(db.lessonLogs[cls]) && db.lessonLogs[cls].length > 0;
                         const hasChecks = db.cahierChecklist && db.cahierChecklist[cls] && Object.keys(db.cahierChecklist[cls]).length > 0;
                         if (syncState && (hasLogs || hasChecks || syncState.completedAxesCount > 0 || syncState.completedItemsCount > 0)) {
-                            sumPercent += (syncState.axesCompletionPct || syncState.overallCompletionPct || 0);
+                            sumPercent += (syncState.axesCompletionPct || syncState.overallProgressPct || 0);
                             totalCompletedLessons += (syncState.completedLessonsCount || 0);
-                            totalPlannedLessons += (syncState.totalLessonsCount || 0);
+                            totalPlannedLessons += (syncState.totalPlannedLessons || syncState.totalLessonsCount || 0);
                             validClasses++;
                             return;
                         }
@@ -55923,7 +56361,7 @@ ${log.notes || 'سير الحصة عادي'}
                     <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2.5px solid #1e3a8a; padding-bottom: 10px; margin-bottom: 14px;">
                         <div style="font-size: 0.76rem; font-weight: 700; line-height: 1.45; width: 33%;">
                             <strong style="color: #0f172a; font-size: 0.85rem;">المملكة المغربية</strong><br>
-                            <span style="color: #1e3a8a; font-weight: 800;">وزارة التربية الوطنية والتعليم الأولي والتكوين المهني والتأهيل</span><br>
+                            <span style="color: #1e3a8a; font-weight: 800;">وزارة التربية الوطنية والتعليم الأولي والرياضة</span><br>
                             ${academyName}<br>
                             ${directorateName}<br>
                             المؤسسة: <strong style="color: #1e3a8a;">${schoolName}</strong>
@@ -56178,7 +56616,7 @@ ${log.notes || 'سير الحصة عادي'}
                     <div style="display: flex; justify-content: space-between; align-items: center;">
                         <div style="text-align: right; width: 32%; font-size: 0.78rem; line-height: 1.5; color: #1e293b; font-weight: 700;">
                             <div style="font-weight: 900; font-size: 0.9rem; color: #0f172a;">المملكة المغربية</div>
-                            <div style="color: #1e3a8a; font-weight: 800;">وزارة التربية الوطنية والتعليم الأولي والتكوين المهني والتأهيل</div>
+                            <div style="color: #1e3a8a; font-weight: 800;">وزارة التربية الوطنية والتعليم الأولي والرياضة</div>
                             <div>${escapeHtml(academy)}</div>
                             <div>${escapeHtml(directorate)}</div>
                             <div style="font-weight: 800; color: #1e40af; margin-top: 2px;">المؤسسة: ${escapeHtml(schoolName)}</div>
@@ -58354,7 +58792,7 @@ ${log.notes || 'سير الحصة عادي'}
                             <div style="display: flex; justify-content: space-between; align-items: flex-start;">
                                 <div style="text-align: right; font-size: 0.84rem; line-height: 1.6; color: #1e293b; font-weight: 700;">
                                     <div>المملكة المغربية</div>
-                                    <div>وزارة التربية الوطنية والتعليم الأولي والتكوين المهني والتأهيل</div>
+                                    <div>وزارة التربية الوطنية والتعليم الأولي والرياضة</div>
                                     <div>${escapeHtml(pAcademy)}</div>
                                     <div>${escapeHtml(pDirectorate)}</div>
                                     <div>${escapeHtml(pSchool)}</div>
@@ -58508,7 +58946,7 @@ ${log.notes || 'سير الحصة عادي'}
                                 <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;">
                                     <div style="text-align: right; width: 33%; font-size: 0.72rem; line-height: 1.4; color: #334155; font-weight: 700;">
                                         <div style="font-weight: 900; color: #0f172a; font-size: 0.82rem;">المملكة المغربية</div>
-                                        <div style="color: #1e3a8a; font-weight: 800; font-size: 0.73rem;">وزارة التربية الوطنية والتعليم الأولي والتكوين المهني والتأهيل</div>
+                                        <div style="color: #1e3a8a; font-weight: 800; font-size: 0.73rem;">وزارة التربية الوطنية والتعليم الأولي والرياضة</div>
                                         <div>${escapeHtml(pAcademy)} · ${escapeHtml(pDirectorate)}</div>
                                         <div>المؤسسة: <strong style="color: #0f172a;">${escapeHtml(pSchool)}</strong></div>
                                     </div>
@@ -60154,7 +60592,7 @@ ${log.notes || 'سير الحصة عادي'}
                         <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #cbd5e1; padding-bottom:6px; margin-bottom:6px; font-size:7.8pt;">
                             <div style="text-align:right; width:34%; line-height:1.45;">
                                 <strong style="font-size:9pt; color:#0f172a;">المملكة المغربية</strong><br>
-                                <span style="color:#1e3a8a; font-weight:800;">وزارة التربية الوطنية والتعليم الأولي والتكوين المهني والتأهيل</span><br>
+                                <span style="color:#1e3a8a; font-weight:800;">وزارة التربية الوطنية والتعليم الأولي والرياضة</span><br>
                                 <span>${escapeHtml(meta.academy)}</span><br>
                                 <span>${escapeHtml(meta.directorate)}</span><br>
                                 <strong>المؤسسة:</strong> <span style="color:#1e3a8a;">${escapeHtml(meta.school)}</span>
@@ -60525,7 +60963,7 @@ ${log.notes || 'سير الحصة عادي'}
                     <div style="border:2px solid #1e3a8a; border-radius:10px; padding:12px 16px; margin-bottom:14px; background:#f8fafc; display:flex; justify-content:space-between; align-items:center;">
                         <div style="font-size:0.8rem; font-weight:800; line-height:1.5;">
                             <div>المملكة المغربية</div>
-                            <div>وزارة التربية الوطنية والتعليم الأولي والتكوين المهني والتأهيل</div>
+                            <div>وزارة التربية الوطنية والتعليم الأولي والرياضة</div>
                             <div>المؤسسة: ${escapeHtml(schoolName)}</div>
                         </div>
                         <div style="text-align:center;">
@@ -60941,7 +61379,7 @@ ${log.notes || 'سير الحصة عادي'}
                         <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #cbd5e1; padding-bottom:6px; margin-bottom:6px; font-size:7.8pt;">
                             <div style="text-align:right; width:34%; line-height:1.45;">
                                 <strong style="font-size:9pt; color:#0f172a;">المملكة المغربية</strong><br>
-                                <span style="color:#1e3a8a; font-weight:800;">وزارة التربية الوطنية والتعليم الأولي والتكوين المهني والتأهيل</span><br>
+                                <span style="color:#1e3a8a; font-weight:800;">وزارة التربية الوطنية والتعليم الأولي والرياضة</span><br>
                                 <span>${escapeHtml(meta.academy)}</span><br>
                                 <span>${escapeHtml(meta.directorate)}</span><br>
                                 <strong>المؤسسة:</strong> <span style="color:#1e3a8a;">${escapeHtml(meta.school)}</span>
@@ -61543,7 +61981,7 @@ ${log.notes || 'سير الحصة عادي'}
             const html = `
                 <div style="direction:rtl; font-family:'Cairo',sans-serif;">
                     <div style="text-align:center; border-bottom:2px solid #1e3a8a; padding-bottom:10px; margin-bottom:14px;">
-                        <div style="font-size:0.82rem; font-weight:800; color:#1e3a8a;">المملكة المغربية — وزارة التربية الوطنية والتعليم الأولي والتكوين المهني والتأهيل</div>
+                        <div style="font-size:0.82rem; font-weight:800; color:#1e3a8a;">المملكة المغربية — وزارة التربية الوطنية والتعليم الأولي والرياضة</div>
                         <h2 style="margin:6px 0 2px; font-size:1.15rem; color:#0f172a;">التقرير التشخيصي المقارن لأداء الأقسام — مادة الرياضيات</h2>
                     </div>
                     ${printable.innerHTML}

@@ -1041,7 +1041,7 @@ export default function PedagogicalCouncilOrientationView({
   <div class="header-box">
     <div>
       <strong>المملكة المغربية</strong><br>
-      وزارة التربية الوطنية والتعليم الأولي والتكوين المهني والتأهيل<br>
+      وزارة التربية الوطنية والتعليم الأولي والرياضة<br>
       ${esc(academy)}<br>
       ${esc(directorate)} — ${esc(schoolName)}
     </div>
@@ -1177,7 +1177,7 @@ export default function PedagogicalCouncilOrientationView({
   <div class="header-box">
     <div style="width: 36%;">
       <strong>المملكة المغربية</strong><br>
-      وزارة التربية الوطنية والتعليم الأولي والتكوين المهني والتأهيل<br>
+      وزارة التربية الوطنية والتعليم الأولي والرياضة<br>
       ${esc(academy)}<br>
       ${esc(directorate)} — ${esc(schoolName)}
     </div>
@@ -1347,7 +1347,7 @@ export default function PedagogicalCouncilOrientationView({
   <div class="header-box">
     <div>
       <strong>المملكة المغربية</strong><br>
-      وزارة التربية الوطنية والتعليم الأولي والتكوين المهني والتأهيل<br>
+      وزارة التربية الوطنية والتعليم الأولي والرياضة<br>
       المؤسسة: ${esc(schoolName)}
     </div>
     <div style="text-align:center;">
@@ -1452,7 +1452,7 @@ export default function PedagogicalCouncilOrientationView({
   <div class="header-box">
     <div>
       <strong>المملكة المغربية</strong><br>
-      وزارة التربية الوطنية والتعليم الأولي والتكوين المهني والتأهيل<br>
+      وزارة التربية الوطنية والتعليم الأولي والرياضة<br>
       المؤسسة: ${esc(schoolName)}
     </div>
     <div style="text-align:center;">

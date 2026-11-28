@@ -1116,7 +1116,7 @@
         input.click();
     }
 
-    const BASE_APP_VERSION = '3.9';
+    const BASE_APP_VERSION = '4.9';
 
     function isAndroidHapticEnabled() {
         try {

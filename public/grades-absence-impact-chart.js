@@ -1095,7 +1095,7 @@
             <body>
                 <div class="header-box">
                     ${typeof window.getDualLogosHTML === 'function' ? `<div style="margin-bottom: 6px;">${window.getDualLogosHTML('print')}</div>` : ''}
-                    <h2>المملكة المغربية - وزارة التربية الوطنية والتعليم الأولي والتكوين المهني والتأهيل</h2>
+                    <h2>المملكة المغربية - وزارة التربية الوطنية والتعليم الأولي والرياضة</h2>
                     <p>ثانوية التأهيلية | مادة الرياضيات</p>
                     <p style="font-weight: bold; font-size: 14px; color: #0f172a; margin-top: 6px;">
                         التقرير البياني الإحصائي: أثر الغياب على تطور نقط الفروض ومعدلات التلاميذ

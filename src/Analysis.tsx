@@ -1883,7 +1883,7 @@ export default function Analysis() {
         <div className="flex items-center justify-between text-xs font-bold text-slate-800">
           <div className="space-y-0.5 text-right w-1/3">
             <div className="font-black text-sm text-slate-950">المملكة المغربية</div>
-            <div className="text-blue-900 font-extrabold">وزارة التربية الوطنية والتعليم الأولي والتكوين المهني والتأهيل</div>
+            <div className="text-blue-900 font-extrabold">وزارة التربية الوطنية والتعليم الأولي والرياضة</div>
             <div>{db?.teacherProfile?.academy || 'الأكاديمية الجهوية للتربية والتكوين'}</div>
             <div>{db?.teacherProfile?.directorate || 'المديرية الإقليمية'} · المؤسسة: {db?.teacherProfile?.school || 'الثانوية التأهيلية'}</div>
           </div>
@@ -5155,7 +5155,7 @@ export default function Analysis() {
                       </span>
                     </h3>
                     <p className="text-xs text-slate-300 mt-1">
-                      المملكة المغربية · وزارة التربية الوطنية والتعليم الأولي والتكوين المهني والتأهيل · مديرية المناهج
+                      المملكة المغربية · وزارة التربية الوطنية والتعليم الأولي والرياضة · مديرية المناهج
                     </p>
                   </div>
                 </div>

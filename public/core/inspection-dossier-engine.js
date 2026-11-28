@@ -16,7 +16,8 @@
             .replace(/&/g, '&amp;')
             .replace(/</g, '&lt;')
             .replace(/>/g, '&gt;')
-            .replace(/"/g, '&quot;');
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
     }
 
     /**
@@ -49,10 +50,13 @@
             const averages = [];
             students.forEach(st => {
                 if (!st) return;
-                const g = (st.grades && st.grades[semester]) ? st.grades[semester] : (st.grades || {});
+                const dbClsGrades = (db.grades && db.grades[clsName] && st.id != null) ? db.grades[clsName][st.id] : null;
+                const g = (dbClsGrades && dbClsGrades[semester])
+                    ? dbClsGrades[semester]
+                    : (dbClsGrades || ((st.grades && st.grades[semester]) ? st.grades[semester] : (st.grades || {})));
                 let avg = null;
                 if (window.GradesCalculator && typeof window.GradesCalculator.calculateStudentSemesterAverage === 'function') {
-                    avg = window.GradesCalculator.calculateStudentSemesterAverage(g);
+                    avg = window.GradesCalculator.calculateStudentSemesterAverage(g, { examCount: streamCfg.examsPerSemester });
                 }
                 if (avg !== null) {
                     averages.push(avg);
@@ -60,7 +64,7 @@
                         remediationTargets.push({
                             className: clsName,
                             name: st.name || 'تلميذ(ة)',
-                            massarCode: st.massarCode || st.cne || '-',
+                            massarCode: st.massar || st.massarCode || st.code || st.cne || '-',
                             average: avg,
                             gapToPass: Number((10 - avg).toFixed(2))
                         });
@@ -138,18 +142,18 @@
         const rowsHtml = model.classSummaries.length > 0
             ? model.classSummaries.map((c, i) => `
                 <tr>
-                    <td style="padding:7px;border:1px solid #cbd5e1;text-align:center;font-weight:800;">${i + 1}</td>
-                    <td style="padding:7px;border:1px solid #cbd5e1;font-weight:800;color:#1e3a8a;">${escapeText(c.className)}</td>
-                    <td style="padding:7px;border:1px solid #cbd5e1;">${escapeText(c.streamLabel)}</td>
-                    <td style="padding:7px;border:1px solid #cbd5e1;text-align:center;font-weight:800;">${c.coefficient}</td>
-                    <td style="padding:7px;border:1px solid #cbd5e1;text-align:center;font-weight:700;color:#6d28d9;">${c.examsPerSemester || 3} (${c.examDurationHours || 2}س)</td>
-                    <td style="padding:7px;border:1px solid #cbd5e1;text-align:center;">${c.studentCount}</td>
-                    <td style="padding:7px;border:1px solid #cbd5e1;text-align:center;font-weight:800;color:#0f172a;">${c.mean.toFixed(2)}</td>
-                    <td style="padding:7px;border:1px solid #cbd5e1;text-align:center;font-weight:800;color:${c.passRate >= 50 ? '#166534' : '#991b1b'};">${c.passRate}%</td>
-                    <td style="padding:7px;border:1px solid #cbd5e1;text-align:center;">${c.stdDev.toFixed(2)}</td>
-                    <td style="padding:7px;border:1px solid #cbd5e1;text-align:center;color:#065f46;font-weight:800;">${c.excellentCount}</td>
-                    <td style="padding:7px;border:1px solid #cbd5e1;text-align:center;color:#991b1b;font-weight:800;">${c.strugglingCount}</td>
-                    <td style="padding:7px;border:1px solid #cbd5e1;text-align:center;font-weight:700;">${c.loggedSessionsCount} حصة (${c.loggedHours || 0}س / ${c.plannedAnnualHours || 170}س)</td>
+                    <td style="padding:5px 4px;border:1px solid #cbd5e1;text-align:center;font-weight:800;">${i + 1}</td>
+                    <td style="padding:5px 4px;border:1px solid #cbd5e1;font-weight:800;color:#1e3a8a;">${escapeText(c.className)}</td>
+                    <td style="padding:5px 4px;border:1px solid #cbd5e1;">${escapeText(c.streamLabel)}</td>
+                    <td style="padding:5px 4px;border:1px solid #cbd5e1;text-align:center;font-weight:800;">${c.coefficient}</td>
+                    <td style="padding:5px 4px;border:1px solid #cbd5e1;text-align:center;font-weight:700;color:#6d28d9;">${c.examsPerSemester || 3} (${c.examDurationHours || 2}س)</td>
+                    <td style="padding:5px 4px;border:1px solid #cbd5e1;text-align:center;">${c.studentCount}</td>
+                    <td style="padding:5px 4px;border:1px solid #cbd5e1;text-align:center;font-weight:800;color:#0f172a;">${c.mean.toFixed(2)}</td>
+                    <td style="padding:5px 4px;border:1px solid #cbd5e1;text-align:center;font-weight:800;color:${c.passRate >= 50 ? '#166534' : '#991b1b'};">${c.passRate}%</td>
+                    <td style="padding:5px 4px;border:1px solid #cbd5e1;text-align:center;">${c.stdDev.toFixed(2)}</td>
+                    <td style="padding:5px 4px;border:1px solid #cbd5e1;text-align:center;color:#065f46;font-weight:800;">${c.excellentCount}</td>
+                    <td style="padding:5px 4px;border:1px solid #cbd5e1;text-align:center;color:#991b1b;font-weight:800;">${c.strugglingCount}</td>
+                    <td style="padding:5px 4px;border:1px solid #cbd5e1;text-align:center;font-weight:700;">${c.loggedSessionsCount} حصة (${c.loggedHours || 0}س/${c.plannedAnnualHours || 170}س)</td>
                 </tr>
             `).join('')
             : `<tr><td colspan="12" style="padding:14px;text-align:center;border:1px solid #cbd5e1;color:#64748b;">لا توجد أقسام مسجلة حالياً</td></tr>`;
@@ -168,11 +172,11 @@
             : `<tr><td colspan="6" style="padding:12px;text-align:center;border:1px solid #cbd5e1;color:#166534;">لا توجد حالات تعثر مسجلة دون العتبة حالياً</td></tr>`;
 
         return `
-            <div class="report-page" style="font-family:'Cairo',sans-serif;direction:rtl;color:#0f172a;padding:10px;font-variant-numeric:tabular-nums;">
+            <div class="report-page" style="font-family:'Cairo',sans-serif;direction:rtl;color:#0f172a;background:#ffffff;border-radius:12px;padding:16px;box-sizing:border-box;max-width:100%;font-variant-numeric:tabular-nums;">
                 <div style="border:2px solid #1e3a8a;border-radius:12px;padding:14px 18px;margin-bottom:16px;background:#f8fafc;display:flex;justify-content:space-between;align-items:center;">
                     <div style="font-size:0.82rem;font-weight:800;line-height:1.6;color:#1e293b;">
                         <div>المملكة المغربية</div>
-                        <div>وزارة التربية الوطنية والتعليم الأولي والتكوين المهني والتأهيل</div>
+                        <div>وزارة التربية الوطنية والتعليم الأولي والرياضة</div>
                         <div>${escapeText(model.teacher.academy)}</div>
                         <div>${escapeText(model.teacher.directorate)} — ${escapeText(model.teacher.school)}</div>
                     </div>
@@ -192,21 +196,21 @@
                 <h4 style="margin:12px 0 8px 0;font-size:0.95rem;font-weight:900;color:#1e3a8a;border-right:4px solid #2563eb;padding-right:8px;">
                     1. الحصيلة الإحصائية والبيداغوجية للأقسام المسندة (وفق المذكرة 142-08)
                 </h4>
-                <table style="width:100%;border-collapse:collapse;font-size:0.76rem;margin-bottom:16px;">
+                <table style="width:100%;border-collapse:collapse;font-size:0.68rem;margin-bottom:16px;table-layout:auto;">
                     <thead>
                         <tr style="background:#eff6ff;color:#1e3a8a;">
-                            <th style="padding:7px;border:1px solid #93c5fd;">#</th>
-                            <th style="padding:7px;border:1px solid #93c5fd;">القسم</th>
-                            <th style="padding:7px;border:1px solid #93c5fd;">المسلك / السلك</th>
-                            <th style="padding:7px;border:1px solid #93c5fd;">المعامل</th>
-                            <th style="padding:7px;border:1px solid #93c5fd;">فروض الدورة</th>
-                            <th style="padding:7px;border:1px solid #93c5fd;">التلاميذ</th>
-                            <th style="padding:7px;border:1px solid #93c5fd;">المعدل العام</th>
-                            <th style="padding:7px;border:1px solid #93c5fd;">الاستيفاء (≥10)</th>
-                            <th style="padding:7px;border:1px solid #93c5fd;">الانحراف</th>
-                            <th style="padding:7px;border:1px solid #93c5fd;">المتفوقون (≥14)</th>
-                            <th style="padding:7px;border:1px solid #93c5fd;">المتعثرون (&lt;8)</th>
-                            <th style="padding:7px;border:1px solid #93c5fd;">حصص دفتر النصوص والغلاف</th>
+                            <th style="padding:5px 4px;border:1px solid #93c5fd;">#</th>
+                            <th style="padding:5px 4px;border:1px solid #93c5fd;">القسم</th>
+                            <th style="padding:5px 4px;border:1px solid #93c5fd;">المسلك / السلك</th>
+                            <th style="padding:5px 4px;border:1px solid #93c5fd;">المعامل</th>
+                            <th style="padding:5px 4px;border:1px solid #93c5fd;">فروض الدورة</th>
+                            <th style="padding:5px 4px;border:1px solid #93c5fd;">التلاميذ</th>
+                            <th style="padding:5px 4px;border:1px solid #93c5fd;">المعدل</th>
+                            <th style="padding:5px 4px;border:1px solid #93c5fd;">الاستيفاء</th>
+                            <th style="padding:5px 4px;border:1px solid #93c5fd;">الانحراف</th>
+                            <th style="padding:5px 4px;border:1px solid #93c5fd;">المتفوقون</th>
+                            <th style="padding:5px 4px;border:1px solid #93c5fd;">المتعثرون</th>
+                            <th style="padding:5px 4px;border:1px solid #93c5fd;">دفتر النصوص</th>
                         </tr>
                     </thead>
                     <tbody>${rowsHtml}</tbody>

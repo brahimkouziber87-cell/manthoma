@@ -790,7 +790,7 @@ export default function AiRemediationView({
         <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid #1e3a8a; padding-bottom:8px; margin-bottom:10px;">
             <div>
                 <div style="font-weight:900; font-size:10.5pt;">المملكة المغربية</div>
-                <div style="font-size:8pt; color:#475569;">وزارة التربية الوطنية والتعليم الأولي والتكوين المهني والتأهيل • ${esc(schoolName)}</div>
+                <div style="font-size:8pt; color:#475569;">وزارة التربية الوطنية والتعليم الأولي والرياضة • ${esc(schoolName)}</div>
             </div>
             <div style="text-align:center;">
                 <div style="background:#1e3a8a; color:#fff; padding:4px 14px; border-radius:6px; font-weight:900; font-size:11pt;">بطاقة خطة المعالجة البيداغوجية المولدة تلقائياً حسب الفئات</div>
@@ -937,7 +937,7 @@ export default function AiRemediationView({
         <div class="header">
             <div>
                 <div style="font-weight: 900; font-size: 10.5pt;">المملكة المغربية</div>
-                <div style="font-size: 8pt; color: #475569;">وزارة التربية الوطنية والتعليم الأولي والتكوين المهني والتأهيل</div>
+                <div style="font-size: 8pt; color: #475569;">وزارة التربية الوطنية والتعليم الأولي والرياضة</div>
                 <div style="font-size: 8.5pt;">المؤسسة: <strong>${esc(schoolName)}</strong></div>
             </div>
             <div style="text-align: center;">
@@ -1076,7 +1076,7 @@ export default function AiRemediationView({
     <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #1e3a8a; padding-bottom: 8px; margin-bottom: 8px;">
         <div>
             <div style="font-weight: 900; font-size: 11pt;">المملكة المغربية</div>
-            <div style="font-size: 8pt; color: #475569;">وزارة التربية الوطنية والتعليم الأولي والتكوين المهني والتأهيل • ${esc(schoolName)}</div>
+            <div style="font-size: 8pt; color: #475569;">وزارة التربية الوطنية والتعليم الأولي والرياضة • ${esc(schoolName)}</div>
         </div>
         <div style="text-align: center;">
             <div style="font-weight: 900; font-size: 12.5pt; color: #1e3a8a;">خطة المعالجة البيداغوجية المولدة تلقائياً بناءً على نتائج الفروض الممسوحة (المذكرة 142-08)</div>

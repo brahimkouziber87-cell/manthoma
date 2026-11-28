@@ -120,7 +120,7 @@ export default function App() {
             className="flex items-center gap-2 hover:opacity-95 transition active:scale-95 cursor-pointer"
           >
             <Download className="w-4 h-4 shrink-0" />
-            <span>{isAndroid ? 'تثبيت تطبيق الأندرويد (v3.5)' : 'تثبيت التطبيق على الجهاز (v3.5)'}</span>
+            <span>{isAndroid ? 'تثبيت تطبيق الأندرويد (v4.9)' : 'تثبيت التطبيق على الجهاز (v4.9)'}</span>
           </button>
           <button
             onClick={() => setDismissed(true)}

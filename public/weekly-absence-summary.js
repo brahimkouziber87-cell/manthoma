@@ -1025,7 +1025,7 @@
                     <div style="display: flex; justify-content: space-between; align-items: center; text-align: center;">
                         <div style="text-align: right; font-size: 11px; font-weight: 700; width: 33%;">
                             <div>المملكة المغربية</div>
-                            <div>وزارة التربية الوطنية والتعليم الأولي والتكوين المهني والتأهيل</div>
+                            <div>وزارة التربية الوطنية والتعليم الأولي والرياضة</div>
                             <div>${escapeHtml(academy)}</div>
                             <div>${escapeHtml(directorate)}</div>
                             <div>مؤسسة: <strong>${escapeHtml(schoolName)}</strong></div>
@@ -1995,7 +1995,7 @@
                 <div style="border-bottom: 2px solid #0f172a; padding-bottom: 10px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; font-size: 11px;">
                     <div style="width: 33%; line-height: 1.45; font-weight: 700;">
                         <div>المملكة المغربية</div>
-                        <div>وزارة التربية الوطنية والتعليم الأولي والتكوين المهني والتأهيل</div>
+                        <div>وزارة التربية الوطنية والتعليم الأولي والرياضة</div>
                         <div>${escapeHtml(academy)} - ${escapeHtml(directorate)}</div>
                         <div>المؤسسة: <strong>${escapeHtml(schoolName)}</strong></div>
                     </div>

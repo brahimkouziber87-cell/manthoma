@@ -541,7 +541,7 @@
                 <div class="cert-border">
                     <div class="watermark-seal">🏆</div>
                     <div class="cert-header">
-                        <div class="cert-kingdom">المملكة المغربية - وزارة التربية الوطنية والتعليم الأولي والتكوين المهني والتأهيل</div>
+                        <div class="cert-kingdom">المملكة المغربية - وزارة التربية الوطنية والتعليم الأولي والرياضة</div>
                         <div class="cert-ministry">${escapeHtml(institutionName)} | مادة الرياضيات بالسلك الثانوي التأهيلي</div>
                         <div class="cert-main-title">🎖️ شهادة تنويه وتشجيع بالتقدم الدراسي 🎖️</div>
                         <div class="cert-subtitle">تقدير الجهد والمثابرة في تطوير التحصيل الدراسي لمادة الرياضيات</div>
@@ -1693,7 +1693,7 @@ ${teacherName}`;
                 <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #fde68a; padding-bottom: 5px; margin-bottom: 6px; font-size: 8.5pt;">
                     <div style="line-height: 1.4;">
                         <strong>المملكة المغربية</strong><br>
-                        <span style="color: #1e3a8a; font-weight: 800;">وزارة التربية الوطنية والتعليم الأولي والتكوين المهني والتأهيل</span><br>
+                        <span style="color: #1e3a8a; font-weight: 800;">وزارة التربية الوطنية والتعليم الأولي والرياضة</span><br>
                         <span>${escapeHtml(academy)} — ${escapeHtml(direction)}</span><br>
                         <strong>المؤسسة: ${escapeHtml(school)}</strong>
                     </div>
@@ -1763,7 +1763,7 @@ ${teacherName}`;
                 </div>
             </div>
             <div style="border-top: 1px solid #cbd5e1; padding-top: 3px; margin-top: 4px; display: flex; justify-content: space-between; font-size: 7.2pt; color: #64748b;">
-                <span>المملكة المغربية · وزارة التربية الوطنية والتعليم الأولي والتكوين المهني والتأهيل · نادي أولمبياد الرياضيات والتميز (${escapeHtml(school)})</span>
+                <span>المملكة المغربية · وزارة التربية الوطنية والتعليم الأولي والرياضة · نادي أولمبياد الرياضيات والتميز (${escapeHtml(school)})</span>
                 <span>وثيقة رسمية للإدارة التربوية والمديرية الإقليمية — A4</span>
             </div>
         </div>
@@ -1843,7 +1843,7 @@ ${teacherName}`;
             <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid #fde68a; padding-bottom:8px; font-size:9.5pt;">
                 <div style="text-align:right;">
                     <strong>المملكة المغربية</strong><br>
-                    وزارة التربية الوطنية والتعليم الأولي والتكوين المهني والتأهيل<br>
+                    وزارة التربية الوطنية والتعليم الأولي والرياضة<br>
                     ${escapeHtml(academy)} — ${escapeHtml(direction)}
                 </div>
                 <div style="font-size:24pt;">🏆</div>
