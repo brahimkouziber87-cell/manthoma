@@ -14110,3 +14110,51 @@ body.dark-mode #lessonLogView .sc-annual-lesson-card > div:first-child span[styl
         width: 100% !important;
     }
 }
+
+/* Application Owner Attribution Footer (Brahim KOUZIBER) */
+.app-owner-footer {
+    margin: 22px auto 10px auto;
+    padding: 10px 16px;
+    border-top: 1px solid #e2e8f0;
+    background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    font-size: 0.78rem;
+    color: #334155;
+}
+.app-owner-footer-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.app-owner-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 800;
+    color: #0f172a;
+}
+.app-owner-meta {
+    font-weight: 700;
+    color: #475569;
+    font-size: 0.74rem;
+}
+body.dark-mode .app-owner-footer {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    border-color: #334155;
+    color: #cbd5e1;
+}
+body.dark-mode .app-owner-badge {
+    color: #f8fafc;
+}
+body.dark-mode .app-owner-meta {
+    color: #94a3b8;
+}
+@media print {
+    .app-owner-footer {
+        display: none !important;
+    }
+}
+

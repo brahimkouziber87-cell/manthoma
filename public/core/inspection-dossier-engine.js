@@ -145,7 +145,7 @@
             generatedDate: new Date().toISOString().slice(0, 10),
             semesterLabel: semester === 's2' ? 'الأسدس الثاني' : 'الأسدس الأول',
             teacher: {
-                name: profile.name || 'أستاذ(ة) المادة',
+                name: profile.name || 'الأستاذ إبراهيم قزيبر (Brahim KOUZIBER)',
                 academy: profile.academy || 'الأكاديمية الجهوية للتربية والتكوين',
                 directorate: profile.directorate || 'المديرية الإقليمية',
                 school: profile.school || 'المؤسسة التعليمية',

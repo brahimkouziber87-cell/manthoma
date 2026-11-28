@@ -889,7 +889,7 @@
             academy: tp.academy || legacyInfo.academy || '....................',
             province: tp.directorate || tp.province || legacyInfo.province || '....................',
             school: tp.school || legacyInfo.school || '....................',
-            teacher: tp.name || legacyInfo.teacher || 'أستاذ المادة',
+            teacher: tp.name || legacyInfo.teacher || 'الأستاذ إبراهيم قزيبر',
             year: tp.academicYear || legacyInfo.year || (() => {
                 const now = new Date();
                 const y = now.getFullYear();

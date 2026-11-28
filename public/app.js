@@ -1918,8 +1918,8 @@
                 if (loginForm) loginForm.style.display = 'none';
                 const setupNameEl = document.getElementById('setupName');
                 const setupUserEl = document.getElementById('setupUsername');
-                if (setupNameEl && !setupNameEl.value && db.teacherProfile.name) setupNameEl.value = db.teacherProfile.name;
-                if (setupUserEl && !setupUserEl.value) setupUserEl.value = db.teacherProfile.username || db.teacherProfile.name || '';
+                if (setupNameEl && !setupNameEl.value) setupNameEl.value = db.teacherProfile.name || 'إبراهيم قزيبر';
+                if (setupUserEl && !setupUserEl.value) setupUserEl.value = db.teacherProfile.username || db.teacherProfile.name || 'Brahim KOUZIBER';
             } else {
                 if (setupForm) setupForm.style.display = 'none';
                 if (loginForm) loginForm.style.display = 'block';
@@ -1938,13 +1938,16 @@
             }
             const nameDisplay = document.getElementById('headerTeacherName');
             const nameText = document.getElementById('headerTeacherNameText');
-            const teacherName = (db && db.teacherProfile && db.teacherProfile.name && db.teacherProfile.name.trim() !== '') ? db.teacherProfile.name : 'أستاذ المادة';
+            const teacherName = (db && db.teacherProfile && db.teacherProfile.name && db.teacherProfile.name.trim() !== '') ? db.teacherProfile.name : 'إبراهيم قزيبر';
             if (nameText) {
                 nameText.textContent = `الأستاذ: ${teacherName}`;
             } else if (nameDisplay) {
                 nameDisplay.textContent = `الأستاذ: ${teacherName}`;
             }
-            if (nameDisplay) nameDisplay.style.display = 'inline-flex';
+            if (nameDisplay) {
+                nameDisplay.style.display = 'inline-flex';
+                nameDisplay.title = `${teacherName} (Brahim KOUZIBER)`;
+            }
             const yearText = document.getElementById('headerAcademicYearText');
             if (yearText) {
                 const year = (db && db.teacherProfile && db.teacherProfile.academicYear) || (typeof getCurrentAcademicYear === 'function' ? getCurrentAcademicYear() : '2026 / 2027');
@@ -59234,7 +59237,7 @@ ${log.notes || 'سير الحصة عادي'}
             const modal = document.getElementById('quickLockScreenModal');
             if (!modal) return;
             const tNameEl = document.getElementById('quickLockTeacherName');
-            const teacherName = (db && db.teacherProfile && db.teacherProfile.name) || 'الأستاذ(ة)';
+            const teacherName = (db && db.teacherProfile && db.teacherProfile.name && db.teacherProfile.name.trim() !== '') ? db.teacherProfile.name : 'إبراهيم قزيبر';
             if (tNameEl) tNameEl.textContent = `الأستاذ: ${teacherName}`;
             const statusNote = document.getElementById('quickLockStatusNote');
             if (statusNote) {

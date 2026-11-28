@@ -553,7 +553,7 @@
         } else if (hasSchoolLogo && tp.primaryHeaderImage === 'logo') {
             avatarContentHtml = `<img src="${tp.schoolLogoDataUrl}" alt="شعار المؤسسة" style="width: 100%; height: 100%; object-fit: contain; background: #ffffff; padding: 6px; box-sizing: border-box; border-radius: 20px;" />`;
         } else {
-            avatarContentHtml = `<span>${tp.name ? tp.name.trim().charAt(0) : 'أ'}</span>`;
+            avatarContentHtml = `<span>${tp.name ? tp.name.trim().charAt(0) : 'إ'}</span>`;
         }
 
         let html = `
@@ -646,13 +646,11 @@
                                 <!-- السطر 1: الاسم والدرجة والسلم -->
                                 <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px;">
                                     <h1 style="margin: 0; font-size: 1.55rem; font-weight: 900; color: #ffffff; letter-spacing: -0.4px;">
-                                        ${escapeHtml(tp.name)}
+                                        ${escapeHtml((tp.name && tp.name.trim()) ? tp.name : 'الأستاذ إبراهيم قزيبر')}
                                     </h1>
-                                    ${tp.nameFr ? `
-                                        <span style="font-size: 0.78rem; font-weight: 700; color: #94a3b8; font-family: sans-serif; background: rgba(255,255,255,0.06); padding: 2px 8px; border-radius: 6px;">
-                                            ${escapeHtml(tp.nameFr)}
-                                        </span>
-                                    ` : ''}
+                                    <span style="font-size: 0.78rem; font-weight: 700; color: #94a3b8; font-family: sans-serif; background: rgba(255,255,255,0.06); padding: 2px 8px; border-radius: 6px;">
+                                        ${escapeHtml((tp.nameFr && tp.nameFr.trim()) ? tp.nameFr : 'Brahim KOUZIBER')}
+                                    </span>
                                     <span style="background: rgba(37,99,235,0.25); border: 1px solid rgba(59,130,246,0.5); color: #93c5fd; font-size: 0.74rem; font-weight: 800; padding: 3px 10px; border-radius: 8px; display: inline-flex; align-items: center; gap: 5px;">
                                         <span data-lucide="user-check" data-size="13"></span>
                                         <span>${escapeHtml(tp.framework || 'أستاذ التعليم الثانوي التأهيلي')}</span>
