@@ -1676,9 +1676,490 @@
     };
 
     // =========================================================================
-    // 2. مولّد الهيكل الرباعي لكافة المسالك الأخرى من المقرر الوزاري
+    // 2. مولّد الهيكل الرباعي المطور لكافة المستويات والمسالك (12 مسلكاً — عربي وفرنسي BIOF)
     // =========================================================================
     const _generatedSyllabusCache = {};
+
+    const MATH_AR_TO_FR_PHRASES = [
+        ['تذكير بالنهايات والاشتقاق ودراسة الدوال الحدودية والجذرية', 'Rappels sur les limites, la dérivation et l\'étude des fonctions polynômes et rationnelles'],
+        ['معادلة المماس، إشارة المشتقة، جدول التغيرات، والتمثيل المبياني', 'Équation de la tangente, signe de la dérivée, tableau de variations et représentation graphique'],
+        ['تعريف وخاصيات الدالة ln والمعادلات والمتراجحات اللوغاريتمية', 'Définition et propriétés de la fonction ln, équations et inéquations logarithmiques'],
+        ['النهايات الاعتيادية ومشتقة الدالة ln∘u ودراسة دوال لوغاريتمية', 'Limites usuelles, dérivée de ln∘u et étude de fonctions logarithmiques'],
+        ['تعريف وخاصيات الدالة exp والمعادلات والمتراجحات الأسية', 'Définition et propriétés de la fonction exp, équations et inéquations exponentielles'],
+        ['النهايات الاعتيادية ومشتقة e^{u(x)} ودراسة وتمثيل دوال أسية', 'Limites usuelles, dérivée de exp(u) et étude de fonctions exponentielles'],
+        ['احتمال حدث، تساوي الاحتمالات، والعمليات على الأحداث', 'Probabilité d\'un événement, équiprobabilité et opérations sur les événements'],
+        ['الاحتمال الشرطي، استقلالية حدثين، والمتغير العشوائي', 'Probabilité conditionnelle, indépendance et variable aléatoire'],
+        ['العمليات المنطقية: النفي، العطف، الفصل، الاستلزام والتكافؤ', 'Opérations logiques : négation, conjonction, disjonction, implication et équivalence'],
+        ['الاستدلال بفصل الحالات والمثال المضاد', 'Raisonnement par disjonction des cas et par contre-exemple'],
+        ['تطبيقات التصغير والتكبير والسلم الهندسي والنسب المئوية', 'Applications de réduction, agrandissement, échelle géométrique et pourcentages'],
+        ['المميز Δ، جدول الإشارة، وحل نظمتي معادلتين خطيتين', 'Discriminant Δ, tableau de signes et résolution de systèmes linéaires'],
+        ['التمثيل المبياني، القيم القصوى والدنيا، ومعدل التغير', 'Représentation graphique, extremums et taux de variation'],
+        ['تمثيل الشلجم والهذلول والحل المبياني للمعادلات والمتراجحات', 'Représentation de la parabole et de l\'hyperbole et résolution graphique'],
+        ['الأساس، صيغة الحد العام، ومجموع حدود متتابعة', 'Raison, terme général et somme de termes consécutifs'],
+        ['استثمار المتتاليات في الأنماط الهندسية والإنشاءات', 'Exploitation des suites dans les motifs géométriques et constructions'],
+        ['استقامية النقط، التوازي والتعامد، والمسافة', 'Alignement des points, parallélisme, orthogonalité et distance'],
+        ['الإزاحة، التحاكي، التماثل، والدوران وتوظيفها في الزخرفة والتصميم', 'Translation, homothétie, symétrie et rotation appliquées au design'],
+        ['العمليات على النهايات وإزالة الأشكال غير المحددة البسيطة', 'Opérations sur les limites et levée des formes indéterminées'],
+        ['تفسير النهايات هندسياً باستنتاج المقاربات', 'Interprétation géométrique des limites et asymptotes'],
+        ['التأويل الهندسي للعدد المشتق وإنشاء المماس', 'Interprétation géométrique du nombre dérivé et construction de la tangente'],
+        ['مشتقات الدوال الحدودية والمتخاطة وجدول التغيرات', 'Dérivées des fonctions polynômes et homographiques et tableau de variations'],
+        ['مركز ومحور التماثل والمقاربات', 'Centre et axe de symétrie et asymptotes'],
+        ['رسم المنحنيات انطلاقاً من جدول التغيرات ونقط التقاطع', 'Tracé des courbes à partir du tableau de variations et points d\'intersection'],
+        ['تمثيل المكعب والهرم والأسطوانة والموشور وتوازي وتقاطع المستويات', 'Représentation en perspective du cube, pyramide, cylindre et positions relatives'],
+        ['حساب مساحات وحجوم المجسمات الاعتيادية وتطبيقاتها الفنية', 'Calcul des aires et volumes des solides usuels et applications artistiques'],
+        ['حساب عدد الإمكانيات في الوضعيات المتسلسلة', 'Dénombrement des possibilités dans des situations séquentielles'],
+        ['السحب بالتتابع بإحلال وبدون إحلال والسحب في آن واحد', 'Tirages successifs avec ou sans remise et tirage simultané'],
+        ['شجرة الاحتمالات، صيغة الاحتمالات الكلية، والمتغير العشوائي', 'Arbre pondéré, formule des probabilités totales et variable aléatoire'],
+        ['حساب المشتقات الاعتيادية وتحديد الفروع اللانهائية', 'Calcul des dérivées usuelles et détermination des branches infinies'],
+        ['دراسة الرتابة والمطاريف وإنشاء المنحنى (Cf)', 'Étude de la monotonie, extremums et tracé de la courbe (Cf)'],
+        ['نهايات التزايد المقارن وجدول التغيرات وإنشاء المنحنى المبياني', 'Limites de croissance comparée, tableau de variations et tracé graphique']
+    ];
+
+    const MATH_AR_TO_FR_TERMS = [
+        ['المجموعات العددية', 'Ensembles de nombres'],
+        ['الحساب المتجهي', 'Calcul vectoriel'],
+        ['الإسقاط في المستوى', 'Projection dans le plan'],
+        ['الترتيب في المجموعة', 'Ordre dans'],
+        ['الترتيب والمجالات', 'Ordre et intervalles'],
+        ['القيمة المطلقة', 'Valeur absolue'],
+        ['التقريبات العشرية', 'Approximations décimales'],
+        ['الحدوديات', 'Polynômes'],
+        ['القسمة الإقليدية', 'Division euclidienne'],
+        ['المعادلات والمتراجحات', 'Équations et inéquations'],
+        ['النظمات', 'Systèmes linéaires'],
+        ['المستقيم في المستوى', 'Droite dans le plan'],
+        ['معادلة ديكارتية', 'Équation cartésienne'],
+        ['تمثيل بارامتري', 'Représentation paramétrique'],
+        ['الحساب المثلثي', 'Calcul trigonométrique'],
+        ['الدائرة المثلثية', 'Cercle trigonométrique'],
+        ['الأفصول المنحني', 'Abscisse curviligne'],
+        ['النسب المثلثية', 'Rapports trigonométriques'],
+        ['عموميات حول الدوال', 'Généralités sur les fonctions'],
+        ['مجموعة التعريف', 'Ensemble de définition'],
+        ['الزوجية والدورية', 'Parité et périodicité'],
+        ['الزوجية', 'Parité'],
+        ['رتابة دالة', 'Monotonie d\'une fonction'],
+        ['تغيرات دالة', 'Variations d\'une fonction'],
+        ['معدل التغير', 'Taux de variation'],
+        ['القيم القصوى والدنيا', 'Valeurs maximales et minimales'],
+        ['المطاريف', 'Extremums'],
+        ['الشلجم', 'Parabole'],
+        ['الهذلول', 'Hyperbole'],
+        ['التحويلات الاعتيادية', 'Transformations usuelles'],
+        ['التحويلات الهندسية', 'Transformations géométriques'],
+        ['الإزاحة', 'Translation'],
+        ['التحاكي', 'Homothétie'],
+        ['الدوران', 'Rotation'],
+        ['التماثل المحوري', 'Symétrie axiale'],
+        ['التماثل المركزي', 'Symétrie centrale'],
+        ['الجداء السلمي', 'Produit scalaire'],
+        ['مبرهنة الكاشي', 'Théorème d\'Al-Kashi'],
+        ['مبرهنة المتوسط', 'Théorème de la médiane'],
+        ['الهندسة الفضائية', 'Géométrie dans l\'espace'],
+        ['الأوضاع النسبية', 'Positions relatives'],
+        ['التوازي والتعامد', 'Parallélisme et orthogonalité'],
+        ['المساحات والحجوم', 'Aires et volumes'],
+        ['الإحصاء', 'Statistiques'],
+        ['الحصيص المتراكم', 'Effectif cumulé'],
+        ['التردد المتراكم', 'Fréquence cumulée'],
+        ['المعدل الحسابي', 'Moyenne arithmétique'],
+        ['القيمة الوسطية', 'Médiane'],
+        ['المنوال', 'Mode'],
+        ['المغايرة', 'Variance'],
+        ['الانحراف الطرازي', 'Écart-type'],
+        ['مبادئ في المنطق', 'Notions de logique'],
+        ['العبارات', 'Propositions'],
+        ['العبارة', 'Proposition'],
+        ['الدالة العبارية', 'Fonction propositionnelle'],
+        ['الدوال العبارية', 'Fonctions propositionnelles'],
+        ['المكممات', 'Quantificateurs'],
+        ['العمليات المنطقية', 'Opérations logiques'],
+        ['الاستلزام', 'Implication'],
+        ['التكافؤ', 'Équivalence'],
+        ['أنماط الاستدلال', 'Types de raisonnement'],
+        ['الاستدلال بالترجع', 'Raisonnement par récurrence'],
+        ['الاستدلال بالخلف', 'Raisonnement par l\'absurde'],
+        ['الاستدلال بفصل الحالات', 'Disjonction des cas'],
+        ['المثال المضاد', 'Contre-exemple'],
+        ['الاستلزام المضاد للعكس', 'Contraposée'],
+        ['المجموعات والتطبيقات', 'Ensembles et applications'],
+        ['التباين', 'Injectivité'],
+        ['الشمول', 'Surjectivité'],
+        ['التقابل', 'Bijectivité'],
+        ['المرجح في المستوى', 'Barycentre dans le plan'],
+        ['خاصية التجميعية', 'Propriété d\'associativité'],
+        ['تحليلاتية الجداء السلمي', 'Produit scalaire analytique'],
+        ['معادلة الدائرة', 'Équation du cercle'],
+        ['المتتاليات العددية', 'Suites numériques'],
+        ['المتتالية الحسابية', 'Suite arithmétique'],
+        ['المتتالية الهندسية', 'Suite géométrique'],
+        ['المتتاليات الحسابية والهندسية', 'Suites arithmétiques et géométriques'],
+        ['المتتاليات المكفوفة', 'Suites bornées'],
+        ['المتتاليات الترجعية', 'Suites récurrentes'],
+        ['مصاديق التقارب', 'Critères de convergence'],
+        ['نهاية متتالية', 'Limite d\'une suite'],
+        ['نهاية دالة عددية', 'Limite d\'une fonction numérique'],
+        ['النهايات والاتصال', 'Limites et continuité'],
+        ['الاتصال في نقطة', 'Continuité en un point'],
+        ['الاتصال على مجال', 'Continuité sur un intervalle'],
+        ['مبرهنة القيم الوسيطية', 'Théorème des valeurs intermédiaires (TVI)'],
+        ['الدالة العكسية', 'Fonction réciproque'],
+        ['الجذر من الرتبة', 'Racine n-ième'],
+        ['الاشتقاق ودراسة الدوال', 'Dérivation et étude des fonctions'],
+        ['قابلية الاشتقاق', 'Dérivabilité'],
+        ['العدد المشتق', 'Nombre dérivé'],
+        ['معادلة المماس', 'Équation de la tangente'],
+        ['الدالة المشتقة', 'Fonction dérivée'],
+        ['مبرهنة رول', 'Théorème de Rolle'],
+        ['التزايدات المنتهية', 'Accroissements finis (TAF)'],
+        ['جدول التغيرات', 'Tableau de variations'],
+        ['الفروع اللانهائية', 'Branches infinies'],
+        ['المقاربات', 'Asymptotes'],
+        ['نقط الانعطاف', 'Points d\'inflexion'],
+        ['التقعر', 'Concavité'],
+        ['التمثيل المبياني', 'Représentation graphique'],
+        ['الإنشاء المبياني', 'Construction graphique'],
+        ['الدوال الأصلية', 'Fonctions primitives'],
+        ['الدالة الأصلية', 'Fonction primitive'],
+        ['الدالة اللوغاريتمية النبيرية', 'Fonction logarithme népérien'],
+        ['الدوال اللوغاريتمية', 'Fonctions logarithmes'],
+        ['الدالة الأسية النبيرية', 'Fonction exponentielle népérienne'],
+        ['الدوال الأسية', 'Fonctions exponentielles'],
+        ['الأعداد العقدية', 'Nombres complexes'],
+        ['الشكل الجبري', 'Forme algébrique'],
+        ['الشكل المثلثي', 'Forme trigonométrique'],
+        ['الترميز الأسي', 'Notation exponentielle'],
+        ['المرافق والمعيار والعمدة', 'Conjugué, module et argument'],
+        ['صيغة موافر', 'Formule de Moivre'],
+        ['صيغتا أولير', 'Formules d\'Euler'],
+        ['الجذور النونية', 'Racines n-ièmes'],
+        ['المعادلات التفاضلية', 'Équations différentielles'],
+        ['الحساب التكاملي', 'Calcul intégral'],
+        ['المكاملة بالأجزاء', 'Intégration par parties'],
+        ['المكاملة بتغيير المتغير', 'Intégration par changement de variable'],
+        ['علاقة شال', 'Relation de Chasles'],
+        ['القيمة المتوسطة', 'Valeur moyenne'],
+        ['حساب المساحات والحجوم', 'Calcul d\'aires et de volumes'],
+        ['الجداء المتجهي', 'Produit vectoriel'],
+        ['الفلكة', 'Sphère'],
+        ['التعداد', 'Dénombrement'],
+        ['المبدأ الأساسي للتعداد', 'Principe fondamental du dénombrement'],
+        ['شجرة الاختيارات', 'Arbre des choix'],
+        ['الترتيبات', 'Arrangements'],
+        ['التبديلات', 'Permutations'],
+        ['التأليفات', 'Combinaisons'],
+        ['حساب الاحتمالات', 'Calcul des probabilités'],
+        ['الاحتمال الشرطي', 'Probabilité conditionnelle'],
+        ['شجرة الاحتمالات', 'Arbre de probabilités'],
+        ['صيغة الاحتمالات الكلية', 'Formule des probabilités totales'],
+        ['استقلالية حدثين', 'Indépendance de deux événements'],
+        ['المتغير العشوائي', 'Variable aléatoire'],
+        ['المتغيرات العشوائية', 'Variables aléatoires'],
+        ['الأمل الرياضي', 'Espérance mathématique'],
+        ['القانون الحدي', 'Loi binomiale'],
+        ['الحسابيات في', 'Arithmétique dans'],
+        ['الموافقة بترديد', 'Congruence modulo'],
+        ['الأعداد الأولية', 'Nombres premiers'],
+        ['القاسم المشترك الأكبر', 'PGCD'],
+        ['المضاعف المشترك الأصغر', 'PPCM'],
+        ['مبرهنة بيزو', 'Théorème de Bézout'],
+        ['مبرهنة غوص', 'Théorème de Gauss'],
+        ['مبرهنة فيرما', 'Théorème de Fermat'],
+        ['البنيات الجبرية', 'Structures algébriques'],
+        ['قانون التركيب الداخلي', 'Loi de composition interne'],
+        ['الزمرة', 'Groupe'],
+        ['الحلقة', 'Anneau'],
+        ['الجسم', 'Corps'],
+        ['الفضاءات المتجهية', 'Espaces vectoriels'],
+        ['المصفوفات', 'Matrices'],
+        ['العمليات على المصفوفات', 'Opérations sur les matrices'],
+        ['محددة مصفوفة', 'Déterminant d\'une matrice'],
+        ['مقلوب مصفوفة', 'Inverse d\'une matrice'],
+        ['الرياضيات المالية', 'Mathématiques financières'],
+        ['الفوائد البسيطة', 'Intérêts simples'],
+        ['الفوائد المركبة', 'Intérêts composés'],
+        ['الدفعات', 'Annuités'],
+        ['استهلاك القروض', 'Amortissement des emprunts'],
+        ['الكلفة الكلية والحدية', 'Coût total et coût marginal'],
+        ['الربح الأقصى', 'Profit maximal'],
+        ['فائض المستهلك وفائض المنتج', 'Surplus du consommateur et du producteur'],
+        ['التناسبية', 'Proportionnalité'],
+        ['النسب المئوية', 'Pourcentages'],
+        ['التمثيل بالمنظور', 'Représentation en perspective']
+    ];
+
+    function translateMathTextToFrench(arText, fallbackFrTitle, idx) {
+        const raw = String(arText || '').trim();
+        if (!raw) return fallbackFrTitle || `Section ${idx || 1}`;
+        if (!/[\u0600-\u06FF]/.test(raw)) return raw;
+
+        for (let i = 0; i < MATH_AR_TO_FR_PHRASES.length; i++) {
+            const [arP, frP] = MATH_AR_TO_FR_PHRASES[i];
+            if (raw.includes(arP)) return frP;
+        }
+
+        const matchedTerms = [];
+        for (let i = 0; i < MATH_AR_TO_FR_TERMS.length; i++) {
+            const [arT, frT] = MATH_AR_TO_FR_TERMS[i];
+            if (raw.includes(arT) && !matchedTerms.includes(frT)) {
+                matchedTerms.push(frT);
+            }
+        }
+
+        const mathTokens = (raw.match(/[A-Za-z0-9_^{}\[\]()+=<>≤≥≠±∞Δℝℤℚℕℂ'∘\/·-]+/g) || [])
+            .map(t => t.trim())
+            .filter(t => t.length >= 2 || /[ℝℤℚℕℂΔ]/.test(t));
+
+        if (matchedTerms.length > 0) {
+            const base = matchedTerms.slice(0, 3).join(', ');
+            const extraMath = mathTokens.filter(tok => !base.includes(tok)).slice(0, 2).join(' ; ');
+            return extraMath ? `${base} (${extraMath})` : base;
+        }
+
+        if (fallbackFrTitle) {
+            const extraMath = mathTokens.slice(0, 2).join(' ; ');
+            return extraMath
+                ? `${fallbackFrTitle} — Volet ${idx || 1} (${extraMath})`
+                : `${fallbackFrTitle} — Axe ${idx || 1}`;
+        }
+
+        return `Notions fondamentales et applications — Volet ${idx || 1}`;
+    }
+
+    function buildPart1StartupForTrack(levelKey, effLang) {
+        const cur = window.MOROCCAN_SECONDARY_MATH_CURRICULUM || {};
+        const trackObj = cur[levelKey];
+        const baseList = (OFFICIAL_PARTS_TEMPLATES.startup && (OFFICIAL_PARTS_TEMPLATES.startup[effLang] || OFFICIAL_PARTS_TEMPLATES.startup.ar)) || [];
+        if (!trackObj) return baseList;
+
+        const isFr = effLang === 'fr';
+        const trackLabel = isFr ? (trackObj.frenchName || trackObj.shortName || levelKey) : (trackObj.name || trackObj.shortName || levelKey);
+        const wkHours = Number(trackObj.weeklyHours) || 4;
+        const coeff = Number(trackObj.coefficient) || 4;
+        const numExams = Number(trackObj.numberOfExams) || 3;
+        const examDur = Number(trackObj.examDurationHours) || 2;
+
+        let prereqScopeAr = 'مكتسبات السلك الإعدادي (الحساب العددي، المعادلات، الدوال الخطية والتآلفية، مبرهنة فيتاغورس وطاليس)';
+        let prereqScopeFr = 'Acquis du cycle collégial (calcul numérique, équations, fonctions affines, théorèmes de Pythagore et Thalès)';
+        if (String(levelKey).startsWith('1BAC')) {
+            prereqScopeAr = 'مكتسبات الجذع المشترك (المجموعات العددية، الحدوديات، المعادلات والمتراجحات، الحساب المتجهي والمثلثي، عموميات الدوال)';
+            prereqScopeFr = 'Prérequis du Tronc Commun (ensembles de nombres, polynômes, équations, calcul vectoriel et trigonométrique, fonctions)';
+        } else if (String(levelKey).startsWith('2BAC')) {
+            prereqScopeAr = 'مكتسبات السنة الأولى بكالوريا (المنطق، المتتاليات، النهايات، الاشتقاق، دراسة الدوال، والتعداد)';
+            prereqScopeFr = 'Prérequis de la 1ère Bac (logique, suites, limites, dérivation, étude de fonctions et dénombrement)';
+        }
+
+        return [
+            {
+                id: isFr ? 'part1_startup_fr' : 'part1_startup_ar',
+                semester: 's1',
+                order: 0,
+                title: isFr
+                    ? `Partie 1 : Rentrée scolaire et Évaluation diagnostique (${trackObj.shortName || levelKey})`
+                    : `الجزء الأول: انطلاق السنة الدراسية والتقويم التشخيصي (${trackObj.shortName || levelKey})`,
+                axes: [
+                    {
+                        id: 'ax_1',
+                        title: isFr
+                            ? `1. Dispositions d'ouverture et contrat didactique — ${trackLabel}`
+                            : `1. الإجراءات الافتتاحية والتعاقد الديداكتيكي — ${trackLabel}`,
+                        paragraphs: [
+                            {
+                                id: 'p_1',
+                                title: isFr ? '1) Prise de service et présentation du curriculum officiel' : '1) الالتحاق وتقديم البرنامج السنوي الرسمي',
+                                items: isFr
+                                    ? [
+                                        'Prise de service, signature du PV de rentrée et réunions de coordination pédagogique',
+                                        `Accueil des élèves et présentation du programme annuel (${wkHours}h/semaine — Coefficient ${coeff})`,
+                                        'Présentation des fournitures scolaires, gestion du cahier de cours et d\'exercices'
+                                    ]
+                                    : [
+                                        'الالتحاق بمقر العمل وتوقيع محضر الدخول واجتماعات التنسيق التربوي',
+                                        `استقبال التلاميذ وتقديم البرنامج السنوي الرسمي (${wkHours} س أسبوعياً — المعامل ${coeff})`,
+                                        'تحديد المستلزمات الدراسية وتنظيم دفتر الدروس ودفتر التمارين'
+                                    ]
+                            },
+                            {
+                                id: 'p_2',
+                                title: isFr ? '2) Contrat didactique et modalités d\'évaluation (Note 142-08)' : '2) التعاقد الديداكتيكي وضوابط التقويم (المذكرة 142-08)',
+                                items: isFr
+                                    ? [
+                                        `Présentation du système de contrôle continu : ${numExams} DS par semestre (${examDur}h par DS) et Devoirs Libres (DL)`,
+                                        'Explication des niveaux d\'habiletés du cadre référentiel (N1 : 45%-55%, N2 : 30%-40%, N3 : 10%-20%)',
+                                        'Méthodologie de rédaction mathématique rigoureuse et participation active en classe'
+                                    ]
+                                    : [
+                                        `توضيح نظام المراقبة المستمرة: ${numExams} فروض محروسة في كل أسدس (${examDur} س للفرض) مع الفروض المنزلية`,
+                                        'شرح المستويات المهارية للإطار المرجعي (م1: تطبيق مباشر، م2: استحضار وتوليف، م3: توليف وحل مسائل)',
+                                        'التعاقد حول منهجية التحرير الرياضي السليم والمشاركة الصفية الفعالة'
+                                    ]
+                            }
+                        ]
+                    },
+                    {
+                        id: 'ax_2',
+                        title: isFr
+                            ? '2. Évaluation diagnostique et soutien préventif (Note 142-08)'
+                            : '2. التقويم التشخيصي والدعم الاستدراكي الوقائي (المذكرة 142-08)',
+                        paragraphs: [
+                            {
+                                id: 'p_1',
+                                title: isFr ? '1) Passation et analyse du test diagnostique' : '1) تمرير وتصحيح واستثمار رائز التقويم التشخيصي',
+                                items: isFr
+                                    ? [
+                                        `Passation du test diagnostique ciblant : ${prereqScopeFr}`,
+                                        'Correction collective au tableau et analyse diagnostique des erreurs fréquentes',
+                                        'Dépouillement statistique, catégorisation des élèves selon les lacunes et élaboration du plan de soutien'
+                                    ]
+                                    : [
+                                        `تمرير رائز التقويم التشخيصي حول: ${prereqScopeAr}`,
+                                        'تصحيح جماعي تفاعلي على السبورة وتشخيص الأخطاء والتمثلات الشائعة',
+                                        'تفريغ وإحصاء النتائج وتفييء المتعلمين حسب مواطن التعثر وبناء خطة الدعم'
+                                    ]
+                            },
+                            {
+                                id: 'p_2',
+                                title: isFr ? '2) Séances de remédiation et consolidation des prérequis' : '2) حصص التذكير وتثبيت المكتسبات القبلية الضرورية',
+                                items: isFr
+                                    ? [
+                                        'Séance de rappel et remédiation sur le calcul algébrique, équations, inéquations et signes',
+                                        'Séance de consolidation sur les fonctions, représentations graphiques et configurations géométriques',
+                                        'Bilan de la phase diagnostique et lancement officiel du premier chapitre du semestre 1'
+                                    ]
+                                    : [
+                                        'حصة تذكير ومعالجة في الحساب الجبري والمعادلات والمتراجحات وجداول الإشارة',
+                                        'حصة دعم وتثبيت في الدوال العددية والتمثيل المبياني والهندسة المستوية/التحليلية',
+                                        'تقويم أثر الدعم الوقائي والشروع الرسمي في أول درس من مقرر الأسدس الأول'
+                                    ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        ];
+    }
+
+    function buildPart4AnnexForTrack(levelKey, effLang) {
+        const cur = window.MOROCCAN_SECONDARY_MATH_CURRICULUM || {};
+        const trackObj = cur[levelKey];
+        const baseList = (OFFICIAL_PARTS_TEMPLATES.annex && (OFFICIAL_PARTS_TEMPLATES.annex[effLang] || OFFICIAL_PARTS_TEMPLATES.annex.ar)) || [];
+        if (!trackObj) return baseList;
+
+        const isFr = effLang === 'fr';
+        const domains = (trackObj.cadreReferentiel && Array.isArray(trackObj.cadreReferentiel.domains))
+            ? trackObj.cadreReferentiel.domains.map(d => d.name).join('، ')
+            : 'التحليل والجبر والهندسة والاحتمالات';
+
+        const is2Bac = String(levelKey).startsWith('2BAC');
+        const is1BacRegional = ['1BAC_LSH', '1BAC_ECO', '1BAC_ARTS'].includes(levelKey);
+        const examPrepAr = is2Bac
+            ? 'حصص المراجعة الشاملة والتحضير للامتحان الوطني الموحد للبكالوريا وفق الإطار المرجعي المحين'
+            : (is1BacRegional
+                ? 'حصص المراجعة المركزة والتحضير للامتحان الجهوي الموحد للسنة الأولى بكالوريا وفق الإطار المرجعي'
+                : 'حصص التوليف والمراجعة المرحلية وتثبيت الكفايات الأساسية استعداداً للانتقال السلس للمستوى الموالي');
+        const examPrepFr = is2Bac
+            ? 'Séances de révision générale et préparation à l\'Examen National Unifié du Baccalauréat selon le Cadre Référentiel'
+            : (is1BacRegional
+                ? 'Séances de révision ciblée et préparation à l\'Examen Régional Unifié (1ère Bac) selon le Cadre Référentiel'
+                : 'Séances de synthèse semestrielle et consolidation des compétences fondamentales pour le niveau suivant');
+
+        return [
+            {
+                id: isFr ? 'part4_annex_fr' : 'part4_annex_ar',
+                semester: 's1',
+                order: 99,
+                title: isFr
+                    ? `Partie 4 : Annexe pédagogique, Soutien et Activités intégrées (${trackObj.shortName || levelKey})`
+                    : `الجزء الرابع: الملحق التربوي، الدعم، والأنشطة المندمجة (${trackObj.shortName || levelKey})`,
+                axes: [
+                    {
+                        id: 'ax_1',
+                        title: isFr
+                            ? `1. Soutien pédagogique, remédiation et préparation aux examens (${trackObj.shortName || levelKey})`
+                            : `1. الدعم التربوي والمعالجة والتحضير للامتحانات (${trackObj.shortName || levelKey})`,
+                        paragraphs: [
+                            {
+                                id: 'p_1',
+                                title: isFr ? '1) Soutien intégré post-DS et remédiation par groupes de besoin' : '1) الدعم المندمج بعد الفروض والمعالجة حسب فئات الحاجة',
+                                items: isFr
+                                    ? [
+                                        'Séance de soutien et remédiation ciblée suite à l\'analyse des erreurs des Devoirs Surveillés',
+                                        'Séance de rattrapage et accompagnement méthodologique pour les élèves en difficulté',
+                                        `Consolidation des domaines du programme (${trackObj.shortName || levelKey})`
+                                    ]
+                                    : [
+                                        'حصة دعم ومعالجة مركزة للتعثرات المرصودة بعد تصحيح الفروض المحروسة',
+                                        'حصة دعم استدراكية ومواكبة منهجية للمتعلمين المتعثرين',
+                                        `تثبيت المجالات المضمونية للمسلك (${domains})`
+                                    ]
+                            },
+                            {
+                                id: 'p_2',
+                                title: isFr ? '2) Synthèse, annales et préparation aux épreuves' : '2) المراجعة التوليفية واشتغال على نماذج الامتحانات الإشهادية',
+                                items: isFr
+                                    ? [
+                                        examPrepFr,
+                                        'Résolution commentée de sujets types et problèmes de synthèse (habiletés N2 et N3)',
+                                        'Entraînement à la gestion du temps et à la rédaction mathématique conforme au barème officiel'
+                                    ]
+                                    : [
+                                        examPrepAr,
+                                        'حل ومناقشة مواضيع نموذجية ومسائل توليفية (المستويان المهاريان م2 وم3)',
+                                        'تدريب المتعلمين على تدبير زمن الإنجاز ومنهجية التحرير وفق سلم التنقيط الرسمي'
+                                    ]
+                            }
+                        ]
+                    },
+                    {
+                        id: 'ax_2',
+                        title: isFr
+                            ? '2. Activités intégrées, Olympiades et TICE (GeoGebra / LaTeX)'
+                            : '2. الأنشطة المندمجة، أولمبياد الرياضيات، وإدماج تكنولوجيا المعلومات (TICE)',
+                        paragraphs: [
+                            {
+                                id: 'p_1',
+                                title: isFr ? '1) Olympiades de mathématiques, club scientifique et outils numériques' : '1) أولمبياد الرياضيات والنادي العلمي والبرمجيات التفاعلية',
+                                items: isFr
+                                    ? [
+                                        'Encadrement des élèves excellents pour les Olympiades de Mathématiques et concours scientifiques',
+                                        'Exploitation de GeoGebra pour la visualisation dynamique des courbes, suites et configurations géométriques',
+                                        'Activités du club scientifique, histoire des mathématiques et modélisation appliquée'
+                                    ]
+                                    : [
+                                        'تأطير وتدريب التلاميذ المتفوقين للمشاركة في أولمبياد الرياضيات والمباريات العلمية',
+                                        'توظيف برمجية GeoGebra في التجريب والملاحظة الهندسية والتمثيل الديناميكي للدوال والمتتاليات',
+                                        'أنشطة النادي العلمي، تاريخ الرياضيات، والنمذجة الرياضية التطبيقية'
+                                    ]
+                            }
+                        ]
+                    },
+                    {
+                        id: 'ax_3',
+                        title: isFr
+                            ? '3. Conseils pédagogiques et suivi administratif (Note 155 & Note 142-08)'
+                            : '3. المجالس التربوية والتتبع الإداري والتفتيشي (المذكرة 155 والمذكرة 142-08)',
+                        paragraphs: [
+                            {
+                                id: 'p_1',
+                                title: isFr ? '1) Coordination pédagogique, conseils de classe et visas d\'inspection' : '1) التنسيق التربوي ومجالس الأقسام وتأشير الإدارة والتفتيش',
+                                items: isFr
+                                    ? [
+                                        'Réunion de coordination de l\'équipe pédagogique de mathématiques (harmonisation de la progression et des DS)',
+                                        'Participation aux conseils de classe et analyse périodique des résultats scolaires',
+                                        'Présentation du cahier de textes au contrôle administratif et aux visites d\'inspection pédagogique'
+                                    ]
+                                    : [
+                                        'اجتماع الفريق التربوي لمادة الرياضيات لتنسيق التدرج السنوي وتوحيد مواصفات الفروض',
+                                        'المشاركة في مجالس الأقسام وتحليل النتائج الدورية للأسدس الأول والثاني',
+                                        'تقديم دفتر النصوص للمراقبة الإدارية الدورية والتأشير التربوي للسيد المفتش'
+                                    ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        ];
+    }
 
     function buildPart3ExamsForTrack(levelKey, effLang) {
         const cur = window.MOROCCAN_SECONDARY_MATH_CURRICULUM || {};
@@ -1700,7 +2181,10 @@
                 const hwCorrWkLabel = formatWeekBadge(ex.homeworkCorrectionWeek, isFr);
                 const corrWkLabel = formatWeekBadge(ex.correctionWeek, isFr);
                 const durH = Number(ex.durationHours) || Number(trackObj.examDurationHours) || 2;
-                const topicsInfo = ex.topics ? (isFr ? `Contenus : ${ex.topics}` : `المضامين: ${ex.topics}`) : '';
+                const topicsText = ex.topics
+                    ? (isFr ? translateMathTextToFrench(ex.topics, 'Chapitres évalués', exNum) : ex.topics)
+                    : '';
+                const topicsInfo = topicsText ? (isFr ? `Contenus : ${topicsText}` : `المضامين: ${topicsText}`) : '';
                 const weightsInfo = ex.officialWeights ? (isFr ? `Barème (Note 142-08) : ${ex.officialWeights}` : `الأوزان (المذكرة 142-08): ${ex.officialWeights}`) : '';
                 const subHeader = [topicsInfo, weightsInfo].filter(Boolean).join(' — ');
                 return {
@@ -1795,12 +2279,121 @@
         });
     }
 
+    function buildDidacticItemsForParagraph(paraTextAr, pIdx, totalParas, isLastAxis, levelKey, effLang) {
+        const isFr = effLang === 'fr';
+        const txt = String(paraTextAr || '');
+        const isGeom = /متجه|إسقاط|مستقيم|هندسة|تحويل|إزاحة|تحاكي|دوران|سلمي|دائرة|مرجح|فضاء|فلكة|منظور|عقدية|مبيان/.test(txt);
+        const isAnalysis = /دالة|دوال|نهايات|نهاية|اتصال|اشتقاق|مشتق|مماس|تغيرات|مقارب|لوغاريتم|أسية|أصلية|تكامل|تفاضلية/.test(txt);
+        const isProbStat = /إحصاء|تعداد|احتمال|سحب|شجرة|عشوائي|معدل|مغايرة|ترتيبات|تأليفات/.test(txt);
+        const isAlgLogic = /منطق|عبار|مكمم|استدلال|ترجع|حسابيات|موافق|أولي|زمرة|حلقة|جسم|فضاءات|مصفوف|حدوديات|معادل|متراجح|نظم/.test(txt);
+        const isEcoFin = /مالي|فوائد|دفعات|قروض|كلفة|ربح|اقتصاد|فائض/.test(txt);
+
+        const items = [];
+        if (pIdx === 0) {
+            items.push(isFr ? 'Activité préparatoire et construction du concept' : 'نشاط بنائي واستكشاف المفهوم');
+            items.push(isFr ? 'Définition, notations et vocabulaire mathématique' : 'تعريف وترميز ومصطلحات رياضية');
+        } else {
+            items.push(isFr ? 'Propriété fondamentale / Théorème' : 'خاصية أساسية / مبرهنة');
+            if (isAlgLogic || String(levelKey).includes('SM')) {
+                items.push(isFr ? 'Démonstration et étapes du raisonnement' : 'البرهان الرياضي ومراحل الاستدلال');
+            } else {
+                items.push(isFr ? 'Explication, remarques et cas particuliers' : 'توضيح وملاحظات وحالات خاصة');
+            }
+        }
+
+        if (isGeom) {
+            items.push(isFr ? 'Figure géométrique, construction et interprétation' : 'الإنشاء الهندسي والتأويل في المستوى / الفضاء');
+        } else if (isAnalysis) {
+            items.push(isFr ? 'Interprétation graphique / Tableau de signes ou de variations' : 'التأويل المبياني وجدول الإشارة أو التغيرات');
+        } else if (isProbStat) {
+            items.push(isFr ? 'Schématisation (arbre / tableau) et calcul numérique' : 'النمذجة (شجرة الاختيارات / جدول) والحساب العددي');
+        } else if (isEcoFin) {
+            items.push(isFr ? 'Modélisation économique / financière et interprétation' : 'النمذجة المالية / الاقتصادية وتأويل النتائج');
+        } else {
+            items.push(isFr ? 'Exemple illustratif commenté' : 'مثال توضيحي مشروح');
+        }
+
+        items.push(isFr ? 'Application directe (Habileté N1 — Note 142-08)' : 'تطبيق مباشر على السبورة (المستوى المهاري م1)');
+
+        if (pIdx === totalParas - 1) {
+            items.push(
+                isLastAxis
+                    ? (isFr ? 'Exercices de synthèse et problèmes (Habiletés N2 / N3)' : 'سلسلة تمارين توليفية ومسائل (المستويان م2 / م3)')
+                    : (isFr ? 'Exercice d\'application et de consolidation (N2)' : 'تمرين تطبيقي وداعم لتثبيت المحور (م2)')
+            );
+        }
+        return items;
+    }
+
+    function decomposeAxisIntoParagraphs(ax, axIdx, totalAxes, ls, levelKey, effLang) {
+        const isFr = effLang === 'fr';
+        const rawTitleAr = String(ax.title || `المحور ${axIdx + 1}`).trim();
+        const rawDescAr = String(ax.desc || '').trim();
+        const lsFrTitle = ls.frenchTitle || ls.title || '';
+
+        let segmentsAr = rawDescAr
+            .split(/[،,;؛:]+/)
+            .map(s => s.replace(/^و\s+/, '').trim())
+            .filter(s => s.length >= 4);
+
+        if (segmentsAr.length < 2 && rawDescAr.length > 0) {
+            const conjParts = rawDescAr
+                .split(/\s+و(?=[اأإآبتثجحخدذرزسشصضطظعغفقكلمنهوي])/)
+                .map(s => s.trim())
+                .filter(s => s.length >= 5);
+            if (conjParts.length >= 2) {
+                segmentsAr = conjParts;
+            }
+        }
+
+        if (segmentsAr.length < 2) {
+            const titleSegments = rawTitleAr
+                .split(/[،,;؛]+|\s+و(?=[اأإآبتثجحخدذرزسشصضطظعغفقكلمنهوي])/)
+                .map(s => s.trim())
+                .filter(s => s.length >= 4);
+            if (titleSegments.length >= 2 && rawDescAr) {
+                segmentsAr = [
+                    `${titleSegments[0]} (${rawDescAr})`,
+                    `تطبيقات وتمارين حول ${titleSegments.slice(1).join(' و')}`
+                ];
+            } else {
+                const concept = rawDescAr || rawTitleAr;
+                segmentsAr = [
+                    `التأطير النظري، التعاريف والخاصيات الأساسية: ${concept}`,
+                    `تقنيات الحساب، التأويل، والتمارين التطبيقية: ${rawTitleAr}`
+                ];
+            }
+        }
+
+        const finalSegments = segmentsAr.slice(0, 4);
+        const isLastAxis = axIdx === totalAxes - 1;
+
+        return finalSegments.map((segAr, pIdx) => {
+            const cleanSegAr = segAr.replace(/^\d+[\)\-\.]\s*/, '').trim();
+            const segTitle = isFr
+                ? translateMathTextToFrench(cleanSegAr, lsFrTitle, pIdx + 1)
+                : cleanSegAr;
+
+            return {
+                id: `p_${pIdx + 1}`,
+                title: `${pIdx + 1}) ${segTitle}`,
+                items: buildDidacticItemsForParagraph(cleanSegAr, pIdx, finalSegments.length, isLastAxis, levelKey, effLang)
+            };
+        });
+    }
+
     function getStructuredLessonsForTrack(levelKey, lang, part) {
         const effLang = lang === 'fr' ? 'fr' : 'ar';
         const effPart = part || 'lessons';
 
+        if (effPart === 'startup') {
+            return applyCustomParagraphItems(buildPart1StartupForTrack(levelKey, effLang));
+        }
         if (effPart === 'exams') {
             return applyCustomParagraphItems(buildPart3ExamsForTrack(levelKey, effLang));
+        }
+        if (effPart === 'annex') {
+            return applyCustomParagraphItems(buildPart4AnnexForTrack(levelKey, effLang));
         }
 
         if (effPart !== 'lessons') {
@@ -1822,9 +2415,6 @@
         const trackObj = cur[levelKey] || cur.TCS || cur['2BAC_EXP'];
         if (!trackObj || !trackObj.semesters) return [];
 
-        const defaultStepsAr = ['نشاط تقديمي', 'تعريف', 'خاصيات', 'مثال', 'ملاحظة', 'تطبيق', 'تمارين'];
-        const defaultStepsFr = ['Activité', 'Définition', 'Propriétés', 'Exemple', 'Remarque', 'Application', 'Exercices'];
-
         const lessons = [];
         ['s1', 's2'].forEach(semKey => {
             const sem = trackObj.semesters[semKey];
@@ -1832,34 +2422,11 @@
             sem.lessons.forEach((ls, lsIdx) => {
                 const rawAxes = Array.isArray(ls.axes) ? ls.axes : [];
                 const builtAxes = rawAxes.map((ax, axIdx) => {
-                    const axTitle = ax.title || `المحور ${axIdx + 1}`;
-                    const descParts = String(ax.desc || '')
-                        .split(/[،,;]+/)
-                        .map(s => s.trim())
-                        .filter(s => s.length >= 4);
-
-                    const paragraphs = [];
-                    if (descParts.length >= 2) {
-                        descParts.slice(0, 4).forEach((subP, pIdx) => {
-                            const items = effLang === 'fr'
-                                ? (pIdx === 0 ? ['Activité', 'Définition', 'Exemple', 'Application'] : ['Propriété', 'Exemple', 'Remarque', 'Application'])
-                                : (pIdx === 0 ? ['نشاط', 'تعريف', 'مثال', 'تطبيق'] : ['خاصية / مبرهنة', 'مثال', 'ملاحظة', 'تطبيق']);
-                            if (pIdx === Math.min(descParts.length, 4) - 1 && axIdx === rawAxes.length - 1) {
-                                items.push(effLang === 'fr' ? 'Exercices de synthèse' : 'تمارين توليفية');
-                            }
-                            paragraphs.push({
-                                id: `p_${pIdx + 1}`,
-                                title: `${pIdx + 1}) ${subP}`,
-                                items
-                            });
-                        });
-                    } else {
-                        paragraphs.push({
-                            id: 'p_1',
-                            title: ax.desc ? `1) ${ax.desc}` : `1) ${axTitle}`,
-                            items: effLang === 'fr' ? [...defaultStepsFr] : [...defaultStepsAr]
-                        });
-                    }
+                    const rawTitleAr = ax.title || `المحور ${axIdx + 1}`;
+                    const axTitle = effLang === 'fr'
+                        ? translateMathTextToFrench(rawTitleAr, ls.frenchTitle || ls.title, axIdx + 1)
+                        : rawTitleAr;
+                    const paragraphs = decomposeAxisIntoParagraphs(ax, axIdx, rawAxes.length, ls, levelKey, effLang);
 
                     return {
                         id: `ax_${axIdx + 1}`,
@@ -1876,6 +2443,8 @@
                     frenchTitle: ls.frenchTitle || '',
                     arabicTitle: ls.title || '',
                     hours: ls.hours || ls.plannedHours || 8,
+                    competency: ls.competency || '',
+                    examTarget: ls.examTarget || '',
                     axes: builtAxes
                 });
             });
