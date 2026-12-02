@@ -2593,16 +2593,16 @@
         const trackLabel = getTrackLabelForLang(trackObj, levelKey, isFr);
         const domains = getTrackDomainsForLang(trackObj, isFr);
 
-        const is2Bac = String(levelKey).startsWith('2BAC');
-        const is1BacRegional = ['1BAC_LSH', '1BAC_ECO', '1BAC_ARTS'].includes(levelKey);
-        const examPrepAr = is2Bac
+        const is2BacNationalMath = ['2BAC_EXP', '2BAC_SM', '2BAC_ECO', '2BAC_ARTS'].includes(levelKey);
+        const is1BacRegionalMath = levelKey === '1BAC_LSH';
+        const examPrepAr = is2BacNationalMath
             ? 'حصص المراجعة الشاملة والتحضير للامتحان الوطني الموحد للبكالوريا وفق الإطار المرجعي المحين'
-            : (is1BacRegional
+            : (is1BacRegionalMath
                 ? 'حصص المراجعة المركزة والتحضير للامتحان الجهوي الموحد للسنة الأولى بكالوريا وفق الإطار المرجعي'
                 : 'حصص التوليف والمراجعة المرحلية وتثبيت الكفايات الأساسية استعداداً للانتقال السلس للمستوى الموالي');
-        const examPrepFr = is2Bac
+        const examPrepFr = is2BacNationalMath
             ? 'Séances de révision générale et préparation à l\'Examen National Unifié du Baccalauréat selon le Cadre Référentiel'
-            : (is1BacRegional
+            : (is1BacRegionalMath
                 ? 'Séances de révision ciblée et préparation à l\'Examen Régional Unifié (1ère Bac) selon le Cadre Référentiel'
                 : 'Séances de synthèse semestrielle et consolidation des compétences fondamentales pour le niveau suivant');
 
@@ -8241,12 +8241,13 @@
                 const line = rawLine.replace(/\*\*/g, '').trim();
                 if (!line) return;
 
+                const tMatch = line.match(titleLineRe) || (idx === 0 && line.match(mdH1Re));
+                if (tMatch) {
+                    const matchedTitle = String(tMatch[1] || '').trim();
+                    if (matchedTitle) detectedTitle = matchedTitle;
+                    return;
+                }
                 if (!detectedTitle) {
-                    const tMatch = line.match(titleLineRe) || (idx === 0 && line.match(mdH1Re));
-                    if (tMatch) {
-                        detectedTitle = String(tMatch[1] || '').trim();
-                        return;
-                    }
                     if (idx === 0 && !axisLineRe.test(line) && !paraLineRe.test(line) && line.length <= 95) {
                         detectedTitle = line.replace(/^#+\s*/, '').trim();
                         return;
@@ -8532,6 +8533,7 @@
                 if (keysToSave.length > 0) {
                     syncCheckedItemsToLessonLog(targetClass, adoptedLesson, keysToSave, {
                         date: options.date || document.getElementById('lessonLogDate')?.value || new Date().toISOString().slice(0, 10),
+                        sessionType: options.sessionType || '',
                         homework: options.homework || '',
                         notes: options.notes || 'تم استيراد الدرس واستخراج المحاور والفقرات آلياً واعتماده في دفتر النصوص',
                         lang: effLang,

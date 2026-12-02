@@ -14,6 +14,16 @@
     var _lastTranscriptionResult = null;
     var _activeScannerTargetMode = 'auto';
 
+    function getNormalizedClassNamesList() {
+        var rawClasses = (window.db && window.db.classes && typeof window.db.classes === 'object') ? window.db.classes : {};
+        if (Array.isArray(rawClasses)) {
+            return rawClasses
+                .map(function (c) { return typeof c === 'string' ? c.trim() : ((c && (c.name || c.id)) ? String(c.name || c.id).trim() : ''); })
+                .filter(Boolean);
+        }
+        return Object.keys(rawClasses);
+    }
+
     function getActiveClassNameForScanner() {
         var lessonLogView = document.getElementById('lessonLogView');
         var notesView = document.getElementById('notesView');
@@ -27,10 +37,8 @@
         }
         var nSelFallback = document.getElementById('notesClassSelect') || document.getElementById('lessonLogClassSelect') || document.getElementById('classSelect');
         if (nSelFallback && nSelFallback.value) return nSelFallback.value;
-        if (window.db && window.db.classes) {
-            var keys = Object.keys(window.db.classes);
-            if (keys.length > 0) return keys[0];
-        }
+        var keys = getNormalizedClassNamesList();
+        if (keys.length > 0) return keys[0];
         return '';
     }
 
@@ -41,11 +49,29 @@
         return [];
     }
 
+    function getStudentsForClass(className) {
+        if (!className || !window.db) return [];
+        var rawClasses = window.db.classes;
+        if (Array.isArray(rawClasses)) {
+            var foundCls = rawClasses.find(function (c) {
+                return c && typeof c === 'object' && (c.name === className || c.id === className);
+            });
+            if (foundCls && Array.isArray(foundCls.students)) return foundCls.students;
+        } else if (rawClasses && typeof rawClasses === 'object' && rawClasses[className]) {
+            var arr = extractStudentsArrayFromClass(rawClasses[className]);
+            if (arr.length > 0) return arr;
+        }
+        if (window.db.students && Array.isArray(window.db.students[className])) {
+            return window.db.students[className];
+        }
+        return [];
+    }
+
     function getClassStudentsNamesList(className) {
-        if (!className || !window.db || !window.db.classes) {
+        if (!className || !window.db) {
             return [];
         }
-        var students = extractStudentsArrayFromClass(window.db.classes[className]);
+        var students = getStudentsForClass(className);
         return students
             .map(function (s) { return s && s.name ? String(s.name).trim() : ''; })
             .filter(Boolean);
@@ -55,6 +81,7 @@
     var _previewExpandAllItems = true;
     var _previewSelectedCoords = new Set(); // 'aIdx:pIdx:iIdx'
     var _liveExtractDebounceTimer = null;
+    var _loadedOfficialLessonId = '';
 
     function escapeHtmlSafe(str) {
         return String(str == null ? '' : str)
@@ -97,9 +124,9 @@
         modal.style.cssText = 'display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.78); z-index: 100050; backdrop-filter: blur(5px); align-items: center; justify-content: center; padding: 14px; direction: rtl; font-family: "Cairo", sans-serif;';
 
         modal.innerHTML = [
-            '<div style="background: #ffffff; width: 100%; max-width: 1160px; max-height: 94vh; border-radius: 18px; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35); display: flex; flex-direction: column; overflow: hidden; border: 1.5px solid #cbd5e1;">',
+            '<div class="cms-modal-shell" style="background: #ffffff; width: 100%; max-width: 1160px; max-height: 94vh; border-radius: 18px; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35); display: flex; flex-direction: column; overflow: hidden; border: 1.5px solid #cbd5e1;">',
             '  <!-- Header -->',
-            '  <div style="padding: 14px 20px; background: linear-gradient(135deg, #0f172a 0%, #0f766e 52%, #1e3a8a 100%); color: #ffffff; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">',
+            '  <div class="cms-header-bar" style="padding: 14px 20px; background: linear-gradient(135deg, #0f172a 0%, #0f766e 52%, #1e3a8a 100%); color: #ffffff; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">',
             '    <div style="display: flex; align-items: center; gap: 10px;">',
             '      <span style="display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 10px; background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.28); font-size: 1.2rem;">📥</span>',
             '      <div>',
@@ -114,7 +141,7 @@
             '  </div>',
             '',
             '  <!-- Top Config Strip -->',
-            '  <div style="padding: 9px 20px; background: #f8fafc; border-bottom: 1px solid #e2e8f0; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;">',
+            '  <div class="cms-top-strip" style="padding: 9px 20px; background: #f8fafc; border-bottom: 1px solid #e2e8f0; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;">',
             '    <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">',
             '      <label style="font-size: 0.77rem; font-weight: 800; color: #334155;">القسم المستهدف:</label>',
             '      <select id="cameraScannerClassSelect" onchange="window.onScannerClassOrSemesterChanged()" style="padding: 5px 10px; border-radius: 8px; border: 1.5px solid #cbd5e1; font-weight: 800; font-size: 0.81rem; color: #0f172a; background: #ffffff; font-family: inherit;"></select>',
@@ -147,16 +174,16 @@
             '  </div>',
             '',
             '  <!-- Body: 2 Columns on Desktop (Source Left + Rich Interactive Preview Right) -->',
-            '  <div style="padding: 14px 20px; overflow-y: auto; flex: 1; display: grid; grid-template-columns: minmax(330px, 0.92fr) minmax(420px, 1.35fr); gap: 16px; align-items: start;">',
+            '  <div class="cms-body-grid" style="padding: 14px 20px; overflow-y: auto; flex: 1; display: grid; grid-template-columns: minmax(330px, 0.92fr) minmax(420px, 1.35fr); gap: 16px; align-items: start;">',
             '    <!-- Column 1: Lesson Text/File Importer, Official Preset Loader & Camera Viewport -->',
-            '    <div style="background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 13px; display: flex; flex-direction: column; gap: 10px;">',
+            '    <div class="cms-source-col" style="background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 13px; display: flex; flex-direction: column; gap: 10px;">',
             '      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;">',
             '        <span style="font-size: 0.83rem; font-weight: 900; color: #0f172a;">1️⃣ مصدر الدرس (نص مهيكل / مقرر رسمي / ملف / كاميرا)</span>',
             '        <span id="cameraScannerStatusBadge" style="font-size: 0.71rem; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: #e2e8f0; color: #475569;">جاهز للاستيراد</span>',
             '      </div>',
             '',
             '      <!-- Quick Official Curriculum Lesson Loader for Instant Preview & Customization -->',
-            '      <div style="background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 9px; padding: 8px 10px; display: flex; flex-direction: column; gap: 5px;">',
+            '      <div class="cms-official-box" style="background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 9px; padding: 8px 10px; display: flex; flex-direction: column; gap: 5px;">',
             '        <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap;">',
             '          <label for="cameraScannerOfficialLessonPresetSelect" style="font-size: 0.74rem; font-weight: 900; color: #1e3a8a;">📚 تحميل درس رسمي من المقرر لمعاينته أو تخصيصه:</label>',
             '          <span id="cameraScannerTrackBadge" style="font-size: 0.68rem; font-weight: 800; color: #1d4ed8; background: #dbeafe; padding: 1px 7px; border-radius: 99px;">التوجيهات التربوية 2007</span>',
@@ -167,7 +194,7 @@
             '      </div>',
             '',
             '      <!-- Direct Text / Syllabus Paste & File Import Area -->',
-            '      <div style="background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 10px;">',
+            '      <div class="cms-paste-box" style="background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 10px;">',
             '        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; margin-bottom: 6px;">',
             '          <label for="cameraScannerCustomHintInput" style="font-size: 0.77rem; font-weight: 900; color: #0f766e;">📥 الصق نص الدرس أو محاوره وفقراته (معاينة فورية أثناء الكتابة):</label>',
             '          <div style="display: inline-flex; gap: 5px; flex-wrap: wrap;">',
@@ -218,21 +245,21 @@
             '    </div>',
             '',
             '    <!-- Column 2: Upgraded Interactive Import Preview Studio (Tree View + Official Cahier Card Preview) -->',
-            '    <div style="background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 10px; min-height: 430px; box-shadow: 0 4px 14px rgba(15,23,42,0.03);">',
+            '    <div class="cms-preview-col" style="background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 10px; min-height: 430px; box-shadow: 0 4px 14px rgba(15,23,42,0.03);">',
             '      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px;">',
             '        <div style="display: flex; align-items: center; gap: 7px; flex-wrap: wrap;">',
             '          <span style="font-size: 0.85rem; font-weight: 900; color: #0f172a;">2️⃣ معاينة الاستيراد التفاعلية وهيكلة الدرس (قبل الاعتماد)</span>',
             '          <span id="cameraScannerAiSourceBadge" style="display: none; font-size: 0.69rem; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: #ede9fe; color: #6d28d9; border: 1px solid #ddd6fe;">استخراج آلي ذكي</span>',
             '        </div>',
             '        <!-- Preview View Switcher: Interactive Tree vs Official Cahier Card -->',
-            '        <div style="display: inline-flex; background: #f1f5f9; padding: 3px; border-radius: 8px; gap: 3px; border: 1px solid #cbd5e1;">',
+            '        <div class="cms-preview-switcher" style="display: inline-flex; background: #f1f5f9; padding: 3px; border-radius: 8px; gap: 3px; border: 1px solid #cbd5e1;">',
             '          <button type="button" id="btnScannerPreviewModeTree" onclick="window.setScannerImportPreviewViewMode(\'tree\')" style="padding: 4px 10px; border-radius: 6px; border: none; font-family: inherit; font-size: 0.72rem; font-weight: 800; cursor: pointer; background: #0f766e; color: #ffffff;">🌳 الشجرة التفاعلية (محاور/فقرات/عناصر)</button>',
             '          <button type="button" id="btnScannerPreviewModeCard" onclick="window.setScannerImportPreviewViewMode(\'card\')" style="padding: 4px 10px; border-radius: 6px; border: none; font-family: inherit; font-size: 0.72rem; font-weight: 800; cursor: pointer; background: transparent; color: #334155;">📘 معاينة بطاقة الدفتر الرسمية</button>',
             '        </div>',
             '      </div>',
             '',
             '      <!-- Empty Waiting State (With Quick Starters) -->',
-            '      <div id="cameraScannerResultsEmptyState" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 26px 14px; color: #64748b; background: #f8fafc; border: 1.5px dashed #cbd5e1; border-radius: 12px;">',
+            '      <div id="cameraScannerResultsEmptyState" class="cms-preview-empty" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 26px 14px; color: #64748b; background: #f8fafc; border: 1.5px dashed #cbd5e1; border-radius: 12px;">',
             '        <div style="font-size: 2.1rem; margin-bottom: 6px;">🧩📘</div>',
             '        <div style="font-size: 0.86rem; font-weight: 900; color: #0f172a; margin-bottom: 4px;">معاينة الاستيراد التفاعلية جاهزة</div>',
             '        <div style="font-size: 0.76rem; color: #475569; max-width: 410px; line-height: 1.55; margin-bottom: 12px;">الصق نص الدرس أو اختر درساً من المقرر الرسمي أو ارفع ملفاً لتظهر لك <strong>المعاينة الشجرية التفاعلية</strong> لكافة المحاور والفقرات والعناصر الديداكتيكية مع إمكانية تحديد العناصر وتعديلها وترتيبها ومعاينة بطاقة دفتر النصوص قبل الاعتماد.</div>',
@@ -249,7 +276,7 @@
             '        <div id="cameraScannerPreviewKpiStrip" style="background: linear-gradient(135deg, #f0fdfa 0%, #eff6ff 100%); border: 1px solid #99f6e4; border-radius: 10px; padding: 8px 11px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;"></div>',
             '',
             '        <!-- Structured Lesson Plan / Cahier de Textes Adoption Card (Primary) -->',
-            '        <div style="background: #f0fdf4; border: 1.5px solid #6ee7b7; border-radius: 10px; padding: 11px;">',
+            '        <div class="cms-adoption-card" style="background: #f0fdf4; border: 1.5px solid #6ee7b7; border-radius: 10px; padding: 11px;">',
             '          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; flex-wrap: wrap; gap: 6px;">',
             '            <span style="font-size: 0.81rem; font-weight: 900; color: #065f46;">📘 إعدادات الدرس المستخرج واعتماده في الدفتر:</span>',
             '            <div style="display: flex; gap: 5px; flex-wrap: wrap;">',
@@ -259,7 +286,7 @@
             '          </div>',
             '',
             '          <!-- Title, Session Type, Hours & Adoption Mode Row -->',
-            '          <div style="display: grid; grid-template-columns: 2fr 1.1fr 0.7fr 1.2fr; gap: 6px; margin-bottom: 8px; align-items: center;">',
+            '          <div class="cms-meta-grid" style="display: grid; grid-template-columns: 2fr 1.1fr 0.7fr 1.2fr; gap: 6px; margin-bottom: 8px; align-items: center;">',
             '            <input type="text" id="cameraScannerLessonTitleInput" oninput="window.onScannerPreviewMetaEdited()" placeholder="عنوان الدرس المستخرج..." style="padding: 6px 9px; border-radius: 6px; border: 1.5px solid #6ee7b7; font-size: 0.81rem; font-weight: 900; color: #0f172a; background: #ffffff;">',
             '            <select id="cameraScannerSessionTypeSelect" onchange="window.onScannerPreviewMetaEdited()" style="padding: 6px 7px; border-radius: 6px; border: 1px solid #6ee7b7; font-size: 0.76rem; font-weight: 800; background: #ffffff;">',
             '              <option value="cours">📐 درس وبناء مفاهيم</option>',
@@ -270,7 +297,7 @@
             '              <option value="controle">🚨 فرض محروس</option>',
             '              <option value="correction">✅ تصحيح فرض</option>',
             '            </select>',
-            '            <div style="display: flex; align-items: center; background: #ffffff; border: 1px solid #6ee7b7; border-radius: 6px; padding: 0 6px;" title="الغلاف الزمني التقديري للدرس بالساعات وفق التوجيهات التربوية">',
+            '            <div class="cms-hours-wrap" style="display: flex; align-items: center; background: #ffffff; border: 1px solid #6ee7b7; border-radius: 6px; padding: 0 6px;" title="الغلاف الزمني التقديري للدرس بالساعات وفق التوجيهات التربوية">',
             '              <input type="number" id="cameraScannerLessonHoursInput" min="1" max="30" value="8" onchange="window.onScannerPreviewMetaEdited()" style="width: 100%; border: none; outline: none; padding: 5px 2px; font-size: 0.77rem; font-weight: 900; color: #0f766e; text-align: center; background: transparent;">',
             '              <span style="font-size: 0.69rem; font-weight: 800; color: #64748b;">س</span>',
             '            </div>',
@@ -282,7 +309,7 @@
             '          </div>',
             '',
             '          <!-- Bulk Selection & Tree Controls Toolbar -->',
-            '          <div id="cameraScannerTreeToolbar" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 7px; padding: 5px 8px; margin-bottom: 8px;">',
+            '          <div id="cameraScannerTreeToolbar" class="cms-tree-toolbar" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 7px; padding: 5px 8px; margin-bottom: 8px;">',
             '            <div style="display: flex; align-items: center; gap: 5px; flex-wrap: wrap;">',
             '              <span style="font-size: 0.72rem; font-weight: 900; color: #065f46;">تحديد عناصر الحصة:</span>',
             '              <button type="button" onclick="window.toggleScannerPreviewAllItems(\'all\')" style="background: #ffffff; color: #047857; border: 1px solid #6ee7b7; padding: 2px 8px; border-radius: 5px; font-size: 0.69rem; font-weight: 800; cursor: pointer;">☑ تحديد كل العناصر</button>',
@@ -316,7 +343,7 @@
             '        </div>',
             '',
             '        <!-- Raw & Cleaned Transcription (Collapsible / Compact) -->',
-            '        <div style="background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 9px 10px;">',
+            '        <div class="cms-raw-card" style="background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 9px 10px;">',
             '          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; flex-wrap: wrap; gap: 6px;">',
             '            <label style="font-size: 0.75rem; font-weight: 900; color: #0f172a;">📄 النص المصدري المفرغ / المستورد (قابل للتعديل وإعادة الاستخراج):</label>',
             '            <div style="display: flex; gap: 5px; flex-wrap: wrap;">',
@@ -328,7 +355,7 @@
             '        </div>',
             '',
             '        <!-- Structured Pedagogical Notes Card -->',
-            '        <div style="background: #f8fafc; border: 1px solid #bbf7d0; border-radius: 10px; padding: 8px 10px;">',
+            '        <div class="cms-notes-card" style="background: #f8fafc; border: 1px solid #bbf7d0; border-radius: 10px; padding: 8px 10px;">',
             '          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; flex-wrap: wrap; gap: 6px;">',
             '            <span style="font-size: 0.75rem; font-weight: 900; color: #166534;">📝 الملاحظات التربوية المستخرجة:</span>',
             '            <button type="button" id="btnSaveExtractedNotesBatch" onclick="window.saveAllExtractedNotesFromScanner()" style="background: #16a34a; color: #ffffff; border: none; padding: 3px 10px; border-radius: 6px; font-size: 0.71rem; font-weight: 800; cursor: pointer;">💾 حفظ الملاحظات في سجل القسم</button>',
@@ -340,7 +367,7 @@
             '  </div>',
             '',
             '  <!-- Footer -->',
-            '  <div style="padding: 9px 20px; background: #f8fafc; border-top: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 0.75rem; color: #64748b;">',
+            '  <div class="cms-footer-bar" style="padding: 9px 20px; background: #f8fafc; border-top: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 0.75rem; color: #64748b;">',
             '    <span>💡 تحكم في تحديد/تعديل كل محور وفقرة وعنصر ديداكتيكي أو عاين بطاقة دفتر النصوص الرسمية قبل الاعتماد.</span>',
             '    <button type="button" onclick="window.closeHandwrittenCameraScannerModal()" style="padding: 6px 18px; background: #e2e8f0; border: none; border-radius: 7px; color: #1e293b; font-weight: 800; cursor: pointer;">إغلاق النافذة</button>',
             '  </div>',
@@ -443,6 +470,7 @@
         var lessons = window.StructuredCahier.getStructuredLessonsForTrack(lvl, lang, 'lessons');
         var found = lessons.find(function (l) { return l.id === lessonId; });
         if (!found) return;
+        _loadedOfficialLessonId = found.id || '';
 
         var hintEl = document.getElementById('cameraScannerCustomHintInput');
         if (hintEl) {
@@ -464,13 +492,22 @@
             ? window.getCurriculumLevelForClass(cls)
             : '2BAC_EXP';
         if (!window.StructuredCahier || typeof window.StructuredCahier.getStructuredLessonsForTrack !== 'function') return;
-        var lessons = window.StructuredCahier.getStructuredLessonsForTrack(lvl, 'ar', 'lessons');
-        var target = lessons.find(function (l) { return l.semester === sem; }) || lessons[0];
+        var activeLang = (window.StructuredCahier.getState && window.StructuredCahier.getState().lang === 'fr') ? 'fr' : 'ar';
+        var lessons = window.StructuredCahier.getStructuredLessonsForTrack(lvl, activeLang, 'lessons');
+        var activeId = (window.StructuredCahier.getState && window.StructuredCahier.getState().selectedLessonId) || '';
+        var target = (activeId && lessons.find(function (l) { return l.id === activeId; })) ||
+            lessons.find(function (l) { return l.semester === sem; }) ||
+            lessons[0];
         if (!target) return;
+        _loadedOfficialLessonId = target.id || '';
+        var presetSelect = document.getElementById('cameraScannerOfficialLessonPresetSelect');
+        if (presetSelect) {
+            presetSelect.value = activeLang + '::' + target.id;
+        }
 
         var hintEl = document.getElementById('cameraScannerCustomHintInput');
         if (hintEl) {
-            hintEl.value = formatStructuredLessonToEditableText(target, 'ar');
+            hintEl.value = formatStructuredLessonToEditableText(target, activeLang);
         }
         var hoursInput = document.getElementById('cameraScannerLessonHoursInput');
         if (hoursInput && target.hours) {
@@ -492,8 +529,7 @@
     function populateScannerClassSelect(preferredClass) {
         var select = document.getElementById('cameraScannerClassSelect');
         if (!select) return;
-        var classesObj = (window.db && window.db.classes) ? window.db.classes : {};
-        var classNames = Object.keys(classesObj);
+        var classNames = getNormalizedClassNamesList();
         select.innerHTML = '';
         if (classNames.length === 0) {
             var opt = document.createElement('option');
@@ -819,6 +855,59 @@
         });
     }
 
+    function remapCoordsOnAxisSwap(idxA, idxB) {
+        var next = new Set();
+        _previewSelectedCoords.forEach(function (k) {
+            var parts = String(k).split(':');
+            var a = Number(parts[0]), p = parts[1], i = parts[2];
+            if (a === idxA) next.add(idxB + ':' + p + ':' + i);
+            else if (a === idxB) next.add(idxA + ':' + p + ':' + i);
+            else next.add(k);
+        });
+        _previewSelectedCoords = next;
+    }
+
+    function remapCoordsOnAxisDelete(removedAIdx) {
+        var next = new Set();
+        _previewSelectedCoords.forEach(function (k) {
+            var parts = String(k).split(':');
+            var a = Number(parts[0]), p = parts[1], i = parts[2];
+            if (a === removedAIdx) return;
+            next.add((a > removedAIdx ? (a - 1) : a) + ':' + p + ':' + i);
+        });
+        _previewSelectedCoords = next;
+    }
+
+    function remapCoordsOnParaDelete(targetAIdx, removedPIdx) {
+        var next = new Set();
+        _previewSelectedCoords.forEach(function (k) {
+            var parts = String(k).split(':');
+            var a = Number(parts[0]), p = Number(parts[1]), i = parts[2];
+            if (a !== targetAIdx) {
+                next.add(k);
+                return;
+            }
+            if (p === removedPIdx) return;
+            next.add(a + ':' + (p > removedPIdx ? (p - 1) : p) + ':' + i);
+        });
+        _previewSelectedCoords = next;
+    }
+
+    function remapCoordsOnItemDelete(targetAIdx, targetPIdx, removedIIdx) {
+        var next = new Set();
+        _previewSelectedCoords.forEach(function (k) {
+            var parts = String(k).split(':');
+            var a = Number(parts[0]), p = Number(parts[1]), i = Number(parts[2]);
+            if (a !== targetAIdx || p !== targetPIdx) {
+                next.add(k);
+                return;
+            }
+            if (i === removedIIdx) return;
+            next.add(a + ':' + p + ':' + (i > removedIIdx ? (i - 1) : i));
+        });
+        _previewSelectedCoords = next;
+    }
+
     function rebuildAutoSummaryFromPreviewSelection() {
         if (!_lastTranscriptionResult || !_lastTranscriptionResult.lessonPlan) return;
         var axes = _lastTranscriptionResult.lessonPlan.axes || [];
@@ -953,20 +1042,20 @@
                             '<span style="color:' + (isChecked ? '#065f46' : '#64748b') + '; font-weight:' + (isChecked ? '800' : '600') + ';">' + escapeHtmlSafe(it) + '</span>' +
                             '</div>';
                     }).join('');
-                    return '<div style="margin-top:5px; padding:6px 8px; background:#ffffff; border:1px solid #e2e8f0; border-radius:7px;">' +
+                    return '<div class="cms-tree-para-card" style="margin-top:5px; padding:6px 8px; background:#ffffff; border:1px solid #e2e8f0; border-radius:7px;">' +
                         '<div style="font-size:0.75rem; font-weight:900; color:#047857; margin-bottom:4px;">▸ ' + escapeHtmlSafe(p.title) + '</div>' +
                         '<div style="display:flex; flex-direction:column; gap:3px;">' + itemsHtml + '</div>' +
                         '</div>';
                 }).join('');
 
-                return '<div style="background:#f8fafc; border:1.5px solid #cbd5e1; border-right:4px solid #991b1b; border-radius:8px; padding:8px 10px; margin-bottom:7px;">' +
+                return '<div class="cms-tree-axis-card" style="background:#f8fafc; border:1.5px solid #cbd5e1; border-right:4px solid #991b1b; border-radius:8px; padding:8px 10px; margin-bottom:7px;">' +
                     '<div style="font-size:0.78rem; font-weight:900; color:#991b1b;">المحور ' + (aIdx + 1) + ': ' + escapeHtmlSafe(ax.title) + '</div>' +
                     parasHtml +
                     '</div>';
             }).join('');
 
             cardBox.innerHTML = [
-                '<div style="background:#ffffff; border:2px solid #1e3a8a; border-radius:10px; padding:12px; box-shadow:0 4px 12px rgba(30,58,138,0.08);">',
+                '<div class="cms-cahier-card" style="background:#ffffff; border:2px solid #1e3a8a; border-radius:10px; padding:12px; box-shadow:0 4px 12px rgba(30,58,138,0.08);">',
                 '  <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; border-bottom:1.5px solid #e2e8f0; padding-bottom:8px; margin-bottom:8px;">',
                 '    <div>',
                 '      <div style="font-size:0.69rem; font-weight:800; color:#475569;">المملكة المغربية · دفتر النصوص الرسمي (المذكرة 155 / التوجيهات التربوية 2007)</div>',
@@ -1065,6 +1154,7 @@
             var isAxisAllChecked = axisTotalItems > 0 && axisCheckedItems === axisTotalItems;
 
             var card = document.createElement('div');
+            card.className = 'cms-tree-axis-card';
             card.style.cssText = 'background: #ffffff; border: 1.5px solid #6ee7b7; border-right: 4px solid #059669; border-radius: 9px; padding: 8px 10px; display: flex; flex-direction: column; gap: 6px; box-shadow: 0 1px 4px rgba(15,23,42,0.03);';
 
             var headerRow = document.createElement('div');
@@ -1111,7 +1201,7 @@
                 var tmp = list[aIdx - 1];
                 list[aIdx - 1] = list[aIdx];
                 list[aIdx] = tmp;
-                initDefaultPreviewSelection(list, 'all');
+                remapCoordsOnAxisSwap(aIdx - 1, aIdx);
                 renderExtractedAxesTreePreview(list);
                 rebuildAutoSummaryFromPreviewSelection();
             };
@@ -1127,7 +1217,7 @@
                 var tmp = list[aIdx + 1];
                 list[aIdx + 1] = list[aIdx];
                 list[aIdx] = tmp;
-                initDefaultPreviewSelection(list, 'all');
+                remapCoordsOnAxisSwap(aIdx, aIdx + 1);
                 renderExtractedAxesTreePreview(list);
                 rebuildAutoSummaryFromPreviewSelection();
             };
@@ -1162,7 +1252,7 @@
             delAxBtn.onclick = function () {
                 if (list.length <= 1) return;
                 list.splice(aIdx, 1);
-                initDefaultPreviewSelection(list, 'first_para');
+                remapCoordsOnAxisDelete(aIdx);
                 renderExtractedAxesTreePreview(list);
                 rebuildAutoSummaryFromPreviewSelection();
             };
@@ -1187,6 +1277,7 @@
                 var isParaAllChecked = pItems.length > 0 && pCheckedCount === pItems.length;
 
                 var pBlock = document.createElement('div');
+                pBlock.className = 'cms-tree-para-card';
                 pBlock.style.cssText = 'background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 7px; padding: 5px 7px; display: flex; flex-direction: column; gap: 4px;';
 
                 var pRow = document.createElement('div');
@@ -1247,7 +1338,7 @@
                 delParaBtn.onclick = function () {
                     if (paras.length <= 1) return;
                     paras.splice(pIdx, 1);
-                    initDefaultPreviewSelection(list, 'first_para');
+                    remapCoordsOnParaDelete(aIdx, pIdx);
                     renderExtractedAxesTreePreview(list);
                     rebuildAutoSummaryFromPreviewSelection();
                 };
@@ -1271,6 +1362,7 @@
                         var bInfo = detectDidacticItemBadge(itText, isFr);
 
                         var itRow = document.createElement('div');
+                        itRow.className = 'cms-tree-item-row' + (isItemChecked ? ' is-checked' : '');
                         itRow.style.cssText = 'display: flex; align-items: center; gap: 5px; background: ' + (isItemChecked ? '#ecfdf5' : '#ffffff') + '; border: 1px solid ' + (isItemChecked ? '#6ee7b7' : '#e2e8f0') + '; border-radius: 5px; padding: 2px 6px;';
 
                         var itCheck = document.createElement('input');
@@ -1307,7 +1399,7 @@
                         delItBtn.onclick = function () {
                             if (p.items.length <= 1) return;
                             p.items.splice(iIdx, 1);
-                            _previewSelectedCoords.delete(coordKey);
+                            remapCoordsOnItemDelete(aIdx, pIdx, iIdx);
                             renderExtractedAxesTreePreview(list);
                             rebuildAutoSummaryFromPreviewSelection();
                         };
@@ -1363,6 +1455,9 @@
     window.handleLessonDocFileUpload = function (event) {
         var file = event && event.target && event.target.files ? event.target.files[0] : null;
         if (!file) return;
+        _loadedOfficialLessonId = '';
+        var presetSelect = document.getElementById('cameraScannerOfficialLessonPresetSelect');
+        if (presetSelect) presetSelect.value = '';
 
         var reader = new FileReader();
         reader.onload = function (e) {
@@ -1382,6 +1477,9 @@
     window.loadSampleImportedLessonTemplate = function (lang) {
         var hintEl = document.getElementById('cameraScannerCustomHintInput');
         if (!hintEl) return;
+        _loadedOfficialLessonId = '';
+        var presetSelect = document.getElementById('cameraScannerOfficialLessonPresetSelect');
+        if (presetSelect) presetSelect.value = '';
         if (lang === 'fr') {
             hintEl.value = [
                 'Chapitre : Étude des fonctions et branches infinies',
@@ -1544,9 +1642,13 @@
         }
 
         var presetVal = document.getElementById('cameraScannerOfficialLessonPresetSelect')?.value || '';
-        var targetLessonId = (adoptionMode === 'override' && presetVal.indexOf('::') !== -1)
-            ? presetVal.split('::').slice(1).join('::')
-            : '';
+        var presetId = presetVal.indexOf('::') !== -1 ? presetVal.split('::').slice(1).join('::') : '';
+        var targetLessonId = (adoptionMode === 'override') ? (presetId || _loadedOfficialLessonId || '') : '';
+        var sessionTypeVal = document.getElementById('cameraScannerSessionTypeSelect')?.value || plan.sessionType || '';
+        var hasArabicTitle = /[\u0600-\u06FF]/.test(lessonTitle);
+        var detectedLang = (!hasArabicTitle && /[a-zA-Z]{3,}/.test(lessonTitle))
+            ? 'fr'
+            : (hasArabicTitle ? 'ar' : (plan.lang || 'ar'));
 
         var adopted = null;
         if (window.StructuredCahier && typeof window.StructuredCahier.adoptImportedLessonStructure === 'function') {
@@ -1555,7 +1657,7 @@
                     title: lessonTitle,
                     semester: semKey,
                     hours: hoursVal,
-                    lang: plan.lang || (!/[\u0600-\u06FF]/.test(lessonTitle) && /[a-zA-Z]{3,}/.test(lessonTitle) ? 'fr' : 'ar'),
+                    lang: detectedLang,
                     axes: normalizedAxes
                 },
                 {
@@ -1566,6 +1668,7 @@
                     preselectItems: true,
                     selectedCoords: _previewSelectedCoords.size > 0 ? Array.from(_previewSelectedCoords) : null,
                     saveSessionImmediately: Boolean(saveSessionImmediately),
+                    sessionType: sessionTypeVal,
                     homework: hwText
                 }
             );
@@ -1628,6 +1731,7 @@
 
             notesArr.forEach(function (noteItem, idx) {
                 var row = document.createElement('div');
+                row.className = 'cms-note-row';
                 row.style.cssText = 'background: #ffffff; border: 1px solid #bbf7d0; border-radius: 8px; padding: 7px 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;';
                 var catBadge = catLabels[noteItem.category] || '🎓 بيداغوجية';
                 var studentTag = noteItem.studentName ? ' — 👤 ' + noteItem.studentName : ' — 👥 ملاحظة للقسم';
@@ -1837,9 +1941,7 @@
         if (!window.db.notes) window.db.notes = {};
         if (!Array.isArray(window.db.notes[className])) window.db.notes[className] = [];
 
-        var students = (window.db.classes && window.db.classes[className])
-            ? extractStudentsArrayFromClass(window.db.classes[className])
-            : [];
+        var students = getStudentsForClass(className);
         var nowDate = new Date().toLocaleDateString('ar-MA');
         var baseId = Date.now();
 

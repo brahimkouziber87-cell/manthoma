@@ -4041,4 +4041,122 @@ test('StructuredCahier 12-Track BIOF Translation Zero-Leak Audit, Imported Lesso
     assert.ok(adoptedFromPreview && adoptedFromPreview.id, 'adoptExtractedLessonIntoStructuredCahier must adopt the lesson with the preview selection');
 });
 
+test('Deep Audit of Commits 1b6df13..68c2cfc: Zero Phantom Axis, Preview Coord Remap, Array Classes, SessionType Forwarding, Baccalaureate Exam Parity & Dark Mode', () => {
+    const { win, sandbox } = createDomSandbox(`<!DOCTYPE html><html dir="rtl" lang="ar"><body>
+        <div id="lessonLogView">
+            <select id="lessonLogClassSelect">
+                <option value="2BAC-PC-1" selected>2BAC-PC-1</option>
+                <option value="1BAC-ECO-1">1BAC-ECO-1</option>
+            </select>
+            <div id="structuredCahierModeBarHost"></div>
+            <div id="structuredCahierMatrixHost" style="display:none;"></div>
+            <div id="structuredCahierTimelineHost" style="display:none;"></div>
+            <div id="structuredCahierInspectionHost" style="display:none;"></div>
+            <div class="lesson-log-layout">
+                <div id="lessonLogFormCard">
+                    <div id="structuredCahierSelectorHost"></div>
+                    <div id="lessonLogManualAdvancedWrapper" style="display:none;">
+                        <input id="lessonLogNumber" value="" />
+                        <input id="lessonLogTitle" value="" />
+                        <textarea id="lessonLogSummary"></textarea>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </body></html>`);
+
+    runPublicScript(sandbox, 'public/core/grades-calculator.js');
+    runPublicScript(sandbox, 'public/secondary-math-curriculum.js');
+    runPublicScript(sandbox, 'public/structured-cahier-selector.js');
+    runPublicScript(sandbox, 'public/camera-notes-scanner.js');
+
+    // Array-structured db.classes normalization check
+    win.db = {
+        currentSemester: 's1',
+        currentClass: '2BAC-PC-1',
+        classes: [
+            { name: '2BAC-PC-1', students: [{ id: 's1', name: 'ياسين أمين' }] },
+            { name: '1BAC-ECO-1', students: [{ id: 's2', name: 'سارة العلمي' }] }
+        ],
+        lessonLogs: { '2BAC-PC-1': [], '1BAC-ECO-1': [] },
+        cahierChecklist: {},
+        customAdoptedLessons: {}
+    };
+    win.saveDB = () => {};
+    win.showAppToast = () => {};
+    win.notifySafeToast = () => {};
+    win.renderLessonLogs = () => {};
+
+    // 1. Zero phantom Axis 1 when options.title is passed alongside عنوان الدرس: / Chapitre :
+    const arExtracted = win.StructuredCahier.autoExtractLessonStructureFromText(
+        'عنوان الدرس: المتتاليات العددية\nالمحور 1: رتبة وحدود\n1) تعريف\nالمحور 2: التقارب\n1) النهاية',
+        { title: 'المتتاليات العددية', levelKey: '2BAC_EXP', lang: 'ar' }
+    );
+    assert.equal(arExtracted.axes.length, 2, 'Arabic extraction with options.title must not create phantom Axis 1 from عنوان الدرس header');
+
+    const frExtracted = win.StructuredCahier.autoExtractLessonStructureFromText(
+        'Chapitre : Suites numériques\nAxe 1 : Monotonie\n1) Suite croissante\nAxe 2 : Convergence\n1) Limite finie',
+        { title: 'Suites numériques', levelKey: '2BAC_EXP', lang: 'fr' }
+    );
+    assert.equal(frExtracted.axes.length, 2, 'French extraction with options.title must not create phantom Axe 1 from Chapitre header');
+
+    // 2. Open Studio with Array db.classes & verify real class names populate #cameraScannerClassSelect
+    win.openHandwrittenCameraScannerModal('lesson_plan', '2BAC-PC-1');
+    const classSel = win.document.getElementById('cameraScannerClassSelect');
+    const classOptions = Array.from(classSel.options).map(o => o.value);
+    assert.deepEqual(classOptions, ['2BAC-PC-1', '1BAC-ECO-1'], 'Camera scanner class select must handle Array db.classes without numeric keys');
+
+    // 3. Verify _previewSelectedCoords remaps accurately on item delete & axis swap
+    win.loadSampleImportedLessonTemplate('ar');
+    win.toggleScannerPreviewAllItems('all');
+    const kpiStrip = win.document.getElementById('cameraScannerPreviewKpiStrip');
+    const matchBefore = kpiStrip.textContent.match(/(\d+)\/(\d+)/);
+    assert.ok(matchBefore, 'KPI strip must report selected/total items');
+    const totalBefore = Number(matchBefore[2]);
+    assert.equal(Number(matchBefore[1]), totalBefore, 'All items must be selected initially');
+
+    // Delete first item in first axis/paragraph -> both selected and total decrement by 1 without ghost coords
+    const treeBox = win.document.getElementById('cameraScannerAxesPreviewBox');
+    const firstItemDelBtn = treeBox.querySelector('.cms-tree-item-row button[title="حذف العنصر"]');
+    assert.ok(firstItemDelBtn, 'First item delete button must exist in tree preview');
+    firstItemDelBtn.click();
+    const matchAfterDel = kpiStrip.textContent.match(/(\d+)\/(\d+)/);
+    assert.equal(Number(matchAfterDel[2]), totalBefore - 1, 'Total item count must decrement by 1 after item delete');
+    assert.equal(Number(matchAfterDel[1]), totalBefore - 1, 'Selected item count must decrement cleanly by 1 with zero ghost coords');
+
+    // Swap first axis down -> all remaining items remain selected cleanly
+    const firstAxisDownBtn = treeBox.querySelector('.cms-tree-axis-card button[title="تحريك المحور لأسفل"]');
+    assert.ok(firstAxisDownBtn, 'Move axis down button must exist');
+    firstAxisDownBtn.click();
+    const matchAfterSwap = kpiStrip.textContent.match(/(\d+)\/(\d+)/);
+    assert.equal(Number(matchAfterSwap[1]), totalBefore - 1, 'Axis swap must preserve item selection accurately');
+
+    // 4. Forward sessionType on adoptExtractedLessonIntoStructuredCahier(true)
+    const stSelect = win.document.getElementById('cameraScannerSessionTypeSelect');
+    stSelect.value = 'exercices';
+    win.onScannerPreviewMetaEdited();
+    win.adoptExtractedLessonIntoStructuredCahier(true);
+    const savedLogs = win.db.lessonLogs['2BAC-PC-1'] || [];
+    assert.equal(savedLogs.length, 1, 'Immediate save must log 1 session');
+    assert.equal(savedLogs[0].sessionType, 'exercices', 'Immediate save must preserve user-chosen sessionType (exercices)');
+
+    // 5. Baccalaureate Regional/National Math exam alignment in Part 4 Annex
+    const annex1BacLsh = win.StructuredCahier.getStructuredLessonsForTrack('1BAC_LSH', 'ar', 'annex')[0];
+    const annex1BacEco = win.StructuredCahier.getStructuredLessonsForTrack('1BAC_ECO', 'ar', 'annex')[0];
+    const annex2BacLsh = win.StructuredCahier.getStructuredLessonsForTrack('2BAC_LSH', 'ar', 'annex')[0];
+    const annex2BacExp = win.StructuredCahier.getStructuredLessonsForTrack('2BAC_EXP', 'ar', 'annex')[0];
+    assert.ok(JSON.stringify(annex1BacLsh).includes('للامتحان الجهوي'), '1BAC_LSH Part 4 Annex must include 1BAC Regional Exam prep');
+    assert.equal(JSON.stringify(annex1BacEco).includes('للامتحان الجهوي'), false, '1BAC_ECO has no 1BAC Regional Math exam');
+    assert.equal(JSON.stringify(annex2BacLsh).includes('للامتحان الوطني'), false, '2BAC_LSH has no 2BAC National Math exam');
+    assert.ok(JSON.stringify(annex2BacExp).includes('للامتحان الوطني'), '2BAC_EXP must include 2BAC National Exam prep');
+
+    // 6. Static checks for exam-report fallback, Dark Mode scanner CSS & SW v4.9.7
+    const examSrc = fs.readFileSync(path.join(ROOT, 'public/exam-report.js'), 'utf8');
+    const cssSrc = fs.readFileSync(path.join(ROOT, 'public/style.css'), 'utf8');
+    const swSrc = fs.readFileSync(path.join(ROOT, 'public/sw.js'), 'utf8');
+    assert.ok(examSrc.includes("up.includes('STE') || up.includes('STM')") && examSrc.includes('coef = 7'), 'exam-report.js STE/STM fallback must use coef = 7');
+    assert.ok(cssSrc.includes('body.dark-mode #handwrittenCameraScannerModal .cms-modal-shell'), 'style.css must style #handwrittenCameraScannerModal in Dark Mode');
+    assert.ok(swSrc.includes('prof-digital-v4.9.7'), 'sw.js cache version must be bumped to v4.9.7');
+});
+
 
