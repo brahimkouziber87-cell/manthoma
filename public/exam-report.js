@@ -3069,6 +3069,7 @@
                 else if (up.includes('STE') || up.includes('STM') || className.includes('تكنولوجية')) { coef = 6; exams = 3; }
                 else if (up.includes('PC') || up.includes('SVT') || up.includes('EXP') || className.includes('تجريبية')) { coef = 7; exams = 3; }
                 else if (up.includes('ECO') || up.includes('SGC') || className.includes('اقتصاد') || className.includes('تدبير')) { coef = 4; exams = 3; }
+                else if (up.includes('ART') || className.includes('فنون تطبيقية')) { coef = 4; exams = 2; }
                 else if (up.includes('LSH') || className.includes('آداب') || className.includes('إنسانية')) { coef = 1; exams = 2; }
                 else if (up.includes('TCL') || up.includes('TCO')) { coef = 2; exams = 2; }
                 else if (up.includes('TCS') || up.includes('TCT') || className.includes('مشترك علمي')) { coef = 4; exams = 3; }

@@ -3879,8 +3879,140 @@ test('Deep Platform & Commit 01a66b4 Audit: Progress Card Focus-Safe Search, Wei
     assert.ok(/prof-digital-v4\.9\.[6-9]/.test(swSrc), 'sw.js cache version must be >= v4.9.6');
 });
 
+test('StructuredCahier 12-Track BIOF Translation Zero-Leak Audit, Imported Lesson Extraction/Restoration & Cross-Tab 142-08 Parity', () => {
+    const { win, sandbox } = createDomSandbox(`<!DOCTYPE html><html dir="rtl" lang="ar"><body>
+        <div id="lessonLogView">
+            <select id="lessonLogClassSelect"><option value="2BAC-PC-1" selected>2BAC-PC-1</option></select>
+            <div id="structuredCahierModeBarHost"></div>
+            <div id="structuredCahierMatrixHost" style="display:none;"></div>
+            <div id="structuredCahierTimelineHost" style="display:none;"></div>
+            <div id="structuredCahierInspectionHost" style="display:none;"></div>
+            <div class="lesson-log-layout">
+                <div id="lessonLogFormCard">
+                    <div id="structuredCahierSelectorHost"></div>
+                    <div id="lessonLogManualAdvancedWrapper" style="display:none;">
+                        <input id="lessonLogNumber" value="" />
+                        <input id="lessonLogTitle" value="" />
+                        <textarea id="lessonLogSummary"></textarea>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </body></html>`);
 
+    runPublicScript(sandbox, 'public/core/grades-calculator.js');
+    runPublicScript(sandbox, 'public/secondary-math-curriculum.js');
+    runPublicScript(sandbox, 'public/structured-cahier-selector.js');
+    runPublicScript(sandbox, 'public/upcoming-exams-timeline.js');
+    runPublicScript(sandbox, 'public/annual-calendar.js');
 
+    win.db = {
+        currentSemester: 's1',
+        currentClass: '2BAC-PC-1',
+        classes: { '2BAC-PC-1': [] },
+        lessonLogs: { '2BAC-PC-1': [] },
+        cahierChecklist: {},
+        customAdoptedLessons: {}
+    };
+    win.saveDB = () => {};
+    win.showAppToast = () => {};
+    win.notifySafeToast = () => {};
 
+    // 1. Verify 0 Arabic leaks and 0 generic fallbacks in French ('fr') mode across all 12 official tracks and all 4 parts
+    const allTracks = ['TCS', 'TCL', '1BAC_EXP', '1BAC_SM', '1BAC_ECO', '1BAC_LSH', '1BAC_ARTS', '2BAC_EXP', '2BAC_SM', '2BAC_ECO', '2BAC_LSH', '2BAC_ARTS'];
+    const allParts = ['startup', 'lessons', 'exams', 'annex'];
+    const arRegex = /[\u0600-\u06FF]/;
+    const fallbackRegex = /Élément du programme officiel|Séance de cours et activités|Axe du programme officiel/i;
 
+    let arabicLeaks = 0;
+    let fallbackLeaks = 0;
+    for (const trackKey of allTracks) {
+        for (const part of allParts) {
+            const modules = win.StructuredCahier.getStructuredLessonsForTrack(trackKey, 'fr', part);
+            assert.ok(Array.isArray(modules) && modules.length > 0, `Expected modules for ${trackKey} / ${part}`);
+            for (const mod of modules) {
+                if (arRegex.test(mod.title || '')) arabicLeaks++;
+                if (fallbackRegex.test(mod.title || '')) fallbackLeaks++;
+                for (const ax of (mod.axes || [])) {
+                    if (arRegex.test(ax.title || '')) arabicLeaks++;
+                    if (fallbackRegex.test(ax.title || '')) fallbackLeaks++;
+                    for (const p of (ax.paragraphs || [])) {
+                        if (arRegex.test(p.title || '')) arabicLeaks++;
+                        if (fallbackRegex.test(p.title || '')) fallbackLeaks++;
+                        for (const it of (p.items || [])) {
+                            if (arRegex.test(it || '')) arabicLeaks++;
+                            if (fallbackRegex.test(it || '')) fallbackLeaks++;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    assert.equal(arabicLeaks, 0, 'French BIOF mode must have 0 Arabic character leaks across all 12 tracks and 4 parts');
+    assert.equal(fallbackLeaks, 0, 'French BIOF mode must have 0 generic placeholder fallbacks across all 12 tracks and 4 parts');
+
+    // 2. Verify automatic lesson extraction, adoption, and restoration
+    const sampleLessonText = `
+الدرس: الاتصال والنهايات
+أولا: اتصال دالة عددية
+1. الاتصال في نقطة
+- تعريف الاتصال في نقطة x0
+- الاتصال على اليمين وعلى اليسار
+2. الاتصال على مجال
+- اتصال الدوال الاعتيادية
+- العمليات على الدوال المتصلة
+ثانيا: صورة مجال بدالة متصلة
+1. صورة قطعة ومجال
+- مبرهنة القيم الوسيطية
+- تطبيق على المعادلة f(x)=0
+`;
+    const extracted = win.StructuredCahier.autoExtractLessonStructureFromText(sampleLessonText, {
+        levelKey: '2BAC_EXP',
+        semester: 's1',
+        hours: 10
+    });
+    assert.ok(extracted && Array.isArray(extracted.axes) && extracted.axes.length >= 2, 'autoExtractLessonStructureFromText must extract axes');
+    const adoptedLesson = win.StructuredCahier.adoptImportedLessonStructure(extracted, {
+        levelKey: '2BAC_EXP',
+        mode: 'new'
+    });
+    assert.ok(adoptedLesson && adoptedLesson.id && adoptedLesson.isAdoptedCustom, 'adoptImportedLessonStructure must return adopted lesson marked isAdoptedCustom');
+
+    const restoreRes = win.StructuredCahier.removeOrRestoreAdoptedLesson(adoptedLesson.id, {
+        levelKey: '2BAC_EXP'
+    });
+    assert.equal(restoreRes, true, 'removeOrRestoreAdoptedLesson must cleanly remove or restore adopted lesson');
+
+    // 3. Cross-tab Note 142-08 & 12-track detection verification
+    assert.equal(typeof win.openExamFrameworkModal, 'function', 'window.openExamFrameworkModal must be defined for Home tab 142-08 button');
+    assert.equal(win.detectLevelFromClassName('1BAC-ARTS-1'), '1BAC_ARTS', 'upcoming-exams-timeline must detect 1BAC_ARTS');
+    assert.equal(win.detectLevelFromClassName('2BAC-ARTS-1'), '2BAC_ARTS', 'upcoming-exams-timeline must detect 2BAC_ARTS');
+    assert.equal(win.detectClassLevelCode('1BAC-ARTS-1'), '1bac_arts', 'annual-calendar must detect 1bac_arts');
+    assert.equal(win.detectClassLevelCode('2BAC-ARTS-1'), '2bac_arts', 'annual-calendar must detect 2bac_arts');
+    assert.equal(win.detectClassLevelCode('2BAC-LSH-1'), '2bac_l', 'annual-calendar must detect 2bac_l');
+
+    // 4. Verify 5 Direct-Activation Modes in #structuredCahierModeBarHost & live counter synchronization
+    win.StructuredCahier.refresh('2BAC-PC-1');
+    const modeBarHost = win.document.getElementById('structuredCahierModeBarHost');
+    const selectorHost = win.document.getElementById('structuredCahierSelectorHost');
+    const manualWrap = win.document.getElementById('lessonLogManualAdvancedWrapper');
+    const firstLessons = win.StructuredCahier.getStructuredLessonsForTrack('2BAC_EXP', 'ar', 'lessons');
+    const firstLs = firstLessons[0];
+    const firstAx = firstLs.axes[0];
+    const firstPara = firstAx.paragraphs[0];
+
+    win.StructuredCahier.toggleParagraphItems(firstLs.id, firstAx.id, firstPara.id, true);
+    assert.ok(modeBarHost.innerHTML.includes(`${firstPara.items.length} عنصر`), 'Top mode bar save button must immediately update pending item count when items are checked');
+
+    // Switch directly to 'manual' mode -> immediately hides selectorHost, reveals manualWrap, and auto-populates form fields
+    win.StructuredCahier.setMode('manual');
+    assert.equal(selectorHost.style.display, 'none', 'Direct manual mode must hide #structuredCahierSelectorHost');
+    assert.equal(manualWrap.style.display, 'block', 'Direct manual mode must immediately display #lessonLogManualAdvancedWrapper');
+    assert.equal(win.document.getElementById('lessonLogNumber').value, firstLs.title, 'Direct manual mode must automatically populate #lessonLogNumber from checked items');
+
+    // Switch directly back to 'selector' mode -> immediately shows selectorHost and hides manualWrap
+    win.StructuredCahier.setMode('selector');
+    assert.equal(selectorHost.style.display, '', 'Direct selector mode must show #structuredCahierSelectorHost');
+    assert.equal(manualWrap.style.display, 'none', 'Direct selector mode must hide #lessonLogManualAdvancedWrapper');
+});
 

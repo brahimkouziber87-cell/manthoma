@@ -1922,6 +1922,7 @@
         ['النهاية المنتهية واللانهائية', 'Limite finie et limite infinie'],
         ['النهايات عند عدد', 'Limites en un point et à l\'infini'],
         ['النهاية على اليمين واليسار', 'Limite à droite et à gauche'],
+        ['النهاية على اليمين وعلى اليسار', 'Limite à droite et à gauche'],
         ['العمليات على النهايات', 'Opérations sur les limites'],
         ['الأشكال غير المحددة', 'Formes indéterminées'],
         ['النهايات والترتيب', 'Limites et ordre (théorème des gendarmes)'],
@@ -1948,6 +1949,7 @@
         ['مجموعة أجزاء مجموعة', 'Ensemble des parties P(E)'],
         ['الجداء الديكارتي', 'Produit cartésien'],
         ['الصورة المباشرة والصورة العكسية', 'Image directe et image réciproque'],
+        ['الصورة المباشرة', 'Image directe et image réciproque'],
         ['قصور وتمديد تطبيق', 'Restriction et prolongement d\'une application'],
         ['مركب تطبيقين', 'Composée de deux applications'],
         ['التطبيق العكسي', 'Application réciproque'],
@@ -1970,6 +1972,7 @@
         ['معادلات ومتراجحات من الدرجة الأولى', 'Équations et inéquations du premier degré'],
         ['نظمة معادلتين', 'Système de deux équations du premier degré'],
         ['نظمات معادلتين', 'Systèmes d\'équations linéaires'],
+        ['حل نظمتي معادلتين خطيتين', 'Résolution de systèmes de deux équations linéaires'],
         ['البرمجة الخطية', 'Programmation linéaire'],
         ['ترييض المسائل', 'Mise en équation de problèmes'],
         ['التمثيل العقدي للتحويلات', 'Écriture complexe des transformations'],
@@ -1984,7 +1987,10 @@
         ['الحل المبياني للمعادلات', 'Résolution graphique d\'équations et d\'inéquations'],
         ['دالة حدودية', 'Fonction polynôme'],
         ['دالة متخاطة', 'Fonction homographique'],
+        ['الدوال الحدودية والمتخاطة', 'Fonctions polynômes et homographiques'],
         ['الدراسة الشاملة لدالة', 'Plan d\'étude complète d\'une fonction'],
+        ['دراسة الدوال', 'Étude et représentation de fonctions'],
+        ['دراسة وتمثيل الدوال', 'Étude et représentation graphique de fonctions'],
         ['القوى، الجذور المربعة، والمتطابقات الهامة', 'Puissances, racines carrées et identités remarquables'],
         ['الاستدلال المباشر', 'Raisonnement direct'],
         ['جدول الحقيقة', 'Table de vérité'],
@@ -1993,23 +1999,430 @@
         ['القسمة في Z', 'Divisibilité dans Z'],
         ['خوارزمية إقليدس', 'Algorithme d\'Euclide'],
         ['التفكيك إلى جداء عوامل أولية', 'Décomposition en produit de facteurs premiers'],
+        ['التفكيك لوحدانية العوامل الأولية', 'Décomposition en produit de facteurs premiers'],
+        ['التفكيك الأولي', 'Décomposition en facteurs premiers'],
         ['نظم العد', 'Systèmes de numération'],
         ['طريقة التفرع الثنائي', 'Méthode de dichotomie'],
         ['وحدانية الحلول', 'Existence et unicité des solutions'],
+        ['وحدانية حل المعادلة', 'Existence et unicité de la solution'],
+        ['وحدانية النهاية', 'Unicité de la limite'],
         ['دالة الجذر من الرتبة n', 'Fonction racine n-ième'],
+        ['خاصيات الجذر النوني', 'Propriétés de la racine n-ième'],
         ['دالة Arctan', 'Fonction Arctan'],
         ['التشاكل', 'Morphisme de structures'],
+        ['تشاكل بنيات جبرية', 'Morphisme de structures algébriques'],
         ['الجزء المستقر', 'Partie stable'],
         ['المماثل', 'Élément symétrique et élément neutre'],
         ['التجميعية', 'Associativité et commutativité'],
         ['عموميات حول المتتاليات', 'Généralités sur les suites (monotonie et suites bornées)'],
-        ['تطبيقات عددية وهندسية للمتتاليات', 'Applications numériques et géométriques des suites']
+        ['تطبيقات عددية وهندسية للمتتاليات', 'Applications numériques et géométriques des suites'],
+        ['قواعد الحساب الجبري', 'Règles du calcul algébrique'],
+        ['تبسيط التعابير العددية', 'Simplification d\'expressions numériques'],
+        ['الكتابة العلمية', 'Écriture scientifique'],
+        ['مقارنة عددين', 'Comparaison de deux nombres réels'],
+        ['تقاطع واتحاد المجالات', 'Intersection et réunion d\'intervalles'],
+        ['التأطيرات البسيطة', 'Encadrements usuels'],
+        ['تطبيقات في التأطير', 'Applications à l\'encadrement'],
+        ['تأطير النهاية', 'Encadrement de la limite'],
+        ['تأطير تكامل', 'Encadrement d\'une intégrale'],
+        ['حساب نسب الزيادة والتخفيض', 'Calcul des taux d\'augmentation et de réduction'],
+        ['النسبة المئوية للزيادة والتخفيض', 'Pourcentages d\'augmentation et de réduction'],
+        ['المعامل الضربي', 'Coefficient multiplicateur'],
+        ['السعر الأصلي', 'Prix initial'],
+        ['السعر بعد الزيادة أو التخفيض', 'Prix après augmentation ou réduction'],
+        ['الأسعار في المعاملات الاقتصادية', 'Calcul des prix dans les transactions économiques'],
+        ['تطبيقات في المعاملات اليومية', 'Applications aux transactions courantes'],
+        ['جدول إشارة الحدانية', 'Tableau de signes du binôme'],
+        ['جدول إشارة ثلاثية الحدود', 'Tableau de signes du trinôme du second degré'],
+        ['إشارة ثلاثية الحدود', 'Factorisation et signe du trinôme'],
+        ['جدول الإشارة', 'Tableau de signes'],
+        ['طريقة المميز', 'Méthode du discriminant Δ'],
+        ['المميز', 'Discriminant Δ et résolution'],
+        ['حل المتراجحات', 'Résolution d\'inéquations'],
+        ['المتراجحات الأسية', 'Inéquations exponentielles'],
+        ['المتراجحات المثلثية', 'Inéquations trigonométriques'],
+        ['المتراجحات مبيانياً', 'Résolution graphique d\'inéquations'],
+        ['تحديد مجموعة الحلول', 'Détermination de l\'ensemble des solutions'],
+        ['منطقة الحلول مبيانياً', 'Détermination graphique de la région des solutions'],
+        ['طريقة التعويض', 'Méthode de substitution'],
+        ['الحل الجبري بالتعويض', 'Résolution algébrique par substitution'],
+        ['التأليفة الخطية', 'Méthode de combinaison linéaire'],
+        ['طريقة المحددة', 'Méthode du déterminant (formules de Cramer)'],
+        ['المتسلسلات الإحصائية', 'Séries statistiques par valeurs et par classes'],
+        ['الترددات المتجمعة', 'Fréquences cumulées'],
+        ['المخطط بالأعمدة', 'Diagramme en barres (histogramme)'],
+        ['المخطط العصوي', 'Diagramme en bâtons'],
+        ['المضلع الإحصائي', 'Polygone statistique'],
+        ['المخطط القطاعي', 'Diagramme circulaire (sectoriel)'],
+        ['إحداثيات متجهة ومنتصف قطعة', 'Coordonnées d\'un vecteur et du milieu d\'un segment'],
+        ['صيغ الإحداثيات', 'Formules des coordonnées dans le repère'],
+        ['المسافة بين نقطتين', 'Distance entre deux points dans un repère orthonormé'],
+        ['استقامية ثلاث نقط', 'Alignement de trois points'],
+        ['استقامية النقط', 'Alignement des points'],
+        ['استقامية وتداور أربع نقط', 'Alignement et cocyclicité de quatre points'],
+        ['توازي مستقيمين', 'Parallélisme de deux droites'],
+        ['توازي وتقاطع مستقيمين', 'Parallélisme et intersection de deux droites'],
+        ['تقاطع وتوازي وتعامد مستقيمين', 'Intersection, parallélisme et orthogonalité de deux droites'],
+        ['تعامد مستقيمين', 'Orthogonalité de deux droites'],
+        ['تعامد المستقيمات', 'Orthogonalité de droites'],
+        ['تعامد مستويين', 'Orthogonalité de deux plans'],
+        ['توازي مستقيم ومستوى', 'Parallélisme d\'une droite et d\'un plan'],
+        ['مستقيم ومستوى', 'Positions relatives d\'une droite et d\'un plan'],
+        ['مستويين تحليلياً', 'Étude analytique des positions relatives de deux plans'],
+        ['تقاطع المستويات', 'Intersection de plans dans l\'espace'],
+        ['تحديد الميل والأرتوب عند الأصل', 'Coefficient directeur et ordonnée à l\'origine'],
+        ['الصورة والسابق', 'Image et antécédent par une fonction'],
+        ['نقط تقاطع منحنيين', 'Points d\'intersection de deux courbes'],
+        ['نقط التقاطع مع المحورين', 'Points d\'intersection avec les axes du repère'],
+        ['مبيانياً', 'Résolution et interprétation graphique'],
+        ['الدالة الفردية', 'Fonction impaire'],
+        ['تماثل المنحنى', 'Symétrie de la courbe représentative'],
+        ['البراهين الجبرية على تماثل المنحنى', 'Démonstrations algébriques des éléments de symétrie'],
+        ['توظيفها في اختصار الدراسة', 'Réduction du domaine d\'étude par symétrie ou périodicité'],
+        ['تحديد الدور', 'Détermination de la période et réduction du domaine d\'étude'],
+        ['حساب النهايات', 'Calcul des limites aux bornes'],
+        ['نهايات الدوال', 'Limites des fonctions numériques'],
+        ['اللا جذرية عند نقطة', 'Limites des fonctions irrationnelles en un point et à l\'infini'],
+        ['مبرهنات الترتيب', 'Théorèmes de comparaison et d\'encadrement'],
+        ['مبرهنة الدركيين', 'Théorème des gendarmes (encadrement)'],
+        ['تقنيات التعميل والمرافق', 'Techniques de factorisation et d\'expression conjuguée'],
+        ['اتصال الدوال الاعتيادية', 'Continuité des fonctions usuelles'],
+        ['اتصال واشتقاق', 'Continuité et dérivabilité'],
+        ['الاتصال والنهايات', 'Continuité et limites'],
+        ['الاتصال والاشتقاق', 'Continuité et dérivation'],
+        ['الاشتقاق وتطبيقاته', 'Dérivation et ses applications'],
+        ['الاشتقاق على اليمين واليسار', 'Dérivabilité à droite et à gauche'],
+        ['الاشتقاق', 'Dérivation'],
+        ['النهايات', 'Limites'],
+        ['نصف المماس', 'Demi-tangente et interprétation géométrique'],
+        ['التأويل الهندسي', 'Interprétation géométrique du nombre dérivé'],
+        ['إنشاء المماس', 'Construction géométrique de la tangente'],
+        ['حساب المشتقات', 'Calcul des fonctions dérivées'],
+        ['حساب المشتقة', 'Calcul de la fonction dérivée'],
+        ['مشتقات الدوال', 'Dérivées des fonctions usuelles et composées'],
+        ['المشتقة النونية', 'Dérivée n-ième et dérivées successives'],
+        ['مشتقة', 'Dérivée de fonction'],
+        ['إشارة المشتقة', 'Signe de la dérivée et sens de variation'],
+        ['تقعر المنحنى', 'Concavité de la courbe et points d\'inflexion'],
+        ['دراسة تقعر المنحنى', 'Étude de la concavité de la courbe (Cf)'],
+        ['إثبات المتفاوتات', 'Démonstration d\'inégalités à l\'aide de la dérivation'],
+        ['الاستمثال', 'Problèmes d\'optimisation'],
+        ['المقارب الأفقي', 'Asymptotes horizontale et verticale'],
+        ['المقاربين الأفقي والعمودي', 'Asymptotes horizontale et verticale'],
+        ['المقارب المائل', 'Asymptote oblique'],
+        ['إنشاء المنحنى', 'Construction de la courbe représentative (Cf)'],
+        ['الإنشاء الهندسي المتقن للمنحنى', 'Construction géométrique précise de la courbe'],
+        ['إنشاء منحنيات', 'Construction des courbes de fonctions'],
+        ['تمثيل دوال', 'Représentation graphique de fonctions'],
+        ['دراسة وتمثيل دوال', 'Étude et représentation graphique de fonctions'],
+        ['دراسة دوال', 'Étude complète de fonctions'],
+        ['المناقشة المبيانية', 'Discussion graphique des solutions d\'une équation'],
+        ['مناقشة حلول المعادلة', 'Discussion graphique suivant les valeurs du paramètre m'],
+        ['جدول تغيرات ومطاريف دالة', 'Tableau de variations et extremums d\'une fonction'],
+        ['الكلفة الحدية', 'Modélisation du coût marginal et du coût total'],
+        ['دالة الكلفة والربح', 'Fonctions de coût, revenu et profit'],
+        ['ربحاً أقصى', 'Quantité de production maximisant le profit'],
+        ['المسائل الاقتصادية', 'Modélisation et résolution de problèmes économiques'],
+        ['تطبيقاته الاقتصادية', 'Applications économiques et financières'],
+        ['تطبيقاتها الاقتصادية', 'Applications économiques et de gestion'],
+        ['متتالية هندسية مساعدة', 'Exploitation d\'une suite géométrique auxiliaire'],
+        ['المتتالية المساعدة الهندسية', 'Suite géométrique auxiliaire pour le terme général et la limite'],
+        ['التوظيفات المالية', 'Modélisation des placements financiers'],
+        ['مدة التوظيف المالي', 'Détermination de la durée de placement financier'],
+        ['الفائدة البسيطة والمركبة', 'Intérêts simples et intérêts composés'],
+        ['وجود دالة أصلية', 'Existence et détermination de fonctions primitives'],
+        ['شرطاً بدئياً', 'Primitive vérifiant une condition initiale'],
+        ['القواعد الجبرية', 'Propriétés et règles de calcul algébrique'],
+        ['الخاصية الجبرية المميزة', 'Propriété algébrique fondamentale du logarithme et nombre e'],
+        ['قواعد الحساب على', 'Règles de calcul algébrique sur l\'exponentielle'],
+        ['الترميز', 'Notation et propriétés fondamentales'],
+        ['النمو الأسي', 'Modèles de croissance exponentielle'],
+        ['حساب التكاملات', 'Calcul d\'intégrales'],
+        ['التكامل والترتيب', 'Intégrale et ordre (positivité, linéarité)'],
+        ['صيغة تغيير المتغير', 'Formule d\'intégration par changement de variable'],
+        ['مساحة حيز مستو', 'Calcul de l\'aire d\'un domaine plan'],
+        ['مساحة مثلث', 'Coordonnées du produit vectoriel et aire d\'un triangle'],
+        ['السحب والفرز', 'Calcul des probabilités dans des situations de tirage'],
+        ['السحب بالتتابع', 'Tirages successifs avec ou sans remise'],
+        ['السحب في آن واحد', 'Tirage simultané et combinaisons'],
+        ['تشكيل اللجان', 'Modélisation et dénombrement de comités'],
+        ['مراقبة الجودة', 'Applications au contrôle de qualité'],
+        ['حساب P_A(B)', 'Calcul de probabilités conditionnelles P_A(B) et P(A∩B)'],
+        ['حساب P(A)', 'Calcul de la probabilité P(A) = card(A)/card(Ω)'],
+        ['الحدث المضاد', 'Probabilité de l\'événement contraire'],
+        ['اتحاد وتقاطع حدثين', 'Probabilité de la réunion et de l\'intersection d\'événements'],
+        ['العمليات على الأحداث', 'Opérations sur les événements'],
+        ['قانون احتمال', 'Loi de probabilité d\'une variable aléatoire X'],
+        ['دالة التجزيء', 'Fonction de répartition, espérance E(X), variance V(X) et écart-type σ(X)'],
+        ['حدثان مستقلان', 'Événements indépendants'],
+        ['التجارب العشوائية المستقلة', 'Épreuves aléatoires indépendantes'],
+        ['تجربة برنولي', 'Épreuve de Bernoulli et loi binomiale'],
+        ['جمع مصفوفتين', 'Addition de deux matrices'],
+        ['ضرب مصفوفة في عدد', 'Multiplication d\'une matrice par un scalaire'],
+        ['جداء مصفوفتين', 'Produit de deux matrices carrées d\'ordre 2 et 3'],
+        ['مصفوفة الوحدة', 'Matrice identité et inverse matriciel'],
+        ['الحساب المصفوفي', 'Applications du calcul matriciel en économie et gestion'],
+        ['التصغير والتكبير', 'Applications d\'agrandissement et de réduction'],
+        ['السلم الهندسي', 'Échelle géométrique et proportions'],
+        ['تمثيل المكعب والهرم', 'Représentation du cube, pyramide, cylindre et prisme'],
+        ['مساحات وحجوم المجسمات', 'Calcul des aires et des volumes des solides usuels'],
+        ['تطبيقاتها الفنية', 'Applications artistiques et de design'],
+        ['الحل العام', 'Solution générale et solution particulière'],
+        ['المعادلة المميزة', 'Équation caractéristique du second degré'],
+        ['الحالات الثلاث للمميز', 'Les trois cas du discriminant Δ'],
+        ['الشروط البدئية', 'Détermination de la solution vérifiant les conditions initiales'],
+        ['تغيرات المتغير المرتبطة بها', 'Équations se ramenant à une équation différentielle linéaire'],
+        ['العمليات المتجهية', 'Opérations vectorielles dans l\'espace'],
+        ['الارتباط الخطي', 'Colinéarité et dépendance linéaire de vecteurs'],
+        ['استوائية ثلاث متجهات', 'Coplanarité de trois vecteurs'],
+        ['تحديد معادلة مستوى', 'Détermination de l\'équation cartésienne d\'un plan'],
+        ['معادلة مستوى معرف بنقطة', 'Équation d\'un plan défini par un point et un vecteur normal'],
+        ['منظم متجهة', 'Expression analytique du produit scalaire et norme d\'un vecteur'],
+        ['تقاطع فلكة ومستوى', 'Intersection d\'une sphère et d\'un plan ou d\'une droite'],
+        ['مجموعة فارغة) ومستوى مماس لفلكة', 'Cas d\'intersection et équation du plan tangent à une sphère'],
+        ['المستوى المماس لفلكة', 'Plan tangent à une sphère'],
+        ['توجيه الفضاء', 'Orientation de l\'espace et repère orthonormé direct'],
+        ['الإحداثيات التحليلية', 'Coordonnées analytiques du produit vectoriel'],
+        ['إحداثيات u ∧ v', 'Coordonnées du produit vectoriel u ∧ v et calcul d\'aires'],
+        ['متجهات الفضاء', 'Vecteurs de l\'espace'],
+        ['تحليلية الفضاء', 'Géométrie analytique dans l\'espace'],
+        ['قيمة حقيقة عبارة', 'Valeur de vérité et négation d\'une proposition'],
+        ['العطف، الفصل، النفي', 'Conjonction, disjonction et négation logique'],
+        ['ترتيبها في التعبير عن الخاصيات', 'Ordre des quantificateurs dans l\'expression des propriétés'],
+        ['بفصل الحالات، بمثال مضاد', 'Raisonnement par disjonction des cas, contre-exemple et récurrence'],
+        ['العمليات الجبرية على المجموعات', 'Propriétés des opérations algébriques sur les ensembles'],
+        ['العمليات على المجموعات المنتهية', 'Opérations sur les ensembles finis et cardinal'],
+        ['تعريف التطبيق', 'Définition d\'une application'],
+        ['تساوي تطبيقين', 'Égalité de deux applications'],
+        ['إثبات الكف', 'Majoration, minoration et monotonie'],
+        ['مجموعة تعريف g∘f', 'Ensemble de définition de la fonction composée g∘f'],
+        ['رتابة المركب', 'Monotonie de la composée de deux fonctions'],
+        ['وجود ووحدانية المرجح', 'Existence et unicité du barycentre'],
+        ['صيغة الاختزال', 'Propriété d\'associativité et formule de réduction'],
+        ['تحديد المعاملات', 'Détermination des coefficients barycentriques'],
+        ['تلاقي المستقيمات', 'Applications au concours de droites et lieux géométriques'],
+        ['التعبير المثلثي والمتجهي', 'Expressions trigonométrique et vectorielle du produit scalaire'],
+        ['علاقة الكاشي', 'Théorème d\'Al-Kashi et relations métriques'],
+        ['حساب المساحات والزوايا', 'Calcul d\'aires et de mesures d\'angles'],
+        ['المعادلة الديكارتية والتمثيل البارامتري لدائرة', 'Équation cartésienne et représentation paramétrique d\'un cercle'],
+        ['البرهان على صيغ الجمع', 'Démonstration des formules d\'addition trigonométriques'],
+        ['استنتاج صيغ الضعف', 'Formules de duplication (angle double)'],
+        ['النصف بدلالة t = tan(x/2)', 'Formules de l\'angle moitié en fonction de t = tan(x/2)'],
+        ['المعادلات المثلثية الأساسية', 'Résolution des équations trigonométriques fondamentales'],
+        ['معادلة a·cos(x)', 'Résolution de l\'équation a·cos(x) + b·sin(x) = c'],
+        ['الوسط الحسابي والهندسي', 'Moyennes arithmétique et géométrique'],
+        ['دراسة متتاليات من النمط', 'Étude des suites récurrentes affines et homographiques'],
+        ['التعريف بـ (ε، α)', 'Définition quantifiée (ε, α) de la limite'],
+        ['التعريف بـ ε', 'Définition quantifiée (ε, N) de la convergence'],
+        ['نهايات sin(x)/x', 'Limites trigonométriques fondamentales en 0'],
+        ['الإنشاء الهندسي لصورة نقطة', 'Construction géométrique de l\'image d\'un point, segment et droite'],
+        ['الحفاظ على المسافة', 'Conservation de la distance, des angles orientés et du barycentre'],
+        ['إثبات تساوي المسافات', 'Applications à l\'égalité de distances et à l\'orthogonalité'],
+        ['إنشاء الأشكال الهندسية', 'Construction de configurations géométriques'],
+        ['المعادلة y"+ω²y=0', 'Équation différentielle harmonique y" + ω²y = 0'],
+        ['قواسم ومضاعفات عدد صحيح', 'Diviseurs et multiples d\'un entier relatif'],
+        ['تحديد بواقي القسمة', 'Applications à la détermination des restes de division'],
+        ['تحديد PGCD و PPCM', 'Détermination du PGCD et du PPCM'],
+        ['مبدأ الجداء', 'Principe fondamental du produit et de la somme'],
+        ['صيغ n^p و A_n^p', 'Formules des arrangements A_n^p, n^p et factorielle n!'],
+        ['حساب A_n^p', 'Calcul de A_n^p, n^p et n!'],
+        ['خاصيات الأعداد C_n^p', 'Propriétés des coefficients binomiaux C_n^p'],
+        ['حساب C_n^p', 'Calcul des combinaisons C_n^p et tirage simultané'],
+        ['نشر (a+b)^n', 'Formule du binôme de Newton (a+b)^n'],
+        ['الصيغة التحليلية', 'Expression analytique dans un repère orthonormé'],
+        ['إثبات وجود', 'Applications du TVI à l\'existence de solutions'],
+        ['حل المعادلات المرتبطة بها', 'Résolution d\'équations et d\'inéquations associées'],
+        ['حل معادلات ومتراجحات', 'Résolution d\'équations et d\'inéquations'],
+        ['حل المعادلة', 'Résolution d\'équations'],
+        ['حل المعادلات', 'Résolution d\'équations'],
+        ['صيغة اشتقاق f^{-1}', 'Formule de dérivation de la fonction réciproque'],
+        ['مبرهنتي رول و TAF', 'Démonstration du théorème de Rolle et du TAF'],
+        ['كل متتالية تزايدية ومكبورة متقاربة', 'Théorème de convergence monotone (suite croissante majorée)'],
+        ['نهايات الترتيب', 'Critères de convergence par comparaison'],
+        ['تعريف المتتاليتين المتجاورتين', 'Définition de deux suites adjacentes'],
+        ['تساوي نهايتهما', 'Convergence vers une limite commune'],
+        ['استقرار المجال', 'Stabilité d\'un intervalle par une fonction'],
+        ['رتابة المتتالية', 'Sens de variation d\'une suite récurrente'],
+        ['المعادلات اللوغاريتمية', 'Équations et inéquations logarithmiques'],
+        ['نهايات ln(x)', 'Limites fondamentales de la fonction ln'],
+        ['تعريف log_a(x)', 'Logarithme de base a : définition et propriétés'],
+        ['العلاقة log(10^r)', 'Relation fondamentale log(10^r) = r'],
+        ['خاصيات log(a·b)', 'Propriétés algébriques du logarithme décimal'],
+        ['نهايات e^x', 'Limites fondamentales de la fonction exponentielle'],
+        ['تعريف exp كدالة عكسية', 'Définition de exp comme bijection réciproque de ln'],
+        ['تعريف x^α', 'Fonctions puissances x^α = exp(α·ln(x)) et dérivation'],
+        ['العمليات في C', 'Opérations algébriques dans l\'ensemble C'],
+        ['التمثيل الهندسي', 'Représentation géométrique et affixe'],
+        ['الخاصيات الجبرية للمرافق والمعيار', 'Propriétés du conjugué et du module |z|'],
+        ['صيغتا دي موافر وأولير', 'Formules de De Moivre et d\'Euler'],
+        ['تطبيقاتهما في الإخطاط المثلثي', 'Applications à la linéarisation trigonométrique'],
+        ['حساب المجاميع', 'Calcul de sommes trigonométriques'],
+        ['تحديد الجذرين المربعين لعدد عقدي', 'Détermination des racines carrées d\'un nombre complexe'],
+        ['مجموع وجداء الحلين', 'Relations entre coefficients et racines (somme et produit)'],
+        ['طبيعة التحويل', 'Nature et éléments caractéristiques des transformations complexes'],
+        ['خاصيات الموافقة', 'Propriétés de la congruence modulo n'],
+        ['مبرهنتا بوزو وغوص', 'Théorèmes de Bézout et de Gauss'],
+        ['المعادلات الديوفانتية', 'Résolution des équations diophantiennes ax + by = c dans Z²'],
+        ['خاصيات الحساب في زمرة', 'Règles de calcul dans un groupe'],
+        ['الشرط المميز للزمرة الجزئية', 'Caractérisation d\'un sous-groupe'],
+        ['توزيعية قانون على آخر', 'Distributivité d\'une loi sur une autre'],
+        ['قواسم الصفر', 'Diviseurs de zéro et anneau intègre'],
+        ['الفضاء المتجهي', 'Espace vectoriel réel et sous-espace vectoriel'],
+        ['الأساس r، صيغة', 'Raison r et terme général d\'une suite arithmétique'],
+        ['الأساس q، صيغة', 'Raison q et terme général d\'une suite géométrique'],
+        ['نهاية q^n', 'Limites des suites géométriques q^n et puissances n^k'],
+        ['حل f(x)', 'Résolution graphique d\'équations et d\'inéquations'],
+        ['نفي عبارة مكممة', 'Négation d\'une proposition quantifiée'],
+        ['جداول الحقيقة', 'Tables de vérité et lois logiques'],
+        ['التأويل الجبري', 'Interprétation algébrique'],
+        ['الهندسي للمحدودية', 'Interprétation géométrique d\'une fonction bornée'],
+        ['القيم القصوية والدنوية', 'Valeurs maximales et minimales (extremums)'],
+        ['القيم القصوية', 'Extremums (valeurs maximales et minimales)'],
+        ['الدنوية المحلية والمطلقة', 'Extremums locaux et absolus'],
+        ['دالة الجذر المربع ودالة المكعب', 'Variations et représentation des fonctions racine carrée et cube'],
+        ['تعريف المرجح', 'Définition et propriétés du barycentre'],
+        ['تحديد مركز ثقل مثلث', 'Centre de gravité d\'un triangle'],
+        ['حساب إحداثيات', 'Calcul des coordonnées dans le repère'],
+        ['شرط تعامد متجهتين', 'Condition d\'orthogonalité de deux vecteurs'],
+        ['مساحة المثلث', 'Déterminant et calcul de l\'aire d\'un triangle'],
+        ['دائرة معرفة بمركز وشعاع', 'Cercle défini par son centre et son rayon ou par un diamètre'],
+        ['تحديد مماس الدائرة', 'Équation de la droite tangente à un cercle'],
+        ['حساب الحدود وتوظيف الترجع', 'Calcul de termes et raisonnement par récurrence sur les suites'],
+        ['متتاليات مساعدة', 'Suites auxiliaires pour l\'expression du terme général'],
+        ['إثبات صيغ الجمع والفرق', 'Formules d\'addition et de soustraction trigonométriques'],
+        ['تبسيط المجاميع', 'Simplification de sommes trigonométriques'],
+        ['الجداءات المثلثية', 'Transformation de produits trigonométriques'],
+        ['إثبات المتطابقات المثلثية', 'Démonstration d\'identités trigonométriques'],
+        ['تحديد الحلول في مجال معلوم', 'Détermination des solutions dans un intervalle donné'],
+        ['حالات خاصة (نصف دورة وربع دورة)', 'Cas particuliers : demi-tour et quart de tour'],
+        ['صورة مستقيم، قطعة', 'Image d\'une droite, d\'un segment et d\'un cercle'],
+        ['الجذرية عند المحدات', 'Limites des fonctions rationnelles aux bornes'],
+        ['تقنيات إزالة عدم التعيين بالتعميل', 'Levée d\'indétermination par factorisation'],
+        ['الضرب في المرافق', 'Multiplication par l\'expression conjuguée'],
+        ['تغيير المتغير', 'Changement de variable'],
+        ['الدوال المثلثية', 'Fonctions trigonométriques'],
+        ['تطبيقاتها في التأطير', 'Applications à l\'encadrement'],
+        ['مسألة شاملة وفق الإطار المرجعي', 'Problème de synthèse selon le cadre référentiel national'],
+        ['الدالة اللوغاريتمية', 'Fonction logarithme népérien'],
+        ['مجموعات الأعداد', 'Ensembles de nombres'],
+        ['الدوال العددية', 'Fonctions numériques'],
+        ['الهندسة المستوية', 'Géométrie plane'],
+        ['الحساب العددي', 'Calcul numérique'],
+        ['الحسابيات', 'Arithmétique'],
+        ['المرجح', 'Barycentre'],
+        ['الإسقاط', 'Projection dans le plan'],
+        ['الاتصال', 'Continuité']
     ];
+
+    const FRENCH_TRACK_LABELS = {
+        TCS: 'Tronc Commun Scientifique (BIOF)',
+        TCL: 'Tronc Commun Lettres et SHS',
+        TCLSH: 'Tronc Commun Lettres et SHS',
+        '1BAC_EXP': '1ère Bac Sciences Expérimentales (BIOF)',
+        '1BAC_SM': '1ère Bac Sciences Mathématiques (BIOF)',
+        '1BAC_ECO': '1ère Bac Sciences Économiques et Gestion',
+        '1BAC_LSH': '1ère Bac Lettres et Sciences Humaines',
+        '1BAC_ARTS': '1ère Bac Arts Appliqués',
+        '2BAC_EXP': '2ème Bac Sciences Expérimentales (PC / SVT — BIOF)',
+        '2BAC_SM': '2ème Bac Sciences Mathématiques (A & B — BIOF)',
+        '2BAC_ECO': '2ème Bac Sciences Économiques et Gestion',
+        '2BAC_LSH': '2ème Bac Lettres et Sciences Humaines',
+        '2BAC_ARTS': '2ème Bac Arts Appliqués'
+    };
+
+    const FRENCH_DOMAIN_LABELS = {
+        'التحليل': 'Analyse',
+        'الجبر': 'Algèbre',
+        'الهندسة': 'Géométrie',
+        'الاحتمالات': 'Probabilités',
+        'الإحصاء': 'Statistiques',
+        'الحسابيات': 'Arithmétique',
+        'الأعداد العقدية': 'Nombres complexes',
+        'البنيات الجبرية': 'Structures algébriques'
+    };
+
+    function getTrackLabelForLang(trackObj, levelKey, isFr) {
+        if (!isFr) {
+            return (trackObj && (trackObj.shortName || trackObj.name)) || levelKey;
+        }
+        if (FRENCH_TRACK_LABELS[levelKey]) return FRENCH_TRACK_LABELS[levelKey];
+        if (trackObj && trackObj.frenchName && !/[\u0600-\u06FF]/.test(trackObj.frenchName)) {
+            return trackObj.frenchName;
+        }
+        return String(levelKey || '').replace(/_/g, '-');
+    }
+
+    function getTrackDomainsForLang(trackObj, isFr) {
+        const rawDomains = (trackObj && trackObj.cadreReferentiel && Array.isArray(trackObj.cadreReferentiel.domains))
+            ? trackObj.cadreReferentiel.domains.map(d => (d && (d.domain || d.name)) || '').filter(Boolean)
+            : [];
+        if (!isFr) {
+            return rawDomains.length > 0 ? rawDomains.join('، ') : 'التحليل والجبر والهندسة والاحتمالات';
+        }
+        if (rawDomains.length === 0) {
+            return 'Analyse, Algèbre, Géométrie et Probabilités';
+        }
+        const frList = [];
+        rawDomains.forEach(dName => {
+            const s = String(dName || '').trim();
+            if (!/[\u0600-\u06FF]/.test(s)) {
+                if (s && !frList.includes(s)) frList.push(s);
+                return;
+            }
+            let matchedAny = false;
+            for (const [arD, frD] of Object.entries(FRENCH_DOMAIN_LABELS)) {
+                if (s.includes(arD)) {
+                    matchedAny = true;
+                    if (!frList.includes(frD)) frList.push(frD);
+                }
+            }
+            if (!matchedAny) {
+                const tr = translateMathTextToFrench(s, 'Domaine du programme', 1);
+                if (tr && !frList.includes(tr)) frList.push(tr);
+            }
+        });
+        return frList.length > 0 ? frList.join(', ') : 'Analyse, Algèbre, Géométrie et Probabilités';
+    }
+
+    function extractCleanMathTokens(raw) {
+        const candidates = raw.match(/[A-Za-z0-9_^{}\[\]()+=<>≤≥≠±∞Δℝℤℚℕℂ'∘\/·-]+/g) || [];
+        const cleaned = [];
+        for (let i = 0; i < candidates.length; i++) {
+            let tok = candidates[i].trim().replace(/^[\/·\-]+|[\/·\-]+$/g, '');
+            // Strip unbalanced outer parentheses
+            const openCount = (tok.match(/\(/g) || []).length;
+            const closeCount = (tok.match(/\)/g) || []).length;
+            if (openCount !== closeCount) {
+                tok = tok.replace(/^\(+|\)+$/g, '');
+            }
+            // Collapse double outer parens like ((Cf)) -> (Cf)
+            tok = tok.replace(/^\(\(([^()]+)\)\)$/, '($1)');
+            // Must contain at least one Latin letter or mathematical set/symbol (never pure digits or percentages)
+            if (!/[A-Za-zℝℤℚℕℂΔ∞]/.test(tok)) continue;
+            if (tok.length < 2 && !/[ℝℤℚℕℂΔ]/.test(tok)) continue;
+            if (!cleaned.includes(tok)) cleaned.push(tok);
+        }
+        return cleaned;
+    }
 
     function translateMathTextToFrench(arText, fallbackFrTitle, idx) {
         const raw = String(arText || '').trim();
         if (!raw) return fallbackFrTitle || `Section ${idx || 1}`;
         if (!/[\u0600-\u06FF]/.test(raw)) return raw;
+
+        // Handle didactic wrapper prefixes from decomposeAxisIntoParagraphs
+        const prefix1 = 'التأطير النظري، التعاريف والخاصيات الأساسية:';
+        const prefix2 = 'تقنيات الحساب، التأويل، والتمارين التطبيقية:';
+        if (raw.startsWith(prefix1)) {
+            const inner = raw.slice(prefix1.length).trim();
+            const innerFr = translateMathTextToFrench(inner, fallbackFrTitle, idx);
+            return `Cadre théorique, définitions et propriétés : ${innerFr}`;
+        }
+        if (raw.startsWith(prefix2)) {
+            const inner = raw.slice(prefix2.length).trim();
+            const innerFr = translateMathTextToFrench(inner, fallbackFrTitle, idx);
+            return `Techniques de calcul, interprétation et applications : ${innerFr}`;
+        }
 
         for (let i = 0; i < MATH_AR_TO_FR_PHRASES.length; i++) {
             const [arP, frP] = MATH_AR_TO_FR_PHRASES[i];
@@ -2024,9 +2437,7 @@
             }
         }
 
-        const mathTokens = (raw.match(/[A-Za-z0-9_^{}\[\]()+=<>≤≥≠±∞Δℝℤℚℕℂ'∘\/·-]+/g) || [])
-            .map(t => t.trim())
-            .filter(t => t.length >= 2 || /[ℝℤℚℕℂΔ]/.test(t));
+        const mathTokens = extractCleanMathTokens(raw);
 
         if (matchedTerms.length > 0) {
             const base = matchedTerms.slice(0, 3).join(', ');
@@ -2037,11 +2448,26 @@
         if (fallbackFrTitle) {
             const extraMath = mathTokens.slice(0, 2).join(' ; ');
             return extraMath
-                ? `${fallbackFrTitle} — Volet ${idx || 1} (${extraMath})`
-                : `${fallbackFrTitle} — Axe ${idx || 1}`;
+                ? `${fallbackFrTitle} (${extraMath})`
+                : `${fallbackFrTitle} — Section ${idx || 1}`;
         }
 
-        return `Notions fondamentales et applications — Volet ${idx || 1}`;
+        return `Notions fondamentales et applications (${idx || 1})`;
+    }
+
+    function translateWeightedTopicsToFrench(rawText, fallbackFrTitle, exNum) {
+        const raw = String(rawText || '').trim();
+        if (!raw) return '';
+        if (!/[\u0600-\u06FF]/.test(raw)) return raw;
+
+        const segments = raw.split(/\s*\+\s*/).map(s => s.trim()).filter(Boolean);
+        return segments.map((seg, sIdx) => {
+            const pctMatch = seg.match(/\((\d+\s*%)\)\s*$/);
+            const pctSuffix = pctMatch ? ` (${pctMatch[1].replace(/\s+/g, '')})` : '';
+            const topicPart = pctMatch ? seg.slice(0, pctMatch.index).trim() : seg;
+            const frTopic = translateMathTextToFrench(topicPart, fallbackFrTitle || 'Chapitre évalué', exNum || (sIdx + 1));
+            return `${frTopic}${pctSuffix}`;
+        }).join(' + ');
     }
 
     function buildPart1StartupForTrack(levelKey, effLang) {
@@ -2051,11 +2477,11 @@
         if (!trackObj) return baseList;
 
         const isFr = effLang === 'fr';
-        const trackLabel = isFr ? (trackObj.frenchName || trackObj.shortName || levelKey) : (trackObj.name || trackObj.shortName || levelKey);
+        const trackLabel = getTrackLabelForLang(trackObj, levelKey, isFr);
         const wkHours = Number(trackObj.weeklyHours) || 4;
         const coeff = Number(trackObj.coefficient) || 4;
-        const numExams = Number(trackObj.numberOfExams) || 3;
-        const examDur = Number(trackObj.examDurationHours) || 2;
+        const numExams = Number(trackObj.examsPerSemester || trackObj.numberOfExams) || 3;
+        const examDur = Number(trackObj.examDuration || trackObj.examDurationHours) || 2;
 
         let prereqScopeAr = 'مكتسبات السلك الإعدادي (الحساب العددي، المعادلات، الدوال الخطية والتآلفية، مبرهنة فيتاغورس وطاليس)';
         let prereqScopeFr = 'Acquis du cycle collégial (calcul numérique, équations, fonctions affines, théorèmes de Pythagore et Thalès)';
@@ -2073,8 +2499,8 @@
                 semester: 's1',
                 order: 0,
                 title: isFr
-                    ? `Partie 1 : Rentrée scolaire et Évaluation diagnostique (${trackObj.shortName || levelKey})`
-                    : `الجزء الأول: انطلاق السنة الدراسية والتقويم التشخيصي (${trackObj.shortName || levelKey})`,
+                    ? `Partie 1 : Rentrée scolaire et Évaluation diagnostique (${trackLabel})`
+                    : `الجزء الأول: انطلاق السنة الدراسية والتقويم التشخيصي (${trackLabel})`,
                 axes: [
                     {
                         id: 'ax_1',
@@ -2164,9 +2590,8 @@
         if (!trackObj) return baseList;
 
         const isFr = effLang === 'fr';
-        const domains = (trackObj.cadreReferentiel && Array.isArray(trackObj.cadreReferentiel.domains))
-            ? trackObj.cadreReferentiel.domains.map(d => d.name).join('، ')
-            : 'التحليل والجبر والهندسة والاحتمالات';
+        const trackLabel = getTrackLabelForLang(trackObj, levelKey, isFr);
+        const domains = getTrackDomainsForLang(trackObj, isFr);
 
         const is2Bac = String(levelKey).startsWith('2BAC');
         const is1BacRegional = ['1BAC_LSH', '1BAC_ECO', '1BAC_ARTS'].includes(levelKey);
@@ -2187,14 +2612,14 @@
                 semester: 's1',
                 order: 99,
                 title: isFr
-                    ? `Partie 4 : Annexe pédagogique, Soutien et Activités intégrées (${trackObj.shortName || levelKey})`
-                    : `الجزء الرابع: الملحق التربوي، الدعم، والأنشطة المندمجة (${trackObj.shortName || levelKey})`,
+                    ? `Partie 4 : Annexe pédagogique, Soutien et Activités intégrées (${trackLabel})`
+                    : `الجزء الرابع: الملحق التربوي، الدعم، والأنشطة المندمجة (${trackLabel})`,
                 axes: [
                     {
                         id: 'ax_1',
                         title: isFr
-                            ? `1. Soutien pédagogique, remédiation et préparation aux examens (${trackObj.shortName || levelKey})`
-                            : `1. الدعم التربوي والمعالجة والتحضير للامتحانات (${trackObj.shortName || levelKey})`,
+                            ? `1. Soutien pédagogique, remédiation et préparation aux examens (${trackLabel})`
+                            : `1. الدعم التربوي والمعالجة والتحضير للامتحانات (${trackLabel})`,
                         paragraphs: [
                             {
                                 id: 'p_1',
@@ -2203,7 +2628,7 @@
                                     ? [
                                         'Séance de soutien et remédiation ciblée suite à l\'analyse des erreurs des Devoirs Surveillés',
                                         'Séance de rattrapage et accompagnement méthodologique pour les élèves en difficulté',
-                                        `Consolidation des domaines du programme (${trackObj.shortName || levelKey})`
+                                        `Consolidation des domaines du programme (${domains})`
                                     ]
                                     : [
                                         'حصة دعم ومعالجة مركزة للتعثرات المرصودة بعد تصحيح الفروض المحروسة',
@@ -2286,6 +2711,7 @@
         if (!trackObj || !trackObj.semesters) return baseList;
 
         const isFr = effLang === 'fr';
+        const trackLabel = getTrackLabelForLang(trackObj, levelKey, isFr);
         return ['s1', 's2'].map((semKey, sIdx) => {
             const semObj = trackObj.semesters[semKey];
             const sched = (semObj && Array.isArray(semObj.examSchedule)) ? semObj.examSchedule : [];
@@ -2300,10 +2726,13 @@
                 const corrWkLabel = formatWeekBadge(ex.correctionWeek, isFr);
                 const durH = Number(ex.durationHours) || Number(trackObj.examDurationHours) || 2;
                 const topicsText = ex.topics
-                    ? (isFr ? translateMathTextToFrench(ex.topics, 'Chapitres évalués', exNum) : ex.topics)
+                    ? (isFr ? translateWeightedTopicsToFrench(ex.topics, 'Chapitres évalués', exNum) : ex.topics)
+                    : '';
+                const weightsText = ex.officialWeights
+                    ? (isFr ? translateWeightedTopicsToFrench(ex.officialWeights, 'Pondération officielle', exNum) : ex.officialWeights)
                     : '';
                 const topicsInfo = topicsText ? (isFr ? `Contenus : ${topicsText}` : `المضامين: ${topicsText}`) : '';
-                const weightsInfo = ex.officialWeights ? (isFr ? `Barème (Note 142-08) : ${ex.officialWeights}` : `الأوزان (المذكرة 142-08): ${ex.officialWeights}`) : '';
+                const weightsInfo = weightsText ? (isFr ? `Barème (Note 142-08) : ${weightsText}` : `الأوزان (المذكرة 142-08): ${weightsText}`) : '';
                 const subHeader = [topicsInfo, weightsInfo].filter(Boolean).join(' — ');
                 return {
                     id: `ax_${eIdx + 1}`,
@@ -2339,8 +2768,8 @@
                 semester: semKey,
                 order: sIdx + 1,
                 title: isFr
-                    ? `Contrôle Continu — Semestre ${sIdx + 1} (${trackObj.shortName || levelKey})`
-                    : `المراقبة المستمرة — ${sIdx === 0 ? 'الأسدس الأول' : 'الأسدس الثاني'} (${trackObj.shortName || levelKey})`,
+                    ? `Contrôle Continu — Semestre ${sIdx + 1} (${trackLabel})`
+                    : `المراقبة المستمرة — ${sIdx === 0 ? 'الأسدس الأول' : 'الأسدس الثاني'} (${trackLabel})`,
                 axes
             };
         });
@@ -2513,6 +2942,42 @@
         });
     }
 
+    function mergeImportedAndCustomLessons(lessonsList, levelKey, effLang, effPart) {
+        if (effPart !== 'lessons') return lessonsList || [];
+        const store = ensureChecklistStore();
+        const overridesMap = (store && typeof store.__customLessonOverrides === 'object') ? store.__customLessonOverrides : null;
+        const customLessonsMap = (store && typeof store.__customLessons === 'object') ? store.__customLessons : null;
+
+        let mergedList = (lessonsList || []).map(ls => {
+            if (overridesMap && overridesMap[ls.id]) {
+                const ov = overridesMap[ls.id];
+                return {
+                    ...ls,
+                    title: ov.title || ls.title,
+                    axes: Array.isArray(ov.axes) && ov.axes.length > 0 ? ov.axes : ls.axes,
+                    hours: ov.hours || ls.hours,
+                    isAdoptedCustom: true
+                };
+            }
+            return ls;
+        });
+
+        const bucketKey = `${levelKey}__${effLang}`;
+        const extraLessons = (customLessonsMap && Array.isArray(customLessonsMap[bucketKey]))
+            ? customLessonsMap[bucketKey]
+            : [];
+        if (extraLessons.length > 0) {
+            const existingIds = new Set(mergedList.map(l => l.id));
+            extraLessons.forEach(cl => {
+                if (cl && cl.id && !existingIds.has(cl.id)) {
+                    mergedList.push(cl);
+                    existingIds.add(cl.id);
+                }
+            });
+        }
+        return mergedList;
+    }
+
     function getStructuredLessonsForTrack(levelKey, lang, part) {
         const effLang = lang === 'fr' ? 'fr' : 'ar';
         const effPart = part || 'lessons';
@@ -2533,14 +2998,17 @@
         }
 
         if (levelKey === '2BAC_EXP') {
-            return applyCustomParagraphItems(effLang === 'fr' ? STRUCTURED_2BAC_EXP_FR : STRUCTURED_2BAC_EXP_AR);
+            const base2Bac = effLang === 'fr' ? STRUCTURED_2BAC_EXP_FR : STRUCTURED_2BAC_EXP_AR;
+            return applyCustomParagraphItems(mergeImportedAndCustomLessons(base2Bac, levelKey, effLang, effPart));
         }
         if (levelKey === 'TCS' && effLang === 'fr') {
-            return applyCustomParagraphItems(STRUCTURED_TCS_FR);
+            return applyCustomParagraphItems(mergeImportedAndCustomLessons(STRUCTURED_TCS_FR, levelKey, effLang, effPart));
         }
 
         const cacheKey = `${levelKey}__${effLang}`;
-        if (_generatedSyllabusCache[cacheKey]) return applyCustomParagraphItems(_generatedSyllabusCache[cacheKey]);
+        if (_generatedSyllabusCache[cacheKey]) {
+            return applyCustomParagraphItems(mergeImportedAndCustomLessons(_generatedSyllabusCache[cacheKey], levelKey, effLang, effPart));
+        }
 
         const cur = window.MOROCCAN_SECONDARY_MATH_CURRICULUM || {};
         const trackObj = cur[levelKey] || cur.TCS || cur['2BAC_EXP'];
@@ -2582,7 +3050,7 @@
         });
 
         _generatedSyllabusCache[cacheKey] = lessons;
-        return applyCustomParagraphItems(lessons);
+        return applyCustomParagraphItems(mergeImportedAndCustomLessons(lessons, levelKey, effLang, effPart));
     }
 
     // =========================================================================
@@ -3242,14 +3710,20 @@
             });
         }
 
+        const isLitTrack = ['TCL', 'TCLSH', '1BAC_LSH', '2BAC_LSH', '1BAC_ARTS', '2BAC_ARTS'].includes(levelKey);
+        const taxonomySummary = isLitTrack
+            ? 'م1: تطبيق مباشر (60%) · م2: استحضار وتوليف (40%)'
+            : 'م1: تطبيق مباشر (40%) · م2: استحضار وتوظيف (45%) · م3: توليف وتعمق (15%)';
+
         return {
             trackName: track.shortName || track.name || levelKey,
             coefficient: track.coefficient ?? 5,
             weeklyHours: track.weeklyHours ?? 5,
-            examsPerSemester: track.examsPerSemester ?? 3,
-            examDurationHours: track.examDurationHours ?? 2,
-            continuousWeight: track.continuousWeight ?? 25,
-            note142Summary: track.note142Summary || 'تطبيق مباشر (40%) · استحضار وتطبيق (45%) · توليف وتعمق (15%)',
+            examsPerSemester: track.examsPerSemester ?? track.numberOfExams ?? 3,
+            examDurationHours: Number(track.examDurationHours || track.examDuration) || 2,
+            continuousWeight: track.continuousWeight ?? 0,
+            note142Summary: track.note142Summary || taxonomySummary,
+            taxonomySummary,
             plannedHours,
             loggedHours,
             examTarget,
@@ -5003,7 +5477,7 @@
             : state.levelKey;
         const curAll = window.MOROCCAN_SECONDARY_MATH_CURRICULUM || {};
         const activeTrackSpec = curAll[levelKeyForInsp] || curAll.TCS || {};
-        const isLitTrack = ['TCLSH', '1BAC_LSH', '2BAC_LSH', '1BAC_ARTS', '2BAC_ARTS'].includes(levelKeyForInsp);
+        const isLitTrack = ['TCL', 'TCLSH', '1BAC_LSH', '2BAC_LSH', '1BAC_ARTS', '2BAC_ARTS'].includes(levelKeyForInsp);
         const skillBreakdownLabel = isLitTrack
             ? '60% المستوى المهاري I (تطبيق مباشر) · 40% المستوى المهاري II (استحضار وتوليف)'
             : '40% المستوى المهاري I · 45% المستوى المهاري II · 15% المستوى المهاري III (توليف واستدلال)';
@@ -5021,7 +5495,7 @@
                     </div>
                     <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
                         <button type="button" onclick="window.StructuredCahier.printStructuredMatrix(true)" style="padding:7px 12px; border-radius:8px; border:1px solid #1e3a8a; background:#eff6ff; color:#1e3a8a; font-family:'Cairo',sans-serif; font-size:0.76rem; font-weight:900; cursor:pointer; display:inline-flex; align-items:center; gap:5px;">
-                            🖨️ طباعة الدفتر الرسمي الشامل (3 أجزاء)
+                            🖨️ طباعة الدفتر الرسمي الشامل (4 أجزاء — مذكرة 155)
                         </button>
                         <button type="button" onclick="if(window.generateOfficialInspectionDossierPrint) window.generateOfficialInspectionDossierPrint();" style="padding:7px 12px; border-radius:8px; border:1px solid #047857; background:#ecfdf5; color:#065f46; font-family:'Cairo',sans-serif; font-size:0.76rem; font-weight:900; cursor:pointer; display:inline-flex; align-items:center; gap:5px;">
                             📋 ملف التفتيش وحصيلة مجالس الأقسام PDF
@@ -5049,7 +5523,7 @@
                         </div>
                         <div style="background:#ffffff; border:1px solid #dbeafe; border-radius:7px; padding:6px 10px;">
                             <div style="color:#64748b; font-weight:700;">الفروض المحروسة في الأسدس</div>
-                            <div style="color:#6d28d9; font-weight:900; margin-top:2px;">${activeTrackSpec.examsPerSemester || 3} فروض (${esc(activeTrackSpec.examDuration || 'ساعتان (2h)')})</div>
+                            <div style="color:#6d28d9; font-weight:900; margin-top:2px;">${activeTrackSpec.examsPerSemester || 3} فروض (${Number(activeTrackSpec.examDuration) || 2} س لكل فرض)</div>
                         </div>
                         <div style="background:#ffffff; border:1px solid #dbeafe; border-radius:7px; padding:6px 10px;">
                             <div style="color:#64748b; font-weight:700;">الفروض المنزلية في الأسدس</div>
@@ -5102,6 +5576,47 @@
         `;
     }
 
+    let _isRenderingAll = false;
+
+    function populateManualFormFieldsFromCurrentSelection(showToastIfUpdated) {
+        const lesson = getActiveLesson();
+        if (!lesson) return false;
+        if (state.pendingChecks.size > 0) {
+            const structuredAxes = buildStructuredAxesFromSelection(lesson, state.pendingChecks);
+            const summary = buildSummaryFromStructuredAxes(lesson, structuredAxes, state.lang);
+
+            const numInput = document.getElementById('lessonLogNumber');
+            if (numInput) {
+                numInput.value = lesson.title;
+                if (typeof window.onLessonLogNumberChanged === 'function') {
+                    window.onLessonLogNumberChanged(lesson.title);
+                }
+            }
+            const titleHidden = document.getElementById('lessonLogTitle');
+            if (titleHidden) titleHidden.value = structuredAxes.map(a => a.title).join(' | ');
+
+            if (typeof window.setLessonLogAxesFields === 'function') {
+                window.setLessonLogAxesFields(structuredAxes);
+            }
+            const summaryEl = document.getElementById('lessonLogSummary');
+            if (summaryEl) summaryEl.value = summary;
+
+            if (showToastIfUpdated && typeof window.showAppToast === 'function') {
+                window.showAppToast(`✓ تم تعبئة النموذج بـ ${state.pendingChecks.size} عنصر من «${lesson.title}» للمراجعة أو التعديل`, 'success');
+            }
+            return true;
+        }
+        // If no items checked yet and lessonLogNumber is empty, prefill lesson title
+        const numInput = document.getElementById('lessonLogNumber');
+        if (numInput && !String(numInput.value || '').trim()) {
+            numInput.value = lesson.title;
+            if (typeof window.onLessonLogNumberChanged === 'function') {
+                window.onLessonLogNumberChanged(lesson.title);
+            }
+        }
+        return false;
+    }
+
     function renderModeSwitcher() {
         const host = document.getElementById('structuredCahierModeBarHost');
         if (!host) return;
@@ -5117,42 +5632,76 @@
         });
         const pct = totalItems > 0 ? Math.round((doneItems / totalItems) * 100) : 0;
         const massarStats = getMassarSyncStatsForClass(cls);
+        const annualSyncState = getOfficialAnnualDistributionSyncState(cls);
+        const readiness = computeInspectionReadiness(cls);
+        const cahierSummaryForAdmin = getCompletedCahierReportForClass(cls, { includeGuidanceNotes: state.includeGuidanceNotesInAdminReport });
+        const pendingCount = state.pendingChecks.size;
+        const isManualMode = state.mode === 'manual';
 
         host.innerHTML = `
-            <div class="sc-mode-bar" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; background:#ffffff; border:1px solid #cbd5e1; border-radius:12px; padding:10px 14px; margin-bottom:14px;">
-                <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-                    <div class="sc-mode-tabs" style="display:inline-flex; background:#f1f5f9; padding:4px; border-radius:10px; gap:4px; flex-wrap:wrap;">
-                        <button type="button" onclick="window.StructuredCahier.setMode('selector')" class="sc-mode-tab ${state.mode === 'selector' ? 'is-active is-selector' : ''}" style="padding:8px 14px; border-radius:8px; border:none; cursor:pointer; font-family:'Cairo',sans-serif; font-size:0.81rem; font-weight:800; white-space:nowrap; transition:all 0.15s; background:${state.mode === 'selector' ? '#1e3a8a' : 'transparent'}; color:${state.mode === 'selector' ? '#ffffff' : '#334155'};">
-                            ⚡ تدوين سريع بالقوائم المنسدلة والعلامة
+            <div class="sc-mode-bar" style="display:flex; flex-direction:column; gap:10px; background:linear-gradient(135deg,#ffffff 0%,#f8fafc 100%); border:1.5px solid #cbd5e1; border-radius:12px; padding:12px 14px; margin-bottom:14px; box-shadow:0 2px 8px rgba(15,23,42,0.04);">
+                <!-- Row 1: Unified Direct-Activation Mode Switcher (5 Modes) + Primary Immediate Save Action -->
+                <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; padding-bottom:10px; border-bottom:1px solid #e2e8f0;">
+                    <div class="sc-mode-tabs" role="tablist" aria-label="أنماط العمل في دفتر النصوص" style="display:inline-flex; background:#f1f5f9; padding:4px; border-radius:10px; gap:5px; flex-wrap:wrap; border:1px solid #e2e8f0;">
+                        <button type="button" id="btnModeSelectorView" onclick="window.StructuredCahier.setMode('selector')" class="sc-mode-tab ${state.mode === 'selector' ? 'is-active is-selector' : ''}" style="display:inline-flex; align-items:center; gap:6px; padding:7px 13px; border-radius:8px; border:none; cursor:pointer; font-family:'Cairo',sans-serif; font-size:0.8rem; font-weight:800; white-space:nowrap; transition:all 0.15s; background:${state.mode === 'selector' ? '#1e3a8a' : 'transparent'}; color:${state.mode === 'selector' ? '#ffffff' : '#334155'};">
+                            <span>⚡ التدوين الهيكلي السريع</span>
+                            <span style="padding:1px 7px; border-radius:99px; font-size:0.7rem; font-variant-numeric:tabular-nums; background:${state.mode === 'selector' ? 'rgba(255,255,255,0.22)' : '#e2e8f0'}; color:${state.mode === 'selector' ? '#ffffff' : '#1e3a8a'};">${pendingCount > 0 ? pendingCount + ' محدد' : doneItems + '/' + totalItems}</span>
                         </button>
-                        <button type="button" onclick="window.StructuredCahier.setMode('matrix')" class="sc-mode-tab ${state.mode === 'matrix' ? 'is-active is-matrix' : ''}" style="padding:8px 14px; border-radius:8px; border:none; cursor:pointer; font-family:'Cairo',sans-serif; font-size:0.81rem; font-weight:800; white-space:nowrap; transition:all 0.15s; background:${state.mode === 'matrix' ? '#047857' : 'transparent'}; color:${state.mode === 'matrix' ? '#ffffff' : '#334155'};">
-                            📊 دفتر النصوص الشبكي التفاعلي (وضع العلامة المباشر)
+                        <button type="button" id="btnModeManualView" onclick="window.StructuredCahier.setMode('manual')" class="sc-mode-tab ${isManualMode ? 'is-active is-manual' : ''}" style="display:inline-flex; align-items:center; gap:6px; padding:7px 13px; border-radius:8px; border:none; cursor:pointer; font-family:'Cairo',sans-serif; font-size:0.8rem; font-weight:800; white-space:nowrap; transition:all 0.15s; background:${isManualMode ? '#4338ca' : 'transparent'}; color:${isManualMode ? '#ffffff' : '#334155'};" title="تفعيل نمط التحرير اليدوي المتقدم و LaTeX بشكل مباشر مع نقل العناصر المحددة آلياً للنموذج">
+                            <span>✍️ التحرير اليدوي و LaTeX</span>
+                            <span style="padding:1px 7px; border-radius:99px; font-size:0.7rem; font-variant-numeric:tabular-nums; background:${isManualMode ? 'rgba(255,255,255,0.22)' : '#e0e7ff'}; color:${isManualMode ? '#ffffff' : '#4338ca'};">${pendingCount > 0 ? 'تعبئة ' + pendingCount : 'LaTeX'}</span>
                         </button>
-                        <button type="button" id="btnModeTimelineView" onclick="window.StructuredCahier.setMode('timeline')" class="sc-mode-tab ${state.mode === 'timeline' ? 'is-active is-timeline' : ''}" style="padding:8px 14px; border-radius:8px; border:none; cursor:pointer; font-family:'Cairo',sans-serif; font-size:0.81rem; font-weight:800; white-space:nowrap; transition:all 0.15s; background:${state.mode === 'timeline' ? '#0f172a' : 'transparent'}; color:${state.mode === 'timeline' ? '#ffffff' : '#334155'};">
-                            🗓️ العرض الزمني للمقرر (Timeline: المنجز مقابل التوزيع السنوي)
+                        <button type="button" id="btnModeMatrixView" onclick="window.StructuredCahier.setMode('matrix')" class="sc-mode-tab ${state.mode === 'matrix' ? 'is-active is-matrix' : ''}" style="display:inline-flex; align-items:center; gap:6px; padding:7px 13px; border-radius:8px; border:none; cursor:pointer; font-family:'Cairo',sans-serif; font-size:0.8rem; font-weight:800; white-space:nowrap; transition:all 0.15s; background:${state.mode === 'matrix' ? '#047857' : 'transparent'}; color:${state.mode === 'matrix' ? '#ffffff' : '#334155'};">
+                            <span>📊 الشبكي التفاعلي</span>
+                            <span style="padding:1px 7px; border-radius:99px; font-size:0.7rem; font-variant-numeric:tabular-nums; background:${state.mode === 'matrix' ? 'rgba(255,255,255,0.22)' : '#dcfce7'}; color:${state.mode === 'matrix' ? '#ffffff' : '#047857'};">${pct}%</span>
                         </button>
-                        <button type="button" id="btnModeInspectionView" onclick="window.StructuredCahier.setMode('inspection')" class="sc-mode-tab ${state.mode === 'inspection' ? 'is-active is-inspection' : ''}" style="padding:8px 14px; border-radius:8px; border:none; cursor:pointer; font-family:'Cairo',sans-serif; font-size:0.81rem; font-weight:800; white-space:nowrap; transition:all 0.15s; background:${state.mode === 'inspection' ? '#7c2d12' : 'transparent'}; color:${state.mode === 'inspection' ? '#ffffff' : '#334155'};">
-                            🛡️ الجاهزية للتفتيش والتأشيرات
+                        <button type="button" id="btnModeTimelineView" onclick="window.StructuredCahier.setMode('timeline')" class="sc-mode-tab ${state.mode === 'timeline' ? 'is-active is-timeline' : ''}" style="display:inline-flex; align-items:center; gap:6px; padding:7px 13px; border-radius:8px; border:none; cursor:pointer; font-family:'Cairo',sans-serif; font-size:0.8rem; font-weight:800; white-space:nowrap; transition:all 0.15s; background:${state.mode === 'timeline' ? '#0f172a' : 'transparent'}; color:${state.mode === 'timeline' ? '#ffffff' : '#334155'};">
+                            <span>🗓️ العرض الزمني للمقرر</span>
+                            <span style="padding:1px 7px; border-radius:99px; font-size:0.7rem; font-variant-numeric:tabular-nums; background:${state.mode === 'timeline' ? 'rgba(255,255,255,0.22)' : '#dbeafe'}; color:${state.mode === 'timeline' ? '#ffffff' : '#1d4ed8'};">${annualSyncState.completedAxesCount || 0}/${annualSyncState.totalPlannedAxes || 0} محور</span>
+                        </button>
+                        <button type="button" id="btnModeInspectionView" onclick="window.StructuredCahier.setMode('inspection')" class="sc-mode-tab ${state.mode === 'inspection' ? 'is-active is-inspection' : ''}" style="display:inline-flex; align-items:center; gap:6px; padding:7px 13px; border-radius:8px; border:none; cursor:pointer; font-family:'Cairo',sans-serif; font-size:0.8rem; font-weight:800; white-space:nowrap; transition:all 0.15s; background:${state.mode === 'inspection' ? '#7c2d12' : 'transparent'}; color:${state.mode === 'inspection' ? '#ffffff' : '#334155'};">
+                            <span>🛡️ الجاهزية للتفتيش والتأشيرات</span>
+                            <span style="padding:1px 7px; border-radius:99px; font-size:0.7rem; font-variant-numeric:tabular-nums; background:${state.mode === 'inspection' ? 'rgba(255,255,255,0.22)' : readiness.statusBg}; color:${state.mode === 'inspection' ? '#ffffff' : readiness.statusColor};">${readiness.score}%</span>
+                        </button>
+                    </div>
+
+                    <div style="display:flex; align-items:center; gap:7px; flex-wrap:wrap;">
+                        <button type="button" id="btnDirectSaveCheckedSessionModeBar" onclick="window.StructuredCahier.saveCheckedSessionDirectly()" style="padding:8px 15px; border-radius:8px; border:none; background:linear-gradient(135deg,#059669,#047857); color:#ffffff; font-family:'Cairo',sans-serif; font-size:0.81rem; font-weight:900; cursor:pointer; white-space:nowrap; box-shadow:0 2px 6px rgba(5,150,105,0.22);">
+                            ✓ اعتماد وحفظ الحصة فوراً (${isManualMode && pendingCount === 0 ? 'حفظ النموذج' : (pendingCount > 0 ? pendingCount + ' عنصر' : 'حدد العناصر')})
                         </button>
                     </div>
                 </div>
 
-                <div class="sc-mode-meta" style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; font-size:0.78rem; color:#475569; font-weight:700; font-variant-numeric:tabular-nums;">
-                    <span>القسم: <strong style="color:#0f172a;">${esc(cls || 'غير محدد')}</strong></span>
-                    <span aria-hidden="true">·</span>
-                    <span>العناصر المنجزة: <strong style="color:#047857;">${doneItems} / ${totalItems}</strong> (${pct}%)</span>
-                    <button type="button" id="btnExportCahierToAdminReportModeBar" onclick="window.StructuredCahier.exportToAdminComprehensiveReport()" style="padding:6px 12px; border-radius:8px; border:1px solid #1e3a8a; background:#eff6ff; color:#1e3a8a; font-family:'Cairo',sans-serif; font-size:0.75rem; font-weight:800; cursor:pointer; white-space:nowrap;" title="تصدير قائمة المحاور والفقرات المنجزة في دفتر النصوص مباشرة إلى التقرير الإداري الشامل">
-                        تصدير المحاور للتقرير الإداري الشامل
-                    </button>
-                    <button type="button" id="btnMassarQuickSyncModeBar" onclick="window.StructuredCahier.syncAndExportToMassar()" style="padding:6px 12px; border-radius:8px; border:1px solid #0284c7; background:#f0f9ff; color:#0369a1; font-family:'Cairo',sans-serif; font-size:0.75rem; font-weight:800; cursor:pointer; white-space:nowrap;" title="تزامن وتصدير الحصص والمحاور والأنشطة المنجزة في دفتر النصوص إلى منظومة مسار بضغطة زر">
-                        مزامنة وتصدير مسار (${massarStats.syncedLogs})
-                    </button>
-                    <button type="button" onclick="window.StructuredCahier.printStructuredMatrix(false)" style="padding:6px 11px; border-radius:8px; border:1px solid #cbd5e1; background:#f8fafc; color:#0f172a; font-family:'Cairo',sans-serif; font-size:0.75rem; font-weight:800; cursor:pointer; white-space:nowrap;">
-                        🖨️ طباعة الجزء الحالي PDF
-                    </button>
-                    <button type="button" onclick="window.StructuredCahier.printStructuredMatrix(true)" style="padding:6px 11px; border-radius:8px; border:1px solid #1e3a8a; background:#ffffff; color:#1e3a8a; font-family:'Cairo',sans-serif; font-size:0.75rem; font-weight:800; cursor:pointer; white-space:nowrap;">
-                        📘 طباعة الدفتر الرسمي الكامل
-                    </button>
+                <!-- Row 2: Class Progress, Massar Auto-Sync, Administrative Comprehensive Report Export & Official PDF Print -->
+                <div class="sc-mode-meta" style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; font-size:0.75rem; color:#475569; font-weight:700; font-variant-numeric:tabular-nums;">
+                    <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                        <span style="background:#f8fafc; border:1px solid #e2e8f0; padding:4px 10px; border-radius:7px;">
+                            القسم: <strong style="color:#0f172a;">${esc(cls || 'غير محدد')}</strong> · الإنجاز: <strong style="color:#047857;">${doneItems}/${totalItems} (${pct}%)</strong>
+                        </span>
+                        <label style="display:inline-flex; align-items:center; gap:5px; background:#f0f9ff; border:1px solid #bae6fd; padding:4px 9px; border-radius:7px; color:#0369a1; font-weight:800; cursor:pointer;">
+                            <input type="checkbox" ${state.massarAutoSync ? 'checked' : ''} onchange="window.StructuredCahier.toggleMassarAutoSync(this.checked)" style="width:14px; height:14px; accent-color:#0284c7; margin:0; cursor:pointer;" />
+                            <span>ربط تلقائي بمسار (${massarStats.syncedLogs}/${massarStats.totalLogs} حصة · ${massarStats.syncedAxes} محور)</span>
+                        </label>
+                        <label style="display:inline-flex; align-items:center; gap:5px; background:#eff6ff; border:1px solid #bfdbfe; padding:4px 9px; border-radius:7px; color:#1d4ed8; font-weight:800; cursor:pointer;">
+                            <input type="checkbox" id="scIncludeGuidanceNotesInAdminReportCheck" ${state.includeGuidanceNotesInAdminReport ? 'checked' : ''} onchange="window.StructuredCahier.toggleIncludeGuidanceNotesInAdminReport(this.checked)" style="width:14px; height:14px; accent-color:#1d4ed8; margin:0; cursor:pointer;" />
+                            <span>تضمين الملاحظات التوجيهية بالتقرير الإداري (${cahierSummaryForAdmin.completedAxesCount}/${cahierSummaryForAdmin.totalPlannedAxes} محور · ${cahierSummaryForAdmin.completedParagraphsCount}/${cahierSummaryForAdmin.totalPlannedParagraphs} فقرة)</span>
+                        </label>
+                    </div>
+
+                    <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                        <button type="button" id="btnExportCahierToAdminReportModeBar" onclick="window.StructuredCahier.exportToAdminComprehensiveReport()" style="padding:5px 11px; border-radius:7px; border:1px solid #1e3a8a; background:#eff6ff; color:#1e3a8a; font-family:'Cairo',sans-serif; font-size:0.74rem; font-weight:800; cursor:pointer; white-space:nowrap;" title="تصدير قائمة المحاور والفقرات المنجزة في دفتر النصوص مباشرة إلى التقرير الإداري الشامل">
+                            📋 تصدير للتقرير الإداري
+                        </button>
+                        <button type="button" id="btnMassarQuickSyncModeBar" onclick="window.StructuredCahier.syncAndExportToMassar()" style="padding:5px 11px; border-radius:7px; border:1px solid #0284c7; background:#0284c7; color:#ffffff; font-family:'Cairo',sans-serif; font-size:0.74rem; font-weight:800; cursor:pointer; white-space:nowrap;" title="تزامن وتصدير الحصص والمحاور والأنشطة المنجزة في دفتر النصوص إلى منظومة مسار بضغطة زر">
+                            📤 تصدير مسار (CSV)
+                        </button>
+                        <button type="button" onclick="window.StructuredCahier.printStructuredMatrix(false)" style="padding:5px 10px; border-radius:7px; border:1px solid #cbd5e1; background:#ffffff; color:#0f172a; font-family:'Cairo',sans-serif; font-size:0.74rem; font-weight:800; cursor:pointer; white-space:nowrap;">
+                            🖨️ طباعة الجزء PDF
+                        </button>
+                        <button type="button" onclick="window.StructuredCahier.printStructuredMatrix(true)" style="padding:5px 10px; border-radius:7px; border:1px solid #1e3a8a; background:#1e3a8a; color:#ffffff; font-family:'Cairo',sans-serif; font-size:0.74rem; font-weight:800; cursor:pointer; white-space:nowrap;">
+                            📘 طباعة الدفتر الكامل
+                        </button>
+                    </div>
                 </div>
             </div>
         `;
@@ -5160,11 +5709,15 @@
 
     function applyModeVisibility() {
         const mainLayout = document.querySelector('#lessonLogView .lesson-log-layout');
+        const selectorHost = document.getElementById('structuredCahierSelectorHost');
         const matrixHost = document.getElementById('structuredCahierMatrixHost');
         const timelineHost = document.getElementById('structuredCahierTimelineHost');
         const inspectionHost = document.getElementById('structuredCahierInspectionHost');
         if (mainLayout) {
             mainLayout.style.display = (state.mode === 'matrix' || state.mode === 'timeline' || state.mode === 'inspection') ? 'none' : '';
+        }
+        if (selectorHost) {
+            selectorHost.style.display = state.mode === 'manual' ? 'none' : '';
         }
         if (matrixHost) {
             matrixHost.style.display = state.mode === 'matrix' ? 'block' : 'none';
@@ -5181,11 +5734,15 @@
     function applyManualEditorVisibility() {
         const manualWrap = document.getElementById('lessonLogManualAdvancedWrapper');
         if (manualWrap) {
-            manualWrap.style.display = state.showManualEditor ? 'block' : 'none';
+            const shouldShow = state.mode === 'manual' || Boolean(state.showManualEditor);
+            manualWrap.style.display = shouldShow ? 'block' : 'none';
         }
     }
 
     function renderCascadingSelectorPanel() {
+        if (!_isRenderingAll) {
+            renderModeSwitcher();
+        }
         const host = document.getElementById('structuredCahierSelectorHost');
         if (!host) return;
 
@@ -5221,7 +5778,8 @@
             const marker = st.total > 0 && st.done >= st.total
                 ? '✓ مكتمل'
                 : (st.done > 0 ? `${st.done}/${st.total}` : `0/${st.total}`);
-            return `<option value="${esc(ls.id)}" ${activeLesson && ls.id === activeLesson.id ? 'selected' : ''}>${ls.order ? ls.order + '. ' : ''}${esc(ls.title)} (${marker})</option>`;
+            const adoptedPrefix = ls.isAdoptedCustom ? '✨ ' : '';
+            return `<option value="${esc(ls.id)}" ${activeLesson && ls.id === activeLesson.id ? 'selected' : ''}>${adoptedPrefix}${ls.order ? ls.order + '. ' : ''}${esc(ls.title)} (${marker})</option>`;
         }).join('');
 
         // بناء خيارات المحاور
@@ -5431,18 +5989,33 @@
                     <div style="height:5px; background:#e2e8f0; border-radius:99px; overflow:hidden;" title="تقدم فقرات الدرس (${lessonPct}%)"><div style="width:${lessonPct}%; height:100%; background:#059669;"></div></div>
                     <div style="height:5px; background:#e2e8f0; border-radius:99px; overflow:hidden;" title="استهلاك الغلاف الزمني (${hoursPct}%)"><div style="width:${hoursPct}%; height:100%; background:${hoursBadgeColor};"></div></div>
                 </div>
-                <div style="font-size:0.74rem; color:#475569; line-height:1.45;">
-                    <strong style="color:#0f172a;">الكفاية التربوية المستهدفة (التوجيهات التربوية 2007):</strong> ${esc(officialMeta.competency)}
+                <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; font-size:0.74rem; color:#475569; line-height:1.45;">
+                    <div>
+                        <strong style="color:#0f172a;">الكفاية التربوية المستهدفة (التوجيهات التربوية 2007):</strong> ${esc(officialMeta.competency)}
+                    </div>
+                    <div style="display:inline-flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                        <span style="background:#f8fafc; border:1px solid #cbd5e1; color:#1e3a8a; padding:2px 8px; border-radius:6px; font-size:0.71rem; font-weight:800; font-variant-numeric:tabular-nums;" title="توزيع المستويات المهارية وفق المذكرة 142-08">
+                            🎯 ${esc(officialMeta.taxonomySummary)}
+                        </span>
+                        ${activeLesson.isAdoptedCustom ? `
+                            <span style="background:#f0fdf4; border:1px solid #86efac; color:#166534; padding:2px 8px; border-radius:6px; font-size:0.71rem; font-weight:900;">
+                                ✨ درس مستورد/معتمد آلياً
+                            </span>
+                            <button type="button" onclick="window.StructuredCahier.removeOrRestoreAdoptedLesson('${escJsAttr(activeLesson.id)}')" style="padding:2px 8px; border-radius:6px; border:1px solid #fca5a5; background:#fef2f2; color:#b91c1c; font-family:'Cairo',sans-serif; font-size:0.71rem; font-weight:800; cursor:pointer;" title="استعادة الهيكلة الرسمية الأصلية للدرس أو حذف الدرس المستورد">
+                                استعادة الأصل / حذف المستورد ↺
+                            </button>
+                        ` : ''}
+                    </div>
                 </div>
             </div>
         ` : (state.part === 'exams' ? `
             <div class="sc-exam-142-banner" style="background:#fffbeb; border:1px solid #fde68a; border-right:4px solid #d97706; border-radius:9px; padding:9px 13px; margin-bottom:12px; font-size:0.76rem; color:#78350f;">
                 <div style="font-weight:900; margin-bottom:3px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:6px;">
                     <span>📋 ضوابط المراقبة المستمرة — ${esc(officialMeta.trackName)} (المذكرة 142-08)</span>
-                    <span style="background:#ffffff; border:1px solid #fcd34d; color:#92400e; padding:1px 8px; border-radius:6px; font-size:0.72rem; font-variant-numeric:tabular-nums;">${officialMeta.examsPerSemester} فروض/دورة · مدة الفرض: ${officialMeta.examDurationHours} س · المراقبة المندمجة: ${officialMeta.continuousWeight}%</span>
+                    <span style="background:#ffffff; border:1px solid #fcd34d; color:#92400e; padding:1px 8px; border-radius:6px; font-size:0.72rem; font-variant-numeric:tabular-nums;">${officialMeta.examsPerSemester} فروض/دورة · مدة الفرض: ${officialMeta.examDurationHours} س · وزن الفروض المحروسة: 100% + فروض منزلية تكوينية</span>
                 </div>
                 <div style="font-weight:700; color:#92400e; line-height:1.45;">
-                    إلزامية التوثيق (مذكرة 142-08 ص 1 ومذكرة 155): تدوين مواضيع الفروض المحروسة والمنزلية وسلاليم التنقيط وتواريخ الإجراء والتصحيح وتقارير النتائج في دفتر النصوص.
+                    إلزامية التوثيق (مذكرة 142-08 ص 1 ومذكرة 155): تدوين مواضيع الفروض المحروسة والمنزلية وسلاليم التنقيط وتواريخ الإجراء والتصحيح وتقارير النتائج في دفتر النصوص · <strong>${esc(officialMeta.taxonomySummary)}</strong>.
                 </div>
             </div>
         ` : '');
@@ -5484,8 +6057,8 @@
                         <button type="button" id="btnAddNewOfficialLessonSelector" onclick="window.StructuredCahier.toggleNewLessonDropdown(event, 'selector')" style="padding:5px 12px; border-radius:7px; border:1px solid #047857; background:#059669; color:#ffffff; font-family:'Cairo',sans-serif; font-size:0.78rem; font-weight:800; cursor:pointer; white-space:nowrap;">
                             + إضافة درس جديد ▾
                         </button>
-                        <button type="button" onclick="window.StructuredCahier.setMode('timeline')" style="padding:5px 12px; border-radius:7px; border:1px solid #1e3a8a; background:#eff6ff; color:#1e3a8a; font-family:'Cairo',sans-serif; font-size:0.76rem; font-weight:800; cursor:pointer; white-space:nowrap;">
-                            العرض الزمني (Timeline) ↗
+                        <button type="button" id="btnImportAndExtractLessonSelector" onclick="window.openHandwrittenCameraScannerModal && window.openHandwrittenCameraScannerModal('lesson_plan', document.getElementById('lessonLogClassSelect') ? document.getElementById('lessonLogClassSelect').value : '')" style="padding:5px 12px; border-radius:7px; border:1px solid #0f766e; background:linear-gradient(135deg,#0d9488,#0f766e); color:#ffffff; font-family:'Cairo',sans-serif; font-size:0.78rem; font-weight:800; cursor:pointer; white-space:nowrap;" title="استيراد درس (ملف نصي/LaTeX/Markdown أو نص ملصق أو صورة بالكاميرا) واستخراج المحاور والفقرات آلياً واعتماده في دفتر النصوص">
+                            📥 استيراد درس واستخراج المحاور والفقرات آلياً ✨
                         </button>
                     </div>
                     <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
@@ -5498,18 +6071,29 @@
 
                 ${(state.showNewLessonDropdown && state.newLessonDropdownAnchor === 'selector') ? buildOfficialNewLessonDropdownHtml('selector') : ''}
 
-                <!-- 4-Part Official Cahier Tabs -->
+                <!-- 4-Part Official Cahier Tabs (Note 155) -->
                 <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:12px;">
                     ${[
                         { id: 'lessons', label: 'الجزء 2: الدروس والمحاور' },
                         { id: 'startup', label: 'الجزء 1: انطلاق السنة والتشخيصي' },
                         { id: 'exams', label: 'الجزء 3: المراقبة المستمرة (مذكرة 142-08)' },
                         { id: 'annex', label: 'الجزء 4: الملحق والدعم والأنشطة' }
-                    ].map(tab => `
-                        <button type="button" onclick="window.StructuredCahier.setPart('${tab.id}')" style="padding:6px 12px; border-radius:7px; border:1px solid ${state.part === tab.id ? '#1d4ed8' : '#cbd5e1'}; background:${state.part === tab.id ? '#eff6ff' : '#ffffff'}; color:${state.part === tab.id ? '#1d4ed8' : '#475569'}; font-family:'Cairo',sans-serif; font-size:0.77rem; font-weight:800; cursor:pointer; white-space:nowrap;">
-                            ${tab.label}
+                    ].map(tab => {
+                        const partLessons = getStructuredLessonsForTrack(state.levelKey, state.lang, tab.id);
+                        let pDone = 0, pTot = 0;
+                        partLessons.forEach(pl => {
+                            const c = countLessonCompletedItems(cls, pl);
+                            pDone += c.done;
+                            pTot += c.total;
+                        });
+                        const isActiveTab = state.part === tab.id;
+                        return `
+                        <button type="button" onclick="window.StructuredCahier.setPart('${tab.id}')" style="display:inline-flex; align-items:center; gap:6px; padding:6px 12px; border-radius:7px; border:1px solid ${isActiveTab ? '#1d4ed8' : '#cbd5e1'}; background:${isActiveTab ? '#eff6ff' : '#ffffff'}; color:${isActiveTab ? '#1d4ed8' : '#475569'}; font-family:'Cairo',sans-serif; font-size:0.77rem; font-weight:800; cursor:pointer; white-space:nowrap;">
+                            <span>${tab.label}</span>
+                            <span style="padding:1px 6px; border-radius:5px; font-size:0.69rem; font-variant-numeric:tabular-nums; background:${isActiveTab ? '#dbeafe' : '#f1f5f9'}; color:${pDone > 0 ? '#047857' : '#64748b'};">${pDone}/${pTot}</span>
                         </button>
-                    `).join('')}
+                        `;
+                    }).join('')}
                 </div>
 
                 <!-- 5 Cascading Dropdowns Row -->
@@ -5607,53 +6191,6 @@
                 </div>
 
                 ${parallelClassesHtml}
-
-                <!-- Export Completed Axes & Paragraphs to Comprehensive Administrative Report Strip -->
-                <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; padding:9px 12px; background:#eff6ff; border:1px solid #bfdbfe; border-radius:8px; margin-bottom:8px;">
-                    <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-                        <span style="font-size:0.78rem; font-weight:900; color:#1e3a8a;">
-                            التقرير الإداري الشامل (المحاور: ${cahierSummaryForAdmin.completedAxesCount}/${cahierSummaryForAdmin.totalPlannedAxes} · الفقرات: ${cahierSummaryForAdmin.completedParagraphsCount}/${cahierSummaryForAdmin.totalPlannedParagraphs})
-                        </span>
-                        <label style="display:inline-flex; align-items:center; gap:6px; font-size:0.76rem; font-weight:800; color:#1d4ed8; cursor:pointer;">
-                            <input type="checkbox" id="scIncludeGuidanceNotesInAdminReportCheck" ${state.includeGuidanceNotesInAdminReport ? 'checked' : ''} onchange="window.StructuredCahier.toggleIncludeGuidanceNotesInAdminReport(this.checked)" style="width:15px; height:15px; accent-color:#1d4ed8; margin:0; cursor:pointer;" />
-                            <span>تضمين الملاحظات التوجيهية لكل فقرة</span>
-                        </label>
-                    </div>
-                    <button type="button" id="btnExportCahierToAdminReportSelector" onclick="window.StructuredCahier.exportToAdminComprehensiveReport()" style="padding:6px 14px; border-radius:7px; border:1px solid #1e3a8a; background:#1e3a8a; color:#ffffff; font-family:'Cairo',sans-serif; font-size:0.77rem; font-weight:800; cursor:pointer; white-space:nowrap;">
-                        تصدير المحاور والفقرات المنجزة إلى التقرير الإداري الشامل
-                    </button>
-                </div>
-
-                <!-- Massar Automatic Activity Linking & One-Click Sync/Export Strip -->
-                <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; padding:9px 12px; background:#f0f9ff; border:1px solid #bae6fd; border-radius:8px; margin-bottom:10px;">
-                    <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-                        <label style="display:inline-flex; align-items:center; gap:6px; font-size:0.78rem; font-weight:800; color:#0369a1; cursor:pointer;">
-                            <input type="checkbox" ${state.massarAutoSync ? 'checked' : ''} onchange="window.StructuredCahier.toggleMassarAutoSync(this.checked)" style="width:16px; height:16px; accent-color:#0284c7; margin:0; cursor:pointer;" />
-                            <span>الربط التلقائي للأنشطة المنجزة مع «منظومة مسار»</span>
-                        </label>
-                        <span style="font-size:0.74rem; color:#0c4a6e; font-weight:700; font-variant-numeric:tabular-nums;">
-                            (الحصص المتزامنة: <strong>${massarStats.syncedLogs}/${massarStats.totalLogs}</strong> · المحاور المنجزة: <strong>${massarStats.syncedAxes}</strong>)
-                        </span>
-                    </div>
-                    <button type="button" id="btnMassarOneClickSyncExport" onclick="window.StructuredCahier.syncAndExportToMassar()" style="padding:6px 14px; border-radius:7px; border:1px solid #0284c7; background:#0284c7; color:#ffffff; font-family:'Cairo',sans-serif; font-size:0.77rem; font-weight:800; cursor:pointer; white-space:nowrap;">
-                        تزامن وتصدير الحصص والمحاور إلى مسار (CSV)
-                    </button>
-                </div>
-
-                <!-- Action Bar -->
-                <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; padding-top:10px; border-top:1px solid #e2e8f0;">
-                    <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-                        <button type="button" onclick="window.StructuredCahier.saveCheckedSessionDirectly()" style="padding:9px 18px; border-radius:8px; border:none; background:#059669; color:#ffffff; font-family:'Cairo',sans-serif; font-size:0.85rem; font-weight:800; cursor:pointer; white-space:nowrap;">
-                            ✓ اعتماد وحفظ الحصة فوراً (${checkedCount > 0 ? checkedCount + ' عنصر' : 'حدد العناصر'})
-                        </button>
-                        <button type="button" onclick="window.StructuredCahier.fillManualFormFromChecks()" style="padding:9px 14px; border-radius:8px; border:1px solid #93c5fd; background:#eff6ff; color:#1d4ed8; font-family:'Cairo',sans-serif; font-size:0.82rem; font-weight:800; cursor:pointer; white-space:nowrap;">
-                            تعبئة النموذج للمراجعة أو إضافة LaTeX
-                        </button>
-                    </div>
-                    <button type="button" onclick="window.StructuredCahier.toggleManualEditor()" style="padding:7px 12px; border-radius:8px; border:1px solid #cbd5e1; background:#ffffff; color:#475569; font-family:'Cairo',sans-serif; font-size:0.78rem; font-weight:700; cursor:pointer; white-space:nowrap;">
-                        ${state.showManualEditor ? 'إخفاء التحرير اليدوي المتقدم ▲' : 'إظهار التحرير اليدوي المتقدم (LaTeX / كتابة حرة) ▼'}
-                    </button>
-                </div>
             </div>
         `;
     }
@@ -6509,20 +7046,25 @@
     // 8. واجهة الأحداث التفاعلية العامة (Public Controller API)
     // =========================================================================
     function renderAll() {
-        syncStateWithActiveClass();
-        renderModeSwitcher();
-        renderCascadingSelectorPanel();
-        renderTopNewLessonDropdownHost();
-        if (state.mode === 'matrix') {
-            renderInteractiveMatrixView();
-        } else if (state.mode === 'timeline') {
-            renderTimelineView();
-        } else if (state.mode === 'inspection') {
-            renderInspectionView();
+        _isRenderingAll = true;
+        try {
+            syncStateWithActiveClass();
+            renderModeSwitcher();
+            renderCascadingSelectorPanel();
+            renderTopNewLessonDropdownHost();
+            if (state.mode === 'matrix') {
+                renderInteractiveMatrixView();
+            } else if (state.mode === 'timeline') {
+                renderTimelineView();
+            } else if (state.mode === 'inspection') {
+                renderInspectionView();
+            }
+            applyModeVisibility();
+            const activeCls = document.getElementById('lessonLogClassSelect')?.value || '';
+            syncWithOfficialAnnualDistribution(activeCls, { source: 'render_all' });
+        } finally {
+            _isRenderingAll = false;
         }
-        applyModeVisibility();
-        const activeCls = document.getElementById('lessonLogClassSelect')?.value || '';
-        syncWithOfficialAnnualDistribution(activeCls, { source: 'render_all' });
     }
 
     const StructuredCahier = {
@@ -7066,7 +7608,12 @@
         },
 
         setMode(mode) {
-            state.mode = (mode === 'matrix' || mode === 'timeline' || mode === 'inspection') ? mode : 'selector';
+            const validModes = ['selector', 'manual', 'matrix', 'timeline', 'inspection'];
+            state.mode = validModes.includes(mode) ? mode : 'selector';
+            state.showManualEditor = (state.mode === 'manual');
+            if (state.mode === 'manual') {
+                populateManualFormFieldsFromCurrentSelection(true);
+            }
             renderAll();
         },
 
@@ -7328,21 +7875,13 @@
         },
 
         toggleManualEditor() {
-            state.showManualEditor = !state.showManualEditor;
-            applyManualEditorVisibility();
-            renderCascadingSelectorPanel();
+            const nextMode = (state.mode === 'manual' || state.showManualEditor) ? 'selector' : 'manual';
+            this.setMode(nextMode);
         },
 
         setManualEditorOpen(open) {
             const shouldOpen = Boolean(open);
-            if (shouldOpen && (state.mode === 'matrix' || state.mode === 'timeline' || state.mode === 'inspection')) {
-                state.mode = 'selector';
-                applyModeVisibility();
-                renderModeSwitcher();
-            }
-            state.showManualEditor = shouldOpen;
-            applyManualEditorVisibility();
-            renderCascadingSelectorPanel();
+            this.setMode(shouldOpen ? 'manual' : 'selector');
         },
 
         fillManualFormFromChecks() {
@@ -7354,42 +7893,17 @@
                 }
                 return;
             }
-
-            const structuredAxes = buildStructuredAxesFromSelection(lesson, state.pendingChecks);
-            const summary = buildSummaryFromStructuredAxes(lesson, structuredAxes, state.lang);
-
-            const numInput = document.getElementById('lessonLogNumber');
-            if (numInput) {
-                numInput.value = lesson.title;
-                if (typeof window.onLessonLogNumberChanged === 'function') {
-                    window.onLessonLogNumberChanged(lesson.title);
-                }
-            }
-            const titleHidden = document.getElementById('lessonLogTitle');
-            if (titleHidden) titleHidden.value = structuredAxes.map(a => a.title).join(' | ');
-
-            if (typeof window.setLessonLogAxesFields === 'function') {
-                window.setLessonLogAxesFields(structuredAxes);
-            }
-            const summaryEl = document.getElementById('lessonLogSummary');
-            if (summaryEl) summaryEl.value = summary;
-
-            state.showManualEditor = true;
-            applyManualEditorVisibility();
-            renderCascadingSelectorPanel();
-
-            const manualWrap = document.getElementById('lessonLogManualAdvancedWrapper');
-            if (manualWrap) manualWrap.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-
-            if (typeof window.showAppToast === 'function') {
-                window.showAppToast(`✓ تم تعبئة النموذج بـ ${state.pendingChecks.size} عنصر من «${lesson.title}» للمراجعة أو التعديل`, 'success');
-            }
+            this.setMode('manual');
         },
 
         saveCheckedSessionDirectly() {
             const activeClass = document.getElementById('lessonLogClassSelect')?.value || '';
             if (!activeClass) {
                 if (typeof window.notifySafeToast === 'function') window.notifySafeToast('يرجى اختيار القسم أولاً.');
+                return;
+            }
+            if ((state.mode === 'manual' || state.showManualEditor) && state.pendingChecks.size === 0 && typeof window.saveLessonLog === 'function') {
+                window.saveLessonLog();
                 return;
             }
             const lesson = getActiveLesson();
@@ -7665,6 +8179,403 @@
         updateMatrixNote(itemKey, noteText) {
             setItemMetaNote(state.levelKey, itemKey, noteText);
             persistDbSafely();
+        },
+
+        autoExtractLessonStructureFromText(rawText, options = {}) {
+            const text = String(rawText || '').replace(/\r\n/g, '\n').trim();
+            const isFr = (options.lang || state.lang) === 'fr' || (!/[\u0600-\u06FF]/.test(text) && /[a-zA-Z]{4,}/.test(text));
+            const effLang = isFr ? 'fr' : 'ar';
+            const lvl = options.levelKey || state.levelKey || '2BAC_EXP';
+
+            if (!text) {
+                return {
+                    title: isFr ? 'Nouveau cours importé' : 'درس مستورد جديد',
+                    semester: options.semester || state.semester || 's1',
+                    hours: Number(options.hours) || 8,
+                    lang: effLang,
+                    axes: []
+                };
+            }
+
+            // 1) Try JSON parse if the user pasted a JSON lesson object
+            if (text.startsWith('{') && text.endsWith('}')) {
+                try {
+                    const parsed = JSON.parse(text);
+                    if (parsed && (parsed.title || parsed.lessonTitle) && Array.isArray(parsed.axes)) {
+                        return {
+                            title: String(parsed.title || parsed.lessonTitle).trim(),
+                            semester: parsed.semester || options.semester || state.semester || 's1',
+                            hours: Number(parsed.hours) || 8,
+                            lang: effLang,
+                            axes: parsed.axes.map((ax, aIdx) => ({
+                                id: `ax_${aIdx + 1}`,
+                                title: String(ax.title || `المحور ${aIdx + 1}`).trim(),
+                                paragraphs: (Array.isArray(ax.paragraphs) && ax.paragraphs.length > 0)
+                                    ? ax.paragraphs.map((p, pIdx) => ({
+                                        id: `p_${pIdx + 1}`,
+                                        title: /^\d+\)/.test(String(p.title || '')) ? String(p.title).trim() : `${pIdx + 1}) ${String(p.title || `فقرة ${pIdx + 1}`).trim()}`,
+                                        items: (Array.isArray(p.items) && p.items.length > 0)
+                                            ? p.items.map(String)
+                                            : buildDidacticItemsForParagraph(p.title || ax.title, pIdx, ax.paragraphs.length, aIdx === parsed.axes.length - 1, lvl, effLang)
+                                    }))
+                                    : decomposeAxisIntoParagraphs({ title: ax.title, desc: ax.content || ax.desc || ax.title }, aIdx, parsed.axes.length, { title: parsed.title }, lvl, effLang)
+                            }))
+                        };
+                    }
+                } catch (_e) {}
+            }
+
+            const lines = text.split('\n').map(l => l.trim()).filter(Boolean);
+            let detectedTitle = String(options.title || '').trim();
+            const axes = [];
+            let currentAxis = null;
+            let currentPara = null;
+
+            const titleLineRe = /^(?:عنوان\s*الدرس|الدرس\s*(?:رقم\s*\d+)?|درس|Chapitre\s*\d*|Cours|Titre\s*du\s*cours|\\chapter|\\title)\s*(?:[:\-–—]|\{)\s*([^}]+)\}?$/i;
+            const mdH1Re = /^#\s+(.+)$/;
+            const axisLineRe = /^(?:(?:المحور|محور|أولاً|أولا|اولاً|اولا|ثانياً|ثانيا|ثالثاً|ثالثا|رابعاً|رابعا|خامساً|خامسا|سادساً|سادسا|Axe|Partie|Chapitre)\s*(?:الأول|الاول|الثاني|الثالث|الرابع|الخامس|السادس|\d+|[IVX]+)?\s*[:\-–—.]\s*(.+)|([IVX]{1,4})\s*[)\-–—.]\s*(.+)|##\s+(.+)|\\section\*?\{([^}]+)\})$/i;
+            const paraLineRe = /^(?:(?:الفقرة|فقرة)\s*(?:\d+)?\s*[:\-–—.]\s*(.+)|(\d{1,2})\s*[)\-–—.]\s*(.+)|([أبجدهـ]|[a-d])\s*[)\-–—.]\s*(.+)|###\s+(.+)|\\subsection\*?\{([^}]+)\})$/i;
+            const itemLineRe = /^(?:[\-*•▪▸✓✔]\s+(.+)|\\item\s+(.+)|(نشاط(?:\s+تمهيدي|\s+بنائي)?|تعريف(?:\s+وترميز)?|خاصية|خاصيات|مبرهنة|نتيجة|برهان|مثال(?:\s+توضيحي)?|ملاحظة|تطبيق(?:\s+مباشر)?|تمرين(?:\s+تطبيقي|\s+توليفي)?|تمارين|Activité|Définition|Propriété|Théorème|Démonstration|Exemple|Remarque|Application|Exercice[s]?)\s*[:\-–—]\s*(.+))$/i;
+
+            lines.forEach((rawLine, idx) => {
+                const line = rawLine.replace(/\*\*/g, '').trim();
+                if (!line) return;
+
+                if (!detectedTitle) {
+                    const tMatch = line.match(titleLineRe) || (idx === 0 && line.match(mdH1Re));
+                    if (tMatch) {
+                        detectedTitle = String(tMatch[1] || '').trim();
+                        return;
+                    }
+                    if (idx === 0 && !axisLineRe.test(line) && !paraLineRe.test(line) && line.length <= 95) {
+                        detectedTitle = line.replace(/^#+\s*/, '').trim();
+                        return;
+                    }
+                }
+
+                const axMatch = line.match(axisLineRe);
+                if (axMatch) {
+                    const axTitle = String(axMatch[1] || axMatch[3] || axMatch[4] || axMatch[5] || '').trim();
+                    if (axTitle) {
+                        currentAxis = {
+                            title: axTitle,
+                            rawParagraphs: [],
+                            rawContentLines: []
+                        };
+                        axes.push(currentAxis);
+                        currentPara = null;
+                        return;
+                    }
+                }
+
+                const pMatch = line.match(paraLineRe);
+                if (pMatch) {
+                    const pTitle = String(pMatch[1] || pMatch[3] || pMatch[5] || pMatch[6] || pMatch[7] || '').trim();
+                    if (pTitle) {
+                        if (!currentAxis) {
+                            currentAxis = {
+                                title: isFr ? 'Axe 1 : Notions fondamentales et propriétés' : 'المحور الأول: المفاهيم والخاصيات الأساسية',
+                                rawParagraphs: [],
+                                rawContentLines: []
+                            };
+                            axes.push(currentAxis);
+                        }
+                        currentPara = {
+                            title: pTitle,
+                            items: []
+                        };
+                        currentAxis.rawParagraphs.push(currentPara);
+                        return;
+                    }
+                }
+
+                const itMatch = line.match(itemLineRe);
+                if (itMatch) {
+                    const itemTxt = itMatch[3]
+                        ? `${itMatch[3]}: ${String(itMatch[4] || '').trim()}`
+                        : String(itMatch[1] || itMatch[2] || '').trim();
+                    if (itemTxt) {
+                        if (!currentAxis) {
+                            currentAxis = {
+                                title: isFr ? 'Axe 1 : Contenu du cours' : 'المحور الأول: مضامين وأنشطة الدرس',
+                                rawParagraphs: [],
+                                rawContentLines: []
+                            };
+                            axes.push(currentAxis);
+                        }
+                        if (!currentPara) {
+                            // If bullet item is long and looks like a paragraph heading without existing paragraphs, treat as paragraph
+                            if (!itMatch[3] && currentAxis.rawParagraphs.length < 4 && itemTxt.length >= 10 && itemTxt.length <= 85) {
+                                currentPara = { title: itemTxt, items: [] };
+                                currentAxis.rawParagraphs.push(currentPara);
+                                return;
+                            }
+                            currentPara = {
+                                title: currentAxis.title,
+                                items: []
+                            };
+                            currentAxis.rawParagraphs.push(currentPara);
+                        }
+                        currentPara.items.push(itemTxt);
+                        return;
+                    }
+                }
+
+                // Fallback line handling
+                if (!currentAxis) {
+                    currentAxis = {
+                        title: line.length <= 80 ? line : (isFr ? 'Axe 1 : Notions fondamentales' : 'المحور الأول: المفاهيم الأساسية'),
+                        rawParagraphs: [],
+                        rawContentLines: line.length > 80 ? [line] : []
+                    };
+                    axes.push(currentAxis);
+                } else {
+                    currentAxis.rawContentLines.push(line);
+                }
+            });
+
+            if (!detectedTitle) {
+                detectedTitle = (axes[0] && axes[0].title) || (isFr ? 'Cours importé' : 'درس مستورد');
+            }
+
+            if (axes.length === 0) {
+                axes.push({
+                    title: detectedTitle,
+                    rawParagraphs: [],
+                    rawContentLines: [text]
+                });
+            }
+
+            const structuredAxes = axes.map((ax, aIdx) => {
+                const isLastAx = aIdx === axes.length - 1;
+                let paragraphs = [];
+
+                if (ax.rawParagraphs.length > 0) {
+                    paragraphs = ax.rawParagraphs.map((rp, pIdx) => {
+                        const cleanPTitle = String(rp.title || '').replace(/^\d+[\)\-\.]\s*/, '').trim();
+                        const builtItems = rp.items.length > 0
+                            ? rp.items
+                            : buildDidacticItemsForParagraph(cleanPTitle, pIdx, ax.rawParagraphs.length, isLastAx, lvl, effLang);
+                        return {
+                            id: `p_${pIdx + 1}`,
+                            title: `${pIdx + 1}) ${cleanPTitle}`,
+                            items: builtItems
+                        };
+                    });
+                } else {
+                    const descCombined = ax.rawContentLines.join('، ');
+                    paragraphs = decomposeAxisIntoParagraphs(
+                        { title: ax.title, desc: descCombined || ax.title },
+                        aIdx,
+                        axes.length,
+                        { title: detectedTitle, frenchTitle: detectedTitle },
+                        lvl,
+                        effLang
+                    );
+                }
+
+                return {
+                    id: `ax_${aIdx + 1}`,
+                    title: ax.title,
+                    paragraphs
+                };
+            });
+
+            return {
+                title: detectedTitle,
+                semester: options.semester || state.semester || 's1',
+                hours: Number(options.hours) || 8,
+                lang: effLang,
+                axes: structuredAxes
+            };
+        },
+
+        adoptImportedLessonStructure(lessonPayload, options = {}) {
+            if (!lessonPayload || typeof lessonPayload !== 'object') return null;
+            const targetClass = options.className || document.getElementById('lessonLogClassSelect')?.value || '';
+            const lvl = options.levelKey || (targetClass && typeof window.getCurriculumLevelForClass === 'function' ? window.getCurriculumLevelForClass(targetClass) : state.levelKey) || state.levelKey || '2BAC_EXP';
+            const effLang = (options.lang || lessonPayload.lang || state.lang) === 'fr' ? 'fr' : 'ar';
+            const semKey = (options.semester || lessonPayload.semester || state.semester) === 's2' ? 's2' : 's1';
+            const rawTitle = String(lessonPayload.title || lessonPayload.lessonTitle || '').trim() || (effLang === 'fr' ? 'Cours importé' : 'درس مستورد');
+
+            // Ensure axes & paragraphs are fully normalized
+            let rawAxes = Array.isArray(lessonPayload.axes) ? lessonPayload.axes : [];
+            if (rawAxes.length === 0 && (lessonPayload.rawText || lessonPayload.summaryContent)) {
+                const extracted = StructuredCahier.autoExtractLessonStructureFromText(lessonPayload.rawText || lessonPayload.summaryContent, {
+                    title: rawTitle,
+                    levelKey: lvl,
+                    lang: effLang,
+                    semester: semKey
+                });
+                rawAxes = extracted.axes || [];
+            }
+
+            const normalizedAxes = rawAxes.map((ax, aIdx) => {
+                const axTitle = String(ax.title || `المحور ${aIdx + 1}`).trim();
+                const isLastAx = aIdx === rawAxes.length - 1;
+                let paras = [];
+                if (Array.isArray(ax.paragraphs) && ax.paragraphs.length > 0) {
+                    paras = ax.paragraphs.map((p, pIdx) => {
+                        const cleanPTitle = String(p.title || p.content || axTitle).replace(/^\d+[\)\-\.]\s*/, '').trim();
+                        const items = (Array.isArray(p.items) && p.items.length > 0)
+                            ? p.items.map(it => String(it || '').trim()).filter(Boolean)
+                            : buildDidacticItemsForParagraph(cleanPTitle, pIdx, ax.paragraphs.length, isLastAx, lvl, effLang);
+                        return {
+                            id: `p_${pIdx + 1}`,
+                            title: `${pIdx + 1}) ${cleanPTitle}`,
+                            items
+                        };
+                    });
+                } else {
+                    paras = decomposeAxisIntoParagraphs(
+                        { title: axTitle, desc: ax.content || ax.desc || axTitle },
+                        aIdx,
+                        rawAxes.length,
+                        { title: rawTitle, frenchTitle: rawTitle },
+                        lvl,
+                        effLang
+                    );
+                }
+                return {
+                    id: `ax_${aIdx + 1}`,
+                    title: axTitle,
+                    paragraphs: paras
+                };
+            });
+
+            const store = ensureChecklistStore();
+            if (!store.__customLessons || typeof store.__customLessons !== 'object') {
+                store.__customLessons = {};
+            }
+            if (!store.__customLessonOverrides || typeof store.__customLessonOverrides !== 'object') {
+                store.__customLessonOverrides = {};
+            }
+
+            // Check if an existing lesson in this track matches the title (or if replaceExistingId is provided)
+            const existingLessons = getStructuredLessonsForTrack(lvl, effLang, 'lessons');
+            const norm = s => String(s || '').trim().toLowerCase().replace(/[\s\-_،,.:;()[\]«»]+/g, ' ');
+            const matchedExisting = options.targetLessonId
+                ? existingLessons.find(l => l.id === options.targetLessonId)
+                : existingLessons.find(l => norm(l.title) === norm(rawTitle));
+
+            let adoptedLesson = null;
+            if (matchedExisting && options.mode !== 'new') {
+                adoptedLesson = {
+                    ...matchedExisting,
+                    title: rawTitle,
+                    axes: normalizedAxes,
+                    hours: Number(lessonPayload.hours) || matchedExisting.hours || 8,
+                    isAdoptedCustom: true
+                };
+                store.__customLessonOverrides[matchedExisting.id] = {
+                    title: adoptedLesson.title,
+                    axes: adoptedLesson.axes,
+                    hours: adoptedLesson.hours,
+                    updatedAt: new Date().toISOString()
+                };
+            } else {
+                const bucketKey = `${lvl}__${effLang}`;
+                if (!Array.isArray(store.__customLessons[bucketKey])) {
+                    store.__customLessons[bucketKey] = [];
+                }
+                const customId = `${lvl}_${effLang}_${semKey}_imported_${Date.now()}`;
+                const semCount = existingLessons.filter(l => l.semester === semKey).length;
+                adoptedLesson = {
+                    id: customId,
+                    semester: semKey,
+                    order: semCount + 1,
+                    title: rawTitle,
+                    frenchTitle: effLang === 'fr' ? rawTitle : (lessonPayload.frenchTitle || ''),
+                    arabicTitle: effLang === 'ar' ? rawTitle : (lessonPayload.arabicTitle || ''),
+                    hours: Number(lessonPayload.hours) || 8,
+                    competency: lessonPayload.competency || 'استيعاب وتوظيف مفاهيم الدرس المستورد وحل مسائل مرتبطة به',
+                    examTarget: lessonPayload.examTarget || 'المراقبة المستمرة والامتحانات الإشهادية (المذكرة 142-08)',
+                    axes: normalizedAxes,
+                    isAdoptedCustom: true
+                };
+                store.__customLessons[bucketKey].push(adoptedLesson);
+            }
+
+            // Switch state to adopted lesson and select its first paragraph items (or all items if requested)
+            state.levelKey = lvl;
+            state.lang = effLang;
+            state.part = 'lessons';
+            state.semester = adoptedLesson.semester || semKey;
+            state.selectedLessonId = adoptedLesson.id;
+            state.selectedAxisId = 'all';
+            state.selectedParagraphId = 'all';
+            state.pendingChecks.clear();
+
+            if (options.preselectItems !== false) {
+                const selectAll = Boolean(options.selectAllItems);
+                adoptedLesson.axes.forEach((ax, aIdx) => {
+                    (ax.paragraphs || []).forEach((p, pIdx) => {
+                        if (selectAll || (aIdx === 0 && pIdx === 0)) {
+                            (p.items || []).forEach((_, iIdx) => {
+                                state.pendingChecks.add(makeItemKey(adoptedLesson.id, ax.id, p.id, iIdx));
+                            });
+                        }
+                    });
+                });
+            }
+
+            if (options.saveSessionImmediately && targetClass) {
+                const keysToSave = Array.from(state.pendingChecks);
+                if (keysToSave.length > 0) {
+                    syncCheckedItemsToLessonLog(targetClass, adoptedLesson, keysToSave, {
+                        date: options.date || document.getElementById('lessonLogDate')?.value || new Date().toISOString().slice(0, 10),
+                        homework: options.homework || '',
+                        notes: options.notes || 'تم استيراد الدرس واستخراج المحاور والفقرات آلياً واعتماده في دفتر النصوص',
+                        lang: effLang,
+                        part: 'lessons'
+                    });
+                    state.pendingChecks.clear();
+                }
+            }
+
+            persistDbSafely();
+            syncWithOfficialAnnualDistribution(targetClass, { source: 'adopt_imported_lesson', lessonId: adoptedLesson.id });
+            renderAll();
+
+            if (typeof window.showAppToast === 'function') {
+                const totalParas = adoptedLesson.axes.reduce((acc, a) => acc + (a.paragraphs ? a.paragraphs.length : 0), 0);
+                window.showAppToast(`✓ تم استيراد واعتماد درس «${adoptedLesson.title}» (${adoptedLesson.axes.length} محاور و ${totalParas} فقرات) في دفتر النصوص بنجاح`, 'success');
+            }
+
+            return adoptedLesson;
+        },
+
+        removeOrRestoreAdoptedLesson(lessonId, options = {}) {
+            const targetId = String(lessonId || state.selectedLessonId || '').trim();
+            if (!targetId) return false;
+            const store = ensureChecklistStore();
+            let modified = false;
+
+            if (store.__customLessonOverrides && typeof store.__customLessonOverrides === 'object' && store.__customLessonOverrides[targetId]) {
+                delete store.__customLessonOverrides[targetId];
+                modified = true;
+            }
+            if (store.__customLessons && typeof store.__customLessons === 'object') {
+                for (const bKey of Object.keys(store.__customLessons)) {
+                    if (Array.isArray(store.__customLessons[bKey])) {
+                        const prevLen = store.__customLessons[bKey].length;
+                        store.__customLessons[bKey] = store.__customLessons[bKey].filter(l => l && l.id !== targetId);
+                        if (store.__customLessons[bKey].length !== prevLen) modified = true;
+                    }
+                }
+            }
+
+            if (modified) {
+                state.pendingChecks.clear();
+                const targetClass = options.className || document.getElementById('lessonLogClassSelect')?.value || '';
+                persistDbSafely();
+                syncWithOfficialAnnualDistribution(targetClass, { source: 'restore_adopted_lesson', lessonId: targetId });
+                renderAll();
+                if (typeof window.showAppToast === 'function') {
+                    window.showAppToast('✓ تمت استعادة الهيكلة الرسمية الأصلية / حذف الدرس المستورد بنجاح', 'info');
+                }
+            }
+            return modified;
         },
 
         printStructuredMatrix
