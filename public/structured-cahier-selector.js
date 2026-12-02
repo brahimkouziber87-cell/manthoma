@@ -1885,7 +1885,125 @@
         ['فائض المستهلك وفائض المنتج', 'Surplus du consommateur et du producteur'],
         ['التناسبية', 'Proportionnalité'],
         ['النسب المئوية', 'Pourcentages'],
-        ['التمثيل بالمنظور', 'Représentation en perspective']
+        ['التمثيل بالمنظور', 'Représentation en perspective'],
+        ['الدالة المكبورة', 'Fonction majorée'],
+        ['الدوال المكبورة', 'Fonctions majorées, minorées et bornées'],
+        ['المصغورة', 'minorée'],
+        ['المحدودة', 'bornée'],
+        ['مقارنة دالتين', 'Comparaison de deux fonctions'],
+        ['الوضع النسبي', 'Position relative de deux courbes'],
+        ['صورة مجال', 'Image d\'un intervalle'],
+        ['مركب دالتين', 'Composée de deux fonctions'],
+        ['الدوال المرجعية', 'Fonctions de référence'],
+        ['الدالتين المرجعيتين', 'Fonctions de référence'],
+        ['الدوال الدورية', 'Fonctions périodiques'],
+        ['مرجح نقطتين', 'Barycentre de deux points pondérés'],
+        ['الخاصية المميزة', 'Propriété caractéristique'],
+        ['إحداثيات المرجح', 'Coordonnées du barycentre'],
+        ['مجموعات النقط', 'Ensemble de points dans le plan'],
+        ['الصيغة التحليلية للجداء السلمي', 'Expression analytique du produit scalaire'],
+        ['المتجهة المنظمية', 'Vecteur normal'],
+        ['متجهة منظمية', 'Vecteur normal'],
+        ['مسافة نقطة عن مستقيم', 'Distance d\'un point à une droite'],
+        ['مسافة نقطة عن مستوى', 'Distance d\'un point à un plan'],
+        ['المتتالية المكبورة', 'Suite majorée, minorée et bornée'],
+        ['رتابة متتالية', 'Monotonie d\'une suite'],
+        ['المتتاليات الحسابية', 'Suites arithmétiques'],
+        ['المتتاليات الهندسية', 'Suites géométriques'],
+        ['الحد العام', 'Terme général'],
+        ['مجموع حدود متتابعة', 'Somme de termes consécutifs'],
+        ['صيغ التحويل', 'Formules de transformation trigonométrique'],
+        ['صيغ الجمع والتحويل', 'Formules d\'addition et de transformation'],
+        ['تحويل جداء إلى مجموع', 'Transformation de produits en sommes'],
+        ['تحويل الجداء إلى مجموع', 'Transformation de produits en sommes'],
+        ['خاصيات الحفاظ', 'Propriétés de conservation'],
+        ['مركب دورانين', 'Composée de deux rotations'],
+        ['صور الأشكال الهندسية', 'Images des figures géométriques usuelles'],
+        ['النهاية المنتهية واللانهائية', 'Limite finie et limite infinie'],
+        ['النهايات عند عدد', 'Limites en un point et à l\'infini'],
+        ['النهاية على اليمين واليسار', 'Limite à droite et à gauche'],
+        ['العمليات على النهايات', 'Opérations sur les limites'],
+        ['الأشكال غير المحددة', 'Formes indéterminées'],
+        ['النهايات والترتيب', 'Limites et ordre (théorème des gendarmes)'],
+        ['النهايات المثلثية', 'Limites trigonométriques usuelles'],
+        ['المشتقة الثانية', 'Dérivée seconde'],
+        ['عناصر تماثل منحنى', 'Éléments de symétrie d\'une courbe'],
+        ['عناصر التماثل', 'Éléments de symétrie'],
+        ['محور التماثل', 'Axe de symétrie'],
+        ['مركز التماثل', 'Centre de symétrie'],
+        ['المعلم في الفضاء', 'Repère dans l\'espace et coordonnées'],
+        ['المعلم في المستوى', 'Repère dans le plan et coordonnées'],
+        ['محددة ثلاث متجهات', 'Déterminant de trois vecteurs (coplanarité)'],
+        ['محددة متجهتين', 'Déterminant de deux vecteurs (colinéarité)'],
+        ['شرط استقامية متجهتين', 'Condition de colinéarité de deux vecteurs'],
+        ['التمثيل البارامتري لمستقيم', 'Représentation paramétrique d\'une droite'],
+        ['المعادلة الديكارتية لمستوى', 'Équation cartésienne d\'un plan'],
+        ['معادلة مستقيم', 'Équation d\'une droite'],
+        ['الدراسة التحليلية للفلكة', 'Étude analytique de la sphère'],
+        ['المتتاليات المتجاورة', 'Suites adjacentes'],
+        ['مبرهنة التقارب المشترك', 'Convergence des suites adjacentes'],
+        ['توظيف IAF', 'Application de l\'inégalité des accroissements finis (IAF)'],
+        ['متفاوتة التزايدات المنتهية', 'Inégalité des accroissements finis (IAF)'],
+        ['التضمن، التقاطع، الاتحاد', 'Inclusion, intersection, réunion et complémentaire'],
+        ['مجموعة أجزاء مجموعة', 'Ensemble des parties P(E)'],
+        ['الجداء الديكارتي', 'Produit cartésien'],
+        ['الصورة المباشرة والصورة العكسية', 'Image directe et image réciproque'],
+        ['قصور وتمديد تطبيق', 'Restriction et prolongement d\'une application'],
+        ['مركب تطبيقين', 'Composée de deux applications'],
+        ['التطبيق العكسي', 'Application réciproque'],
+        ['مفهوم النهاية بالتعريف المكمم', 'Définition quantifiée de la limite'],
+        ['النهايات الاعتيادية', 'Limites usuelles'],
+        ['التزايد المقارن', 'Croissances comparées'],
+        ['دالة اللوغاريتم النبيري', 'Fonction logarithme népérien (ln)'],
+        ['الدالة ln', 'Fonction logarithme népérien (ln)'],
+        ['اللوغاريتم العشري', 'Logarithme décimal (log)'],
+        ['الدالة الأسية للأساس a', 'Fonction exponentielle de base a'],
+        ['الدالة exp', 'Fonction exponentielle (exp)'],
+        ['مشتقة exp∘u', 'Dérivée de exp(u)'],
+        ['مشتقة ln∘u', 'Dérivée de ln(u)'],
+        ['مشتقة ln∘|u|', 'Dérivée de ln|u|'],
+        ['دوال القوى', 'Fonctions puissances'],
+        ['الدوال المعرفة بتكامل', 'Fonctions définies par une intégrale'],
+        ['مجموع ريمان', 'Sommes de Riemann'],
+        ['المتتاليات التكاملية', 'Suites définies par une intégrale'],
+        ['المعادلات من الدرجة الثانية', 'Équations du second degré'],
+        ['معادلات ومتراجحات من الدرجة الأولى', 'Équations et inéquations du premier degré'],
+        ['نظمة معادلتين', 'Système de deux équations du premier degré'],
+        ['نظمات معادلتين', 'Systèmes d\'équations linéaires'],
+        ['البرمجة الخطية', 'Programmation linéaire'],
+        ['ترييض المسائل', 'Mise en équation de problèmes'],
+        ['التمثيل العقدي للتحويلات', 'Écriture complexe des transformations'],
+        ['استقلالية الأحداث', 'Indépendance des événements'],
+        ['تكرار التجارب المستقلة', 'Épreuves indépendantes répétées (Bernoulli)'],
+        ['فرضية تساوي الاحتمالات', 'Hypothèse d\'équiprobabilité'],
+        ['احتمال حدث', 'Probabilité d\'un événement'],
+        ['وسيطات الوضع ووسيطات التشتت', 'Paramètres de position et de dispersion'],
+        ['التمثيلات المبيانية', 'Représentations graphiques statistiques'],
+        ['تنظيم المعطيات', 'Organisation des données statistiques'],
+        ['الحصيصات والترددات', 'Effectifs et fréquences'],
+        ['الحل المبياني للمعادلات', 'Résolution graphique d\'équations et d\'inéquations'],
+        ['دالة حدودية', 'Fonction polynôme'],
+        ['دالة متخاطة', 'Fonction homographique'],
+        ['الدراسة الشاملة لدالة', 'Plan d\'étude complète d\'une fonction'],
+        ['القوى، الجذور المربعة، والمتطابقات الهامة', 'Puissances, racines carrées et identités remarquables'],
+        ['الاستدلال المباشر', 'Raisonnement direct'],
+        ['جدول الحقيقة', 'Table de vérité'],
+        ['قوانين مورغان', 'Lois de De Morgan'],
+        ['المكمم الكوني والوجودي', 'Quantificateurs universel (∀) et existentiel (∃)'],
+        ['القسمة في Z', 'Divisibilité dans Z'],
+        ['خوارزمية إقليدس', 'Algorithme d\'Euclide'],
+        ['التفكيك إلى جداء عوامل أولية', 'Décomposition en produit de facteurs premiers'],
+        ['نظم العد', 'Systèmes de numération'],
+        ['طريقة التفرع الثنائي', 'Méthode de dichotomie'],
+        ['وحدانية الحلول', 'Existence et unicité des solutions'],
+        ['دالة الجذر من الرتبة n', 'Fonction racine n-ième'],
+        ['دالة Arctan', 'Fonction Arctan'],
+        ['التشاكل', 'Morphisme de structures'],
+        ['الجزء المستقر', 'Partie stable'],
+        ['المماثل', 'Élément symétrique et élément neutre'],
+        ['التجميعية', 'Associativité et commutativité'],
+        ['عموميات حول المتتاليات', 'Généralités sur les suites (monotonie et suites bornées)'],
+        ['تطبيقات عددية وهندسية للمتتاليات', 'Applications numériques et géométriques des suites']
     ];
 
     function translateMathTextToFrench(arText, fallbackFrTitle, idx) {
@@ -2331,38 +2449,51 @@
         const rawDescAr = String(ax.desc || '').trim();
         const lsFrTitle = ls.frenchTitle || ls.title || '';
 
-        let segmentsAr = rawDescAr
-            .split(/[،,;؛:]+/)
+        const rawParts = rawDescAr
+            .split(/[،,;؛]+/)
             .map(s => s.replace(/^و\s+/, '').trim())
-            .filter(s => s.length >= 4);
+            .filter(Boolean);
+
+        let segmentsAr = [];
+        for (let i = 0; i < rawParts.length; i++) {
+            const p = rawParts[i];
+            const wordCount = p.split(/\s+/).length;
+            if (segmentsAr.length > 0 && (wordCount <= 1 || p.length < 11)) {
+                segmentsAr[segmentsAr.length - 1] += '، ' + p;
+            } else if (segmentsAr.length === 0 && rawParts.length > 1 && (wordCount <= 1 || p.length < 11)) {
+                rawParts[i + 1] = p + '، ' + rawParts[i + 1];
+            } else {
+                segmentsAr.push(p);
+            }
+        }
 
         if (segmentsAr.length < 2 && rawDescAr.length > 0) {
             const conjParts = rawDescAr
                 .split(/\s+و(?=[اأإآبتثجحخدذرزسشصضطظعغفقكلمنهوي])/)
                 .map(s => s.trim())
-                .filter(s => s.length >= 5);
-            if (conjParts.length >= 2) {
-                segmentsAr = conjParts;
+                .filter(Boolean);
+            const conjMerged = [];
+            for (let i = 0; i < conjParts.length; i++) {
+                const p = conjParts[i];
+                if (conjMerged.length > 0 && (p.split(/\s+/).length < 2 || p.length < 12)) {
+                    conjMerged[conjMerged.length - 1] += ' و' + p;
+                } else if (conjMerged.length === 0 && conjParts.length > 1 && (p.split(/\s+/).length < 2 || p.length < 12)) {
+                    conjParts[i + 1] = p + ' و' + conjParts[i + 1];
+                } else {
+                    conjMerged.push(p);
+                }
+            }
+            if (conjMerged.length >= 2) {
+                segmentsAr = conjMerged;
             }
         }
 
         if (segmentsAr.length < 2) {
-            const titleSegments = rawTitleAr
-                .split(/[،,;؛]+|\s+و(?=[اأإآبتثجحخدذرزسشصضطظعغفقكلمنهوي])/)
-                .map(s => s.trim())
-                .filter(s => s.length >= 4);
-            if (titleSegments.length >= 2 && rawDescAr) {
-                segmentsAr = [
-                    `${titleSegments[0]} (${rawDescAr})`,
-                    `تطبيقات وتمارين حول ${titleSegments.slice(1).join(' و')}`
-                ];
-            } else {
-                const concept = rawDescAr || rawTitleAr;
-                segmentsAr = [
-                    `التأطير النظري، التعاريف والخاصيات الأساسية: ${concept}`,
-                    `تقنيات الحساب، التأويل، والتمارين التطبيقية: ${rawTitleAr}`
-                ];
-            }
+            const concept = rawDescAr || rawTitleAr;
+            segmentsAr = [
+                `التأطير النظري، التعاريف والخاصيات الأساسية: ${concept}`,
+                `تقنيات الحساب، التأويل، والتمارين التطبيقية: ${rawTitleAr}`
+            ];
         }
 
         const finalSegments = segmentsAr.slice(0, 4);
