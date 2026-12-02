@@ -6057,8 +6057,8 @@
                         <button type="button" id="btnAddNewOfficialLessonSelector" onclick="window.StructuredCahier.toggleNewLessonDropdown(event, 'selector')" style="padding:5px 12px; border-radius:7px; border:1px solid #047857; background:#059669; color:#ffffff; font-family:'Cairo',sans-serif; font-size:0.78rem; font-weight:800; cursor:pointer; white-space:nowrap;">
                             + إضافة درس جديد ▾
                         </button>
-                        <button type="button" id="btnImportAndExtractLessonSelector" onclick="window.openHandwrittenCameraScannerModal && window.openHandwrittenCameraScannerModal('lesson_plan', document.getElementById('lessonLogClassSelect') ? document.getElementById('lessonLogClassSelect').value : '')" style="padding:5px 12px; border-radius:7px; border:1px solid #0f766e; background:linear-gradient(135deg,#0d9488,#0f766e); color:#ffffff; font-family:'Cairo',sans-serif; font-size:0.78rem; font-weight:800; cursor:pointer; white-space:nowrap;" title="استيراد درس (ملف نصي/LaTeX/Markdown أو نص ملصق أو صورة بالكاميرا) واستخراج المحاور والفقرات آلياً واعتماده في دفتر النصوص">
-                            📥 استيراد درس واستخراج المحاور والفقرات آلياً ✨
+                        <button type="button" id="btnImportAndExtractLessonSelector" onclick="window.openHandwrittenCameraScannerModal && window.openHandwrittenCameraScannerModal('lesson_plan', document.getElementById('lessonLogClassSelect') ? document.getElementById('lessonLogClassSelect').value : '')" style="padding:5px 12px; border-radius:7px; border:1px solid #0f766e; background:linear-gradient(135deg,#0d9488,#0f766e); color:#ffffff; font-family:'Cairo',sans-serif; font-size:0.78rem; font-weight:800; cursor:pointer; white-space:nowrap; box-shadow:0 2px 6px rgba(13,148,136,0.22);" title="استيراد درس (ملف نصي/LaTeX/Markdown أو نص ملصق أو صورة بالكاميرا) مع معاينة تفاعلية للمحاور والفقرات والعناصر الديداكتيكية واعتماده في دفتر النصوص">
+                            📥 استيراد درس ومعاينة المحاور والفقرات آلياً ✨
                         </button>
                     </div>
                     <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
@@ -8508,13 +8508,21 @@
 
             if (options.preselectItems !== false) {
                 const selectAll = Boolean(options.selectAllItems);
+                const selectedCoordsSet = Array.isArray(options.selectedCoords)
+                    ? new Set(options.selectedCoords)
+                    : (options.selectedCoords instanceof Set ? options.selectedCoords : null);
                 adoptedLesson.axes.forEach((ax, aIdx) => {
                     (ax.paragraphs || []).forEach((p, pIdx) => {
-                        if (selectAll || (aIdx === 0 && pIdx === 0)) {
-                            (p.items || []).forEach((_, iIdx) => {
+                        (p.items || []).forEach((_, iIdx) => {
+                            const coordKey = `${aIdx}:${pIdx}:${iIdx}`;
+                            if (selectedCoordsSet) {
+                                if (selectedCoordsSet.has(coordKey)) {
+                                    state.pendingChecks.add(makeItemKey(adoptedLesson.id, ax.id, p.id, iIdx));
+                                }
+                            } else if (selectAll || (aIdx === 0 && pIdx === 0)) {
                                 state.pendingChecks.add(makeItemKey(adoptedLesson.id, ax.id, p.id, iIdx));
-                            });
-                        }
+                            }
+                        });
                     });
                 });
             }

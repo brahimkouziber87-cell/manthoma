@@ -4014,5 +4014,31 @@ test('StructuredCahier 12-Track BIOF Translation Zero-Leak Audit, Imported Lesso
     win.StructuredCahier.setMode('selector');
     assert.equal(selectorHost.style.display, '', 'Direct selector mode must show #structuredCahierSelectorHost');
     assert.equal(manualWrap.style.display, 'none', 'Direct selector mode must hide #lessonLogManualAdvancedWrapper');
+
+    // 5. Verify Interactive Import & Extraction Preview Studio (camera-notes-scanner.js)
+    runPublicScript(sandbox, 'public/camera-notes-scanner.js');
+    win.openHandwrittenCameraScannerModal('lesson_plan', '2BAC-PC-1');
+    const presetSelect = win.document.getElementById('cameraScannerOfficialLessonPresetSelect');
+    assert.ok(presetSelect && presetSelect.options.length > 2, 'Official curriculum lesson preset dropdown must be populated in Import Preview modal');
+
+    win.loadSampleImportedLessonTemplate('ar');
+    const kpiStrip = win.document.getElementById('cameraScannerPreviewKpiStrip');
+    const treeBox = win.document.getElementById('cameraScannerAxesPreviewBox');
+    const cardBox = win.document.getElementById('cameraScannerCahierCardPreviewBox');
+    assert.ok(kpiStrip && kpiStrip.innerHTML.includes('المحاور:') && kpiStrip.innerHTML.includes('المحدد للحصة:'), 'Import preview KPI strip must display axes, paragraphs, items, and selected item count');
+    assert.ok(treeBox && treeBox.querySelectorAll('input[type="checkbox"]').length >= 6, 'Interactive 3-level tree preview must render checkboxes for axes, paragraphs, and didactic items');
+
+    // Switch preview mode to Official Cahier Card view
+    win.setScannerImportPreviewViewMode('card');
+    assert.equal(cardBox.style.display, 'block', 'Card preview mode must display #cameraScannerCahierCardPreviewBox');
+    assert.ok(cardBox.innerHTML.includes('دفتر النصوص الرسمي') && cardBox.innerHTML.includes('الاتصال ومبرهنة القيم الوسيطية'), 'Official Cahier card preview must render the lesson title and structured hierarchy');
+
+    // Switch back to tree mode and test bulk selection + adoption into StructuredCahier
+    win.setScannerImportPreviewViewMode('tree');
+    win.toggleScannerPreviewAllItems('all');
+    assert.ok(kpiStrip.innerHTML.includes('16/16') || !kpiStrip.innerHTML.includes('0/'), 'Selecting all items in preview must update the selected count in the KPI strip');
+    const adoptedFromPreview = win.adoptExtractedLessonIntoStructuredCahier(false);
+    assert.ok(adoptedFromPreview && adoptedFromPreview.id, 'adoptExtractedLessonIntoStructuredCahier must adopt the lesson with the preview selection');
 });
+
 
