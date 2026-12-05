@@ -222,13 +222,14 @@ function diagnoseStudentMathError(std: StudentMetric): string {
     upper.includes('LETTRE') ||
     upper.includes('ECO') ||
     upper.includes('SGC') ||
-    /(?:^|[^A-Z])(?:L|SH)(?:$|[^A-Z])/.test(upper) ||
+    /(?:^|[^A-Z])(?:L|SH|[12]?B?ARTS?)(?:$|[^A-Z])/.test(upper) ||
     clsRaw.includes('آداب') ||
     clsRaw.includes('اداب') ||
     clsRaw.includes('إنسان') ||
     clsRaw.includes('انسان') ||
     clsRaw.includes('اقتصاد') ||
-    clsRaw.includes('تدبير');
+    clsRaw.includes('تدبير') ||
+    clsRaw.includes('فنون');
   const isCommonCore =
     upper.includes('TC') ||
     clsRaw.includes('جذع') ||

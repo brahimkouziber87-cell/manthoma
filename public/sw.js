@@ -1,5 +1,5 @@
 // Service Worker for "الأستاذ الرقمي | منظومة التدبير التربوي"
-const CACHE_NAME = 'prof-digital-v4.9.7';
+const CACHE_NAME = 'prof-digital-v4.9.8';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
@@ -13,7 +13,7 @@ const STATIC_ASSETS = [
   '/core/behavior-homework-engine.js?v=4.8.0',
   '/core/archive-dedup-engine.js?v=4.8.0',
   '/core/inspection-dossier-engine.js?v=4.8.0',
-  '/style.css?v=4.8.2',
+  '/style.css?v=4.9.8',
   '/app.js?v=4.8.0',
   '/manifest.json',
   '/logo.svg',
@@ -29,8 +29,8 @@ const STATIC_ASSETS = [
   '/lazy-cdn-loader.js?v=3.9',
   '/lucide-icons.js?v=3.9',
   '/quick-grade-scanner.js?v=3.9',
-  '/secondary-math-curriculum.js?v=4.8.0',
-  '/structured-cahier-selector.js?v=4.9.1',
+  '/secondary-math-curriculum.js?v=4.9.8',
+  '/structured-cahier-selector.js?v=4.9.8',
   '/latex-math-engine.js?v=4.8.0',
   '/attendance-slip.js?v=3.9',
   '/resources.js?v=4.6',
@@ -61,7 +61,7 @@ const STATIC_ASSETS = [
   '/pedagogical-sharing.js?v=3.9',
   '/voice-search.js?v=3.9',
   '/upcoming-exams-timeline.js?v=3.9',
-  '/exam-report.js?v=3.9',
+  '/exam-report.js?v=4.9.8',
   '/academic-evolution-card.js?v=3.9',
   '/grades-absence-impact-chart.js?v=3.9',
   '/teacher-profile.js?v=3.9',
@@ -70,7 +70,7 @@ const STATIC_ASSETS = [
   '/pedagogical-council-pv.js?v=3.9',
   '/value-added-analytics.js?v=3.9',
   '/ministerial-decrees-library.js?v=3.9',
-  '/camera-notes-scanner.js?v=4.8.0',
+  '/camera-notes-scanner.js?v=4.9.8',
   '/student-remediation-plan.js?v=4.8.0',
   '/admin-comprehensive-pdf.js?v=3.9',
   '/firebase-setup.js?v=4.6'

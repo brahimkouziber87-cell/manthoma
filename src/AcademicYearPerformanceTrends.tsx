@@ -130,12 +130,13 @@ function getExamsCountSafe(className: string): number {
     upper.includes('LSH') ||
     upper.includes('TCL') ||
     upper.includes('TCO') ||
-    /(?:^|[^A-Z])(?:SH|LET|LIT)(?:$|[^A-Z])/.test(upper) ||
+    /(?:^|[^A-Z])(?:SH|LET|LIT|[12]?B?ARTS?)(?:$|[^A-Z])/.test(upper) ||
     className.includes('آداب') ||
     className.includes('اداب') ||
     className.includes('إنسانية') ||
     className.includes('انسانية') ||
-    className.includes('أصيل')
+    className.includes('أصيل') ||
+    className.includes('فنون')
   ) {
     return 2;
   }

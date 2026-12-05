@@ -3665,7 +3665,7 @@ test('Deep Lesson Log (دفتر النصوص) & StructuredCahier Audit: 12-Track
     assert.ok(appSrc.includes('existingStructuredMeta'), 'saveLessonLog must preserve structured Cahier metadata on edit');
     assert.ok(appSrc.includes('syncState.axesCompletionPct || syncState.overallProgressPct || 0'), 'renderSchoolYearProgress must read overallProgressPct');
     assert.ok(appSrc.includes('syncState.totalPlannedLessons || syncState.totalLessonsCount || 0'), 'renderSchoolYearProgress must read totalPlannedLessons');
-    assert.ok(swSrc.includes('/structured-cahier-selector.js?v=4.9.1'), 'sw.js must precache structured-cahier-selector.js');
+    assert.ok(/\/structured-cahier-selector\.js\?v=4\.9\.[1-9]/.test(swSrc), 'sw.js must precache structured-cahier-selector.js');
     assert.ok(htmlSrc.includes('ll-tools-drawer') && htmlSrc.includes('id="btnOpenCahierPdfModal"') && htmlSrc.includes('id="btnExtraSupportSession"'), 'index.html must organize Lesson Log actions without dropping button IDs');
     assert.ok(cssSrc.includes('body.dark-mode #lessonLogView .sc-matrix-table thead th'), 'style.css must include complete dark-mode rules for Lesson Log matrix');
 });
@@ -4150,13 +4150,34 @@ test('Deep Audit of Commits 1b6df13..68c2cfc: Zero Phantom Axis, Preview Coord R
     assert.equal(JSON.stringify(annex2BacLsh).includes('للامتحان الوطني'), false, '2BAC_LSH has no 2BAC National Math exam');
     assert.ok(JSON.stringify(annex2BacExp).includes('للامتحان الوطني'), '2BAC_EXP must include 2BAC National Exam prep');
 
-    // 6. Static checks for exam-report fallback, Dark Mode scanner CSS & SW v4.9.7
+    // 6. Static checks for exam-report fallback, Dark Mode scanner CSS & SW v4.9.8 + Applied Arts React parity
     const examSrc = fs.readFileSync(path.join(ROOT, 'public/exam-report.js'), 'utf8');
     const cssSrc = fs.readFileSync(path.join(ROOT, 'public/style.css'), 'utf8');
     const swSrc = fs.readFileSync(path.join(ROOT, 'public/sw.js'), 'utf8');
+    const idxSrc = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
     assert.ok(examSrc.includes("up.includes('STE') || up.includes('STM')") && examSrc.includes('coef = 7'), 'exam-report.js STE/STM fallback must use coef = 7');
     assert.ok(cssSrc.includes('body.dark-mode #handwrittenCameraScannerModal .cms-modal-shell'), 'style.css must style #handwrittenCameraScannerModal in Dark Mode');
-    assert.ok(swSrc.includes('prof-digital-v4.9.7'), 'sw.js cache version must be bumped to v4.9.7');
+    assert.ok(/prof-digital-v4\.9\.[8-9]/.test(swSrc), 'sw.js cache version must be >= v4.9.8');
+
+    const reactFiles = [
+        'src/AcademicYearPerformanceTrends.tsx',
+        'src/AiComparativePerformanceModal.tsx',
+        'src/AnnualRechartsComparison.tsx',
+        'src/AiRemediationView.tsx'
+    ];
+    for (const rel of reactFiles) {
+        const srcCode = fs.readFileSync(path.join(ROOT, rel), 'utf8');
+        assert.ok(srcCode.includes('ARTS') && srcCode.includes('فنون'), `${rel} must recognize Applied Arts (ARTS / فنون)`);
+    }
+    for (const assetPath of [
+        '/style.css?v=4.9.8',
+        '/secondary-math-curriculum.js?v=4.9.8',
+        '/structured-cahier-selector.js?v=4.9.8',
+        '/exam-report.js?v=4.9.8',
+        '/camera-notes-scanner.js?v=4.9.8'
+    ]) {
+        assert.ok(idxSrc.includes(assetPath) && swSrc.includes(assetPath), `Both index.html and public/sw.js must align cache-busting URL ${assetPath}`);
+    }
 });
 
 

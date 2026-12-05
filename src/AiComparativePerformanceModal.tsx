@@ -148,11 +148,12 @@ export const AiComparativePerformanceModal: React.FC<StudentAiComparativeModalPr
         upper.includes('TCL') ||
         upper.includes('TCO') ||
         upper.includes('LSH') ||
-        /(?:^|[^A-Z])SH(?:$|[^A-Z])/.test(upper) ||
+        /(?:^|[^A-Z])(?:SH|[12]?B?ARTS?)(?:$|[^A-Z])/.test(upper) ||
         selectedClass.includes('آداب') ||
         selectedClass.includes('اداب') ||
         selectedClass.includes('إنسانية') ||
-        selectedClass.includes('أصيل')
+        selectedClass.includes('أصيل') ||
+        selectedClass.includes('فنون')
       ) {
         return 2;
       }
